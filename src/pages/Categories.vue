@@ -1,9 +1,78 @@
 <script setup>
-import { ref } from 'vue';
-
-
+import {
+  Headphones,
+  Armchair,
+  Shirt,
+  Volleyball,
+  Panda,
+  Car,
+  Ellipsis 
+} from "@lucide/vue";
+import { ref } from "vue";
 </script>
 
 <template>
-
+  <main class="font-inter p-1">
+    <div>
+      <!--Navigations-->
+      <div class="flex justify-between items-center px-2 py-1">
+        <b class="text-[17px]">Shop Categories</b>
+        <button>View all categories →</button>
+      </div>
+      <!--Categories-->
+      <div
+        class="font-inter grid grid-rows-1 md:grid-cols-7 grid-cols-3 md:gap-20 gap-2 gap-x-5 p-2"
+      >
+        <!--Electronics-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Headphones size="58" />
+          <p class="text-[15px] font-semibold">Electronics</p>
+        </div>
+        <!--Appliances-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Armchair size="58" />
+          <p class="text-[15px] font-semibold">Appliances</p>
+        </div>
+        <!--Clothes-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Shirt size="58" />
+          <p class="text-[15px] font-semibold">Clothes</p>
+        </div>
+        <!--Sport-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Volleyball size="58" />
+          <p class="text-[15px] font-semibold">Sports</p>
+        </div>
+        <!--Toys-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Panda size="58" />
+          <p class="text-[15px] font-semibold">Toys & Games</p>
+        </div>
+        <!--Sport-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Car size="58" />
+          <p class="text-[15px] font-semibold">Automotive</p>
+        </div>
+        <!--More-->
+        <div
+          class="border-[3px] rounded-md w-30 p-1 border-midyoGray flex flex-col items-center justify-center"
+        >
+          <Ellipsis size="58" />
+          <p class="text-[15px] font-semibold">More</p>
+        </div>
+      </div>
+    </div>
+  </main>
 </template>

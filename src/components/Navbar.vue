@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import logoLaguerta from "../assets/img/laguertaLogo.png";
-import { Settings } from "@lucide/vue";
+import { Menu } from "@lucide/vue";
 
 const navbarLink = ref(true)
 const signinOpen = ref(true)
@@ -17,14 +17,15 @@ const OpenNavbar = () => {
     <div class="flex justify-between items-center flex-col md:flex-row">
       <div class=" flex items-center gap-50">
         <img class="w-30" :src="logoLaguerta" alt="Laguerta Logo" />
-        <button class="md:hidden" @click="OpenNavbar"><Settings /></button>
+        <button class="md:hidden" @click="OpenNavbar"><Menu /></button>
       </div>
       <!--All route-->
       <div class="flex items-center md:gap-10 gap-5 py-3 justify-center md:flex-row flex-col" v-show="navbarLink">
-        <router-link to="/">Home</router-link>
-        <router-link to="/about">About</router-link>
-        <router-link>Apply as Seller</router-link>
-        <router-link>Contact Us</router-link>
+        <router-link to="/">HOME</router-link>
+        <router-link to="/about">ABOUT</router-link>
+        <router-link to="">CATEGORIES</router-link>
+        <router-link>APPLY SELLER</router-link>
+        <router-link>CONTACT</router-link>
       </div>
       <!--Log-In / Sign - Up Button-->
       <div class="font-semibold flex items-center gap-5" v-show="signinOpen">

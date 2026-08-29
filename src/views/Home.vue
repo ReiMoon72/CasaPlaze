@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import backgroundImage from "../assets/img/backgroundHomeImage.png";
 import { ShieldKeyhole, Truck, Award } from "@lucide/vue";
+import Categories from "../pages/Categories.vue";
 </script>
 
 <template>
@@ -59,4 +60,10 @@ import { ShieldKeyhole, Truck, Award } from "@lucide/vue";
       </div>
     </div>
   </header>
+
+  <!--Categories Area-->
+
+  <main>
+    <Categories />
+  </main>
 </template>
