@@ -1,0 +1,36 @@
+<script setup>
+import { ref } from "vue";
+import logoLaguerta from "../assets/img/laguertaLogo.png";
+import { Settings } from "@lucide/vue";
+
+const navbarLink = ref(true)
+const signinOpen = ref(true)
+
+const OpenNavbar = () => {
+  navbarLink.value = !navbarLink.value
+  signinOpen.value = !signinOpen.value
+}
+</script>
+
+<template>
+  <nav class="bg-black font-inter p-3 text-white">
+    <div class="flex justify-between items-center flex-col md:flex-row">
+      <div class=" flex items-center gap-50">
+        <img class="w-30" :src="logoLaguerta" alt="Laguerta Logo" />
+        <button class="md:hidden" @click="OpenNavbar"><Settings /></button>
+      </div>
+      <!--All route-->
+      <div class="flex items-center md:gap-10 gap-5 py-3 justify-center md:flex-row flex-col" v-show="navbarLink">
+        <router-link to="/">Home</router-link>
+        <router-link to="/about">About</router-link>
+        <router-link>Apply as Seller</router-link>
+        <router-link>Contact Us</router-link>
+      </div>
+      <!--Log-In / Sign - Up Button-->
+      <div class="font-semibold flex items-center gap-5" v-show="signinOpen">
+        <button class="border-[1px] p-1.5 w-23 rounded-md">Log In</button>
+        <button class="bg-midOrange p-1.5 w-23 rounded-md">Sign up</button>
+      </div>
+    </div>
+  </nav>
+</template>
