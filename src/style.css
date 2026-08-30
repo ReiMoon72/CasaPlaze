@@ -5,7 +5,11 @@
   /*Font */
   --font-inter: "inter", sans-serif;
 
-  /* Color */ 
-  --color-midOrange: #FE7F2D;
+  /* Color */
+  --color-midOrange: #fe7f2d;
   --color-midyoGray: #403e3e;
+  --color-navy: #233d4d;
+  --color-darknavy: #17242b;
+  --color-gray: #424240;
+  --color-whiteGray: #deded9;
 }
