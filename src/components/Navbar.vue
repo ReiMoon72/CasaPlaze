@@ -23,7 +23,7 @@ const OpenNavbar = () => {
       <div class="flex items-center md:gap-10 gap-5 py-3 justify-center md:flex-row flex-col" v-show="navbarLink">
         <router-link to="/">HOME</router-link>
         <router-link to="/about">ABOUT</router-link>
-        <router-link to="">CATEGORIES</router-link>
+        <router-link to="/categories">CATEGORIES</router-link>
         <router-link>APPLY SELLER</router-link>
         <router-link>CONTACT</router-link>
       </div>

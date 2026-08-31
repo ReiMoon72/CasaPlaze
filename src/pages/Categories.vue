@@ -21,7 +21,7 @@ import { ref } from "vue";
       </div>
       <!--Categories-->
       <div
-        class="font-inter grid grid-rows-1 md:grid-cols-7 grid-cols-3 md:gap-20 gap-y-2 gap-x-[20px]"
+        class="font-inter grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-y-2 gap-x-[25px] place-items-center"
       >
         <!--Electronics-->
         <div
