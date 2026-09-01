@@ -10,13 +10,23 @@ const router = createRouter({
     },
     {
       path: "/about",
-      name: 'About',
-      component: () => import("../views/About.vue")
+      name: "About",
+      component: () => import("../views/About.vue"),
     },
     {
-      path: '/categories',
+      path: "/categories",
       name: "Categories",
-      component: () => import("../views/Caterogies.vue")
+      component: () => import("../views/Caterogies.vue"),
+    },
+    {
+      path: "/apply-as-seller",
+      name: "ApplyAsSeller",
+      component: () => import("../views/ApplyAsSeller.vue"),
+    },
+    {
+      path: "/contact",
+      name: "contact",
+      component: () => import("../views/Contact.vue"),
     },
   ],
 });

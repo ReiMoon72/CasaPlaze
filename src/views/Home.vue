@@ -4,11 +4,12 @@ import backgroundImage from "../assets/img/backgroundHomeImage.png";
 import { ShieldKeyhole, Truck, Award } from "@lucide/vue";
 import Categories from "../pages/Categories.vue";
 import DiscountPromo from "../pages/DiscountPromo.vue";
+import Offers from "../pages/Offers.vue";
 </script>
 
 <template>
   <header class="font-inter">
-    <div class="flex justify-between flex-col-reverse md:flex-row ">
+    <div class="flex justify-between flex-col-reverse md:flex-row">
       <div class="p-5 flex flex-col gap-[2px]">
         <p class="text-midOrange font-semibold">WELCOME TO CASA LAGUERTA</p>
         <b class="text-4xl"
@@ -31,7 +32,9 @@ import DiscountPromo from "../pages/DiscountPromo.vue";
           </button>
         </div>
         <!--icons-->
-        <div class="flex md:gap-12 md:items-center px-1 md:flex-row flex-col items-start gap-6 flex-wrap">
+        <div
+          class="flex md:gap-12 md:items-center px-1 md:flex-row flex-col items-start gap-6 flex-wrap"
+        >
           <div class="flex items-center gap-2">
             <ShieldKeyhole size="30" />
             <div>
@@ -70,5 +73,9 @@ import DiscountPromo from "../pages/DiscountPromo.vue";
 
   <main>
     <DiscountPromo />
+  </main>
+
+  <main>
+    <Offers />
   </main>
 </template>

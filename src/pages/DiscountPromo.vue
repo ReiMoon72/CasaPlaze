@@ -47,7 +47,7 @@ import DiscountShopping from "../assets/img/Discount-amico.png";
             on thousands of items
           </p>
         </div>
-        <img class="w-[128px]" :src="DiscountShopping" alt="Discount Image" />
+        <img class="md:w-[128px] w-[155px]" :src="DiscountShopping" alt="Discount Image" />
       </div>
       <!--Third Offer-->
       <div class="bg-darknavy text-white flex gap-2 p-2 w-fit rounded-md">
