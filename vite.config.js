@@ -8,9 +8,4 @@ export default defineConfig({
   server: {
     port: 5000,
   },
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
-  },
 });

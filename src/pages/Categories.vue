@@ -9,6 +9,13 @@ import {
   Ellipsis 
 } from "@lucide/vue";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const categoriesButton = () => {
+  router.push('/categories')
+}
 </script>
 
 <template>
@@ -67,7 +74,8 @@ import { ref } from "vue";
         </div>
         <!--More-->
         <div
-          class="border-[1px] rounded-md w-30 p-1 border-whiteGray flex flex-col items-center justify-center"
+          class="border-[1px] rounded-md w-30 p-1 border-whiteGray flex flex-col items-center justify-center cursor-pointer"
+          @click="categoriesButton"
         >
           <Ellipsis size="58" />
           <p class="text-[15px] font-semibold">More</p>
