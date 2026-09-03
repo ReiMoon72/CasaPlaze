@@ -6,7 +6,7 @@ import { ref } from "vue";
 <template>
   <main class="font-inter p-2">
     <!--Parent Div-->
-    <div class="flex justify-between items-center">
+    <div class="flex justify-between md:items-center p-2 md:flex-row flex-col items-start gap-2">
       <!--First Offer-->
       <div class="flex items-center gap-3">
         <Medal size="35" />
