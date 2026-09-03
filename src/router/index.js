@@ -28,6 +28,17 @@ const router = createRouter({
       name: "contact",
       component: () => import("../views/Contact.vue"),
     },
+    {
+      path: '/login',
+      name: 'Login',
+      component: () => import('../auth/Login.vue')
+    },
+    //For route page that is not exist in the website
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NOT FOUND',
+      component: () => import('../components/404.vue')
+    }
   ],
 });
 

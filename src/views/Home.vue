@@ -23,9 +23,9 @@ import Offers from "../pages/Offers.vue";
         <!--For Button-->
         <div class="flex gap-10 items-center py-2">
           <button
-            class="bg-midOrange text-white p-1.5 rounded-md cursor-pointer"
+            class="bg-midOrange text-white p-[5px] rounded-md cursor-pointer"
           >
-            APPLY AS SELLER →
+            APPLY AS SELLER 
           </button>
           <button class="border-[1px] p-1 rounded-md cursor-pointer">
             CONTACT US

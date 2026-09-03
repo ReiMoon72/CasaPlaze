@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import logoLaguerta from "../assets/img/laguertaLogo.png";
 import { Menu } from "@lucide/vue";
+import { useRouter } from "vue-router";
 
 const navbarLink = ref(true);
 const signinOpen = ref(true);
@@ -10,6 +11,12 @@ const OpenNavbar = () => {
   navbarLink.value = !navbarLink.value;
   signinOpen.value = !signinOpen.value;
 };
+
+const router = useRouter();
+
+const loginButton = () => {
+  router.push('/login')
+}
 </script>
 
 <template>
@@ -32,8 +39,8 @@ const OpenNavbar = () => {
       </div>
       <!--Log-In / Sign - Up Button-->
       <div class="font-semibold flex items-center gap-5" v-show="signinOpen">
-        <button class="border-[1px] p-1.5 w-23 rounded-md">Log In</button>
-        <button class="bg-midOrange p-1.5 w-23 rounded-md">Sign up</button>
+        <button class="border-[1px] p-1.5 w-23 rounded-md cursor-pointer" @click="loginButton">Log In</button>
+        <button class="bg-midOrange p-1.5 w-23 rounded-md cursor-pointer">Sign up</button>
       </div>
     </div>
   </nav>
