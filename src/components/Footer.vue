@@ -15,7 +15,7 @@ import { House, ShieldCheck, Truck, Award, Headset } from "@lucide/vue";
           experience every day you shopping.
         </p>
       </div>
-      <div class=" flex md:gap-124 items-start gap-30 md:py-1 py-8">
+      <div class=" flex md:gap-40 xl:gap-130">
         <!--Links-->
         <div class="flex flex-col items-start gap-[15px]">
           <b>Links</b>
