@@ -8,7 +8,7 @@ import Offers from "../pages/Offers.vue";
 </script>
 
 <template>
-  <header class="font-inter">
+  <header class="font-inter animate-fade-up">
     <div class="flex justify-between flex-col-reverse md:flex-row">
       <div class="p-5 flex flex-col gap-[2px]">
         <p class="text-midOrange font-semibold">WELCOME TO CASA LAGUERTA</p>

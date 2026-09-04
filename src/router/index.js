@@ -33,6 +33,11 @@ const router = createRouter({
       name: 'Login',
       component: () => import('../auth/Login.vue')
     },
+    {
+      path: '/signin',
+      name: "SignIn",
+      component: () => import("../auth/singin.vue")
+    },
     //For route page that is not exist in the website
     {
       path: '/:pathMatch(.*)*',
