@@ -14,14 +14,18 @@ const checkboxDisable = ref(false);
 
   <main class="font-inter">
     <!--Div Parent Element-->
-    <div class="flex justify-between items-center flex-col md:flex-row">
+    <div
+      class="flex justify-between items-center flex-col lg:flex-row md:flex-col sm:flex-col md:flex-wrap lg:flex-nowrap"
+    >
       <!--Image Container-->
       <div>
         <AuthenticationImage />
       </div>
-      <form class="font-inter bg-gray-100 md:w-[660px] w-full h-[650px] md:h-[630px] p-2" >
+      <form
+        class="font-inter bg-gray-100 md:w-full w-93 h-[650px] md:h-[630px] p-2"
+      >
         <div class="flex flex-col justify-center items-center gap-5 px-10 pt-7">
-          <div class=" flex flex-col items-start justify-start">
+          <div class="flex flex-col items-start justify-start">
             <b class="text-4xl">Create Your Account</b>
             <p class="text-[13px]">Fill in the details below to get started</p>
           </div>
@@ -29,7 +33,7 @@ const checkboxDisable = ref(false);
             <label>Full Name:</label>
             <br />
             <input
-              class="border-[1px] w-88 p-[3px] rounded-[4px] border-gray "
+              class="border-[1px] w-88 p-[3px] rounded-[4px] border-gray"
               type="text"
               placeholder="Enter Your Fullname"
             />
