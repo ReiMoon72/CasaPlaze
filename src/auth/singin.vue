@@ -1,12 +1,92 @@
 <script setup>
 import { ref } from "vue";
 import LoginNavbar from "../components/LoginNavbar.vue";
-
-ref;
+import { ArrowRight } from "@lucide/vue";
+import AuthenticationImage from "../pages/AuthenticationImage.vue";
 </script>
 
 <template>
   <header>
     <LoginNavbar />
   </header>
+
+  <main class="font-inter">
+    <!--Div Parent Element-->
+    <div class="flex justify-between items-center">
+      <!--Image Container-->
+      <div>
+        <AuthenticationImage />
+      </div>
+      <form class="font-inter bg-gray-100 w-[640px] h-[600px] p-2">
+        <div class="flex flex-col justify-center items-start gap-5 px-10 pt-7">
+          <div>
+            <b class="text-4xl">Create Your Account</b>
+            <p class="text-[13px]">Fill in the details below to get started</p>
+          </div>
+          <div>
+            <label>Full Name:</label>
+            <br />
+            <input
+              class="border-[1px] w-100 p-[3px] rounded-[4px] border-gray"
+              type="text"
+              placeholder="Enter Your Fullname"
+            />
+          </div>
+          <div>
+            <label>Email Addres:</label>
+            <br />
+            <input
+              class="border-[1px] p-[3px] rounded-[4px] border-gray w-100"
+              type="email"
+              placeholder="Enter Your Email"
+            />
+          </div>
+          <div>
+            <label>Password:</label>
+            <br />
+            <input
+              class="border-[1px] p-[3px] rounded-[4px] border-gray w-100"
+              type="password"
+              placeholder="Create Password"
+            />
+          </div>
+          <div>
+            <label>Confirm Password:</label>
+            <br />
+            <input
+              class="border-[1px] p-[3px] rounded-[4px] border-gray w-100"
+              type="password"
+              placeholder="Confirm Password"
+            />
+          </div>
+          <!--This is for Terms And Conditions-->
+          <div class="flex items-center gap-2">
+            <input type="checkbox" s />
+            <p class="text-[14px]">
+              I agree to the
+              <span class="text-midOrange font-bold">Terms & Conditions</span>
+              and
+              <span class="text-midOrange font-bold">Privacy Policy</span>
+            </p>
+          </div>
+          <div>
+            <button
+              class="bg-orange-600 text-white flex items-center justify-center gap-[10px] p-1.5 w-100 rounded-md"
+            >
+              Sign Up
+            </button>
+          </div>
+          <div class="text-center">
+            <p>
+              By creating an Account, you agree to our
+              <span class="text-midOrange font-bold">Terms & Conditions</span>
+              <br />
+              and
+              <span class="text-midOrange font-bold">Privacy Policy</span>
+            </p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
 </template>

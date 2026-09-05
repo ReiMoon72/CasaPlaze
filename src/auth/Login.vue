@@ -5,9 +5,15 @@ import LoginNavbar from "../components/LoginNavbar.vue";
 </script>
 
 <template>
+  <header>
+    <LoginNavbar />
+  </header>
 
-    <header>
-        <LoginNavbar />
-    </header>
+  <main class=" font-inter p-2">
+    <div>
+        <div>
 
+        </div>
+    </div>
+  </main>
 </template>

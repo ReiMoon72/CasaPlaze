@@ -22,7 +22,7 @@ const goBackHome = () => {
 
 <template>
   <header class="bg-black font-inter text-white">
-    <div class="flex justify-between items-center p-2">
+    <div class="flex justify-between items-center p-2 md:flex-row flex-col ">
       <div class="flex items-center gap-[10px]">
         <img class="p-2 w-[150px]" :src="NavbarLogo" alt="Logo" />
         <button
@@ -39,7 +39,7 @@ const goBackHome = () => {
         >
           <p class="text-[14px]">Already have a account?</p>
           <button
-            class="bg-midOrange w-[98px] p-1.5 rounded-md cursor-pointer"
+            class="border-[1px] w-[98px] p-1.5 rounded-md cursor-pointer"
             @click="goLogInButton"
           >
             Log In
@@ -48,7 +48,7 @@ const goBackHome = () => {
         <div class="flex items-center gap-[15px]" v-else>
           <p class="text-[14px]">Still have no account?</p>
           <button
-            class="border-[1px] w-[98px] p-1.5 rounded-md cursor-pointer"
+            class="border-[1px] w-[98px] p-1.5 rounded-md cursor-pointer border-midOrange text-midOrange"
             @click="goSignInAccountButton"
           >
             Sign In
