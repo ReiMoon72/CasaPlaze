@@ -29,21 +29,23 @@ const router = createRouter({
       component: () => import("../views/Contact.vue"),
     },
     {
-      path: '/login',
-      name: 'Login',
-      component: () => import('../auth/Login.vue')
+      path: "/login",
+      name: "Login",
+      component: () => import("../auth/Login.vue"),
+      meta: { hideNavbar: true, hiddenSignIn: true },
     },
     {
-      path: '/signin',
+      path: "/signin",
       name: "SignIn",
-      component: () => import("../auth/singin.vue")
+      component: () => import("../auth/singin.vue"),
+      meta: { hideNavbar: true, hiddenLogIn: false },
     },
     //For route page that is not exist in the website
     {
-      path: '/:pathMatch(.*)*',
-      name: 'NOT FOUND',
-      component: () => import('../components/404.vue')
-    }
+      path: "/:pathMatch(.*)*",
+      name: "NOT FOUND",
+      component: () => import("../components/404.vue"),
+    },
   ],
 });
 

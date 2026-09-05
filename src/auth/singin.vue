@@ -1,12 +1,12 @@
 <script setup>
-import { ref } from 'vue';
+import { ref } from "vue";
+import LoginNavbar from "../components/LoginNavbar.vue";
 
-ref
-
+ref;
 </script>
 
 <template>
-
-    <p>singin</p>
-
+  <header>
+    <LoginNavbar />
+  </header>
 </template>

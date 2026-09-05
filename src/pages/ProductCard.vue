@@ -203,13 +203,13 @@ const goSignInButton = () => {
           <p class=" text-[13px]">You can only view it if you have a account and log in into it.</p>
           <div class="flex justify-between items-center">
             <button
-              class="bg-blue-500 w-[150px] p-1 rounded-md cursor-pointer"
+              class="bg-blue-500 w-[150px] p-1 rounded-md cursor-pointer hover:bg-blue-600 duration-300"
               @click="goLoginButton"
             >
               Yes
             </button>
             <button
-              class="border-[2px] w-[150px] p-1 rounded-md border-red-500 cursor-pointer"
+              class="border-[2px] w-[150px] h-[35px] text-center p-1 rounded-md border-red-500 cursor-pointer hover:bg-red-600 duration-300 hover:border-none"
               @click="goSignInButton"
             >
               No

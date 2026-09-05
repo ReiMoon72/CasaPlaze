@@ -1,12 +1,13 @@
 <script setup>
-import { ref } from 'vue';
-
-ref
-
+import { ref } from "vue";
+import LoginLeftImage from "../assets/img/backgroundHomeImage.png";
+import LoginNavbar from "../components/LoginNavbar.vue";
 </script>
 
 <template>
 
-    <p>Login</p>
+    <header>
+        <LoginNavbar />
+    </header>
 
 </template>
