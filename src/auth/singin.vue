@@ -3,6 +3,8 @@ import { ref } from "vue";
 import LoginNavbar from "../components/LoginNavbar.vue";
 import { ArrowRight } from "@lucide/vue";
 import AuthenticationImage from "../pages/AuthenticationImage.vue";
+
+const checkboxDisable = ref(false);
 </script>
 
 <template>
@@ -12,14 +14,14 @@ import AuthenticationImage from "../pages/AuthenticationImage.vue";
 
   <main class="font-inter">
     <!--Div Parent Element-->
-    <div class="flex justify-between items-center">
+    <div class="flex justify-between items-center flex-col md:flex-row">
       <!--Image Container-->
       <div>
         <AuthenticationImage />
       </div>
-      <form class="font-inter bg-gray-100 w-[640px] h-[600px] p-2">
-        <div class="flex flex-col justify-center items-start gap-5 px-10 pt-7">
-          <div>
+      <form class="font-inter bg-gray-100 md:w-[660px] w-full h-[650px] md:h-[630px] p-2" >
+        <div class="flex flex-col justify-center items-center gap-5 px-10 pt-7">
+          <div class=" flex flex-col items-start justify-start">
             <b class="text-4xl">Create Your Account</b>
             <p class="text-[13px]">Fill in the details below to get started</p>
           </div>
@@ -27,7 +29,7 @@ import AuthenticationImage from "../pages/AuthenticationImage.vue";
             <label>Full Name:</label>
             <br />
             <input
-              class="border-[1px] w-100 p-[3px] rounded-[4px] border-gray"
+              class="border-[1px] w-88 p-[3px] rounded-[4px] border-gray "
               type="text"
               placeholder="Enter Your Fullname"
             />
@@ -36,7 +38,7 @@ import AuthenticationImage from "../pages/AuthenticationImage.vue";
             <label>Email Addres:</label>
             <br />
             <input
-              class="border-[1px] p-[3px] rounded-[4px] border-gray w-100"
+              class="border-[1px] p-[3px] rounded-[4px] border-gray w-88"
               type="email"
               placeholder="Enter Your Email"
             />
@@ -45,7 +47,7 @@ import AuthenticationImage from "../pages/AuthenticationImage.vue";
             <label>Password:</label>
             <br />
             <input
-              class="border-[1px] p-[3px] rounded-[4px] border-gray w-100"
+              class="border-[1px] p-[3px] rounded-[4px] border-gray w-88"
               type="password"
               placeholder="Create Password"
             />
@@ -54,14 +56,14 @@ import AuthenticationImage from "../pages/AuthenticationImage.vue";
             <label>Confirm Password:</label>
             <br />
             <input
-              class="border-[1px] p-[3px] rounded-[4px] border-gray w-100"
+              class="border-[1px] p-[3px] rounded-[4px] border-gray w-88"
               type="password"
               placeholder="Confirm Password"
             />
           </div>
           <!--This is for Terms And Conditions-->
           <div class="flex items-center gap-2">
-            <input type="checkbox" s />
+            <input type="checkbox" v-model="checkboxDisable" />
             <p class="text-[14px]">
               I agree to the
               <span class="text-midOrange font-bold">Terms & Conditions</span>
@@ -71,7 +73,8 @@ import AuthenticationImage from "../pages/AuthenticationImage.vue";
           </div>
           <div>
             <button
-              class="bg-orange-600 text-white flex items-center justify-center gap-[10px] p-1.5 w-100 rounded-md"
+              class="bg-orange-600 text-white flex items-center justify-center gap-[10px] p-1.5 w-88 rounded-md cursor-pointer"
+              :disabled="!checkboxDisable"
             >
               Sign Up
             </button>

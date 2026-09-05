@@ -1,4 +1,5 @@
 <script setup>
+import { PaperBag, Headset } from "@lucide/vue";
 import LoginLeftImage from "../assets/img/backgroundHomeImage.png";
 </script>
 
@@ -7,7 +8,7 @@ import LoginLeftImage from "../assets/img/backgroundHomeImage.png";
     class="min-h-screen w-full bg-center bg-cover font-inter text-white p-3"
     :style="{ backgroundImage: `url(${LoginLeftImage})` }"
   >
-    <div>
+    <div class="md:w-170 w-full flex flex-col justify-center items-start p-8 gap-[9px]">
       <div>
         <p class="text-4xl font-semibold">
           Welcome Back to <br />
@@ -20,6 +21,42 @@ import LoginLeftImage from "../assets/img/backgroundHomeImage.png";
           Log in to continue shopping the best products, <br />
           exclusive deals, and more.
         </p>
+      </div>
+      <!--For Icon and text-->
+      <div class=" flex flex-col gap-[30px] py-[10px]">
+        <!--First-->
+        <div class=" flex items-center gap-2">
+          <PaperBag class="bg-gray p-[7px] rounded-full" size="50" />
+          <div>
+            <b>Wide Selection</b>
+            <p class="text-[13px]">
+              Browse throusands of products <br />
+              across various categories.
+            </p>
+          </div>
+        </div>
+        <!--Second-->
+        <div class=" flex items-center gap-2">
+          <Headset class="bg-gray p-[7px] rounded-full" size="50" />
+          <div>
+            <b>Quality Customer Support</b>
+            <p class="text-[13px]">
+              Rest assure that you'll have <br />
+              the best Customer Support.
+            </p>
+          </div>
+        </div>
+        <!--Third-->
+        <div class=" flex items-center gap-2">
+          <Headset class="bg-gray p-[7px] rounded-full" size="50" />
+          <div>
+            <b>Quality Customer Support</b>
+            <p class="text-[13px]">
+              Rest assure that you'll have <br />
+              the best Customer Support.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </main>

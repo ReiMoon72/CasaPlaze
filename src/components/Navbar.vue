@@ -17,6 +17,10 @@ const router = useRouter();
 const loginButton = () => {
   router.push('/login')
 }
+
+const signinButton = () => {
+  router.push('/signin')
+}
 </script>
 
 <template>
@@ -40,7 +44,7 @@ const loginButton = () => {
       <!--Log-In / Sign - Up Button-->
       <div class="font-semibold flex items-center gap-5" v-show="signinOpen">
         <button class="border-[1px] p-1.5 w-23 rounded-md cursor-pointer" @click="loginButton">Log In</button>
-        <button class="bg-midOrange p-1.5 w-23 rounded-md cursor-pointer">Sign up</button>
+        <button class="bg-midOrange p-1.5 w-23 rounded-md cursor-pointer" @click="signinButton">Sign up</button>
       </div>
     </div>
   </nav>
