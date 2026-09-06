@@ -5,7 +5,7 @@ import LoginLeftImage from "../assets/img/backgroundHomeImage.png";
 
 <template>
   <main
-    class="h-160 md:w-190 lg:w-130 w-[375px] bg-center bg-cover font-inter text-white p-3"
+    class="h-160 md:w-190 lg:w-140 w-[375px] bg-center bg-cover font-inter text-white p-3"
     :style="{ backgroundImage: `url(${LoginLeftImage})` }"
   >
     <div class="md:w-186 sm: w-full flex flex-col justify-center items-start p-8 gap-[9px] lg:w-187">
