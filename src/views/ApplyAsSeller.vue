@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import SellerIllustration from "../assets/img/Seller_Illustration.png";
 import ReasonToSell from "../pages/ReasonToSell.vue";
+import SellerForm from "../pages/SellerForm.vue";
 </script>
 
 <template>
@@ -32,6 +33,9 @@ import ReasonToSell from "../pages/ReasonToSell.vue";
     <div>
       <div>
         <ReasonToSell />
+      </div>
+      <div>
+        <SellerForm />
       </div>
     </div>
   </main>
