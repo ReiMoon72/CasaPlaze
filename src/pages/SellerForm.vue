@@ -8,6 +8,7 @@ import { ref } from "vue";
         <!--Form Header-->
       <div>
         <b>Seller</b>
+        <p>Fill in the information below to start the</p>
       </div>
     </div>
   </form>

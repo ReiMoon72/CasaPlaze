@@ -13,30 +13,23 @@ import SellerForm from "../pages/SellerForm.vue";
     <div class="flex flex-col gap-[5px] animate-fade-up">
       <div>
         <b class="text-midOrange">BECOME AS SELLER</b>
+        <div class="w-25 h-[3px] bg-midOrange"></div>
       </div>
       <div class="flex flex-col gap-[5px]">
         <b class="text-5xl">
-          Apply as a <br />
-          <span class="text-midOrange">Seller</span>
+          Turn Your Products<br />
+          <span class="text-midOrange">Into Opportunities</span>
         </b>
-        <div class="w-25 h-[3px] bg-midOrange"></div>
         <p class="text-[13px]">
           Turn your products into opportunities. Join CasaPlaze <br />
           Marketplace and reach more customer, grow your business, <br />
           and be part of our trusted ccommunity.
         </p>
       </div>
+      <!--Button-->
+      <div class="bg-midOrange w-40 text-center rounded-full text-white p-2 hover:bg-orange-600 cursor-pointer duration-300">
+        <button class="cursor-pointer">Apply as Seller -></button>
+      </div>
     </div>
   </header>
-
-  <main>
-    <div>
-      <div>
-        <ReasonToSell />
-      </div>
-      <div>
-        <SellerForm />
-      </div>
-    </div>
-  </main>
 </template>
