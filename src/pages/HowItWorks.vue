@@ -17,7 +17,7 @@ import { ref } from "vue";
         </p>
       </div>
       <!--Block Of Containers-->
-      <div class="grid grid-cols-2 grid-rows-1 gap-x-30 gap-y-5">
+      <div class="grid md:grid-cols-2 grid-rows-1 grid-cols-1  gap-x-30 gap-y-5">
         <!--First Container-->
         <div
           class="w-43 p-3 flex flex-col text-center items-center rounded-md shadow-md h-53"

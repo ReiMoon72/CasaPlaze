@@ -4,6 +4,7 @@ import SellerIllustration from "../assets/img/Seller_Illustration.png";
 import ReasonToSell from "../pages/ReasonToSell.vue";
 import SellerForm from "../pages/SellerForm.vue";
 import HowItWorks from "../pages/HowItWorks.vue";
+import BenefitsSeller from "../pages/BenefitsSeller.vue";
 </script>
 
 <template>
@@ -43,6 +44,9 @@ import HowItWorks from "../pages/HowItWorks.vue";
       </div>
       <div>
         <HowItWorks />
+      </div>
+      <div>
+        <BenefitsSeller />
       </div>
     </div>
   </main>
