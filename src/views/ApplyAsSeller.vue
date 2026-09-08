@@ -5,6 +5,13 @@ import ReasonToSell from "../pages/ReasonToSell.vue";
 import SellerForm from "../pages/SellerForm.vue";
 import HowItWorks from "../pages/HowItWorks.vue";
 import BenefitsSeller from "../pages/BenefitsSeller.vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const applyAsSellerButton = () => {
+  router.push('/apply-form')
+}
 </script>
 
 <template>
@@ -32,7 +39,7 @@ import BenefitsSeller from "../pages/BenefitsSeller.vue";
       <div
         class="bg-midOrange w-40 text-center rounded-full text-white p-2 hover:bg-orange-600 cursor-pointer duration-300"
       >
-        <button class="cursor-pointer">Apply as Seller -></button>
+        <button class="cursor-pointer" @click="applyAsSellerButton">Apply as Seller -></button>
       </div>
     </div>
   </header>

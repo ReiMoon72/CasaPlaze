@@ -40,6 +40,11 @@ const router = createRouter({
       component: () => import("../auth/singin.vue"),
       meta: { hideNavbar: true, hiddenLogIn: false },
     },
+    {
+      path: "/apply-form",
+      name: "ApplyForm",
+      component: () => import('../pages/SellerForm.vue')
+    },
     //For route page that is not exist in the website
     {
       path: "/:pathMatch(.*)*",
