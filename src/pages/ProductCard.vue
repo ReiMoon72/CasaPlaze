@@ -27,12 +27,12 @@ const buttonShowModel = () => {
 };
 
 const goLoginButton = () => {
-    router.push('/login')
-}
+  router.push("/login");
+};
 
 const goSignInButton = () => {
-    router.push('/signin')
-}
+  router.push("/signin");
+};
 </script>
 
 <template>
@@ -188,35 +188,48 @@ const goSignInButton = () => {
   </main>
 
   <!--Modal-->
-  <main class="font-inter p-2 text-white animate-modal-pop" v-show="showModel">
-    <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
-    >
-      <div class="bg-gray relative w-[90%] max-w-md rounded-md shadow-2xl p-2">
-        <div class="flex justify-end items-end p-1">
-          <button class="cursor-pointer" @click="closeButton">
-            <X color="white" size="30" class="bg-red-500 rounded-full" />
-          </button>
-        </div>
-        <div class="p-2 flex flex-col gap-[10px]">
-          <b>Do you alrady have a account?</b>
-          <p class=" text-[13px]">You can only view it if you have a account and log in into it.</p>
-          <div class="flex justify-between items-center">
-            <button
-              class="bg-blue-500 w-[150px] p-1 rounded-md cursor-pointer hover:bg-blue-600 duration-300"
-              @click="goLoginButton"
-            >
-              Yes
+  <transition
+    enter-active-class="transition duration-300 ease-out"
+    enter-from-class="opacity-0 scale-95"
+    enter-to-class="opacity-100 scale-100"
+    leave-active-class="transition duration-200 ease-in"
+    leave-from-class="opacity-100 scale-100"
+    leave-to-class="opacity-0 scale-95"
+  >
+    <main class="font-inter p-2 text-white" v-show="showModel">
+      <div
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+      >
+        <div
+          class="bg-gray relative w-[90%] max-w-md rounded-md shadow-2xl p-2"
+        >
+          <div class="flex justify-end items-end p-1">
+            <button class="cursor-pointer" @click="closeButton">
+              <X color="white" size="30" class="bg-red-500 rounded-full" />
             </button>
-            <button
-              class="border-[2px] w-[150px] h-[35px] text-center p-1 rounded-md border-red-500 cursor-pointer hover:bg-red-600 duration-300 hover:border-none"
-              @click="goSignInButton"
-            >
-              No
-            </button>
+          </div>
+          <div class="p-2 flex flex-col gap-[10px]">
+            <b>Do you alrady have a account?</b>
+            <p class="text-[13px]">
+              You can only view it if you have a account and log in into it.
+            </p>
+            <div class="flex justify-between items-center">
+              <button
+                class="bg-blue-500 w-[150px] p-1 rounded-md cursor-pointer hover:bg-blue-600 duration-300"
+                @click="goLoginButton"
+              >
+                Yes
+              </button>
+              <button
+                class="border-[2px] w-[150px] h-[35px] text-center p-1 rounded-md border-red-500 cursor-pointer hover:bg-red-600 duration-300 hover:border-none"
+                @click="goSignInButton"
+              >
+                No
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </main>
+    </main>
+  </transition>
 </template>

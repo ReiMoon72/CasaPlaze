@@ -5,7 +5,9 @@ import { ref } from "vue";
 
 <template>
   <main class="font-inter p-2">
-    <div class="flex justify-around items-center p-8 flex-col gap-3 md:flex-row">
+    <div
+      class="flex justify-around items-center p-8 flex-col gap-3 md:flex-row"
+    >
       <div class="flex flex-col gap-2">
         <b class="text-midOrange">WHY SELL WITH US</b>
         <div class="bg-midOrange w-10 h-[3px]"></div>

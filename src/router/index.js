@@ -43,7 +43,7 @@ const router = createRouter({
     {
       path: "/apply-form",
       name: "ApplyForm",
-      component: () => import('../pages/SellerForm.vue')
+      component: () => import('../views/SellerForm.vue')
     },
     //For route page that is not exist in the website
     {
