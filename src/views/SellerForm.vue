@@ -3,6 +3,7 @@ import { ref } from "vue";
 import FormImageBackground from "../assets/img/ApplyFormHeaderImage.png";
 import FormBenefits from "../pages/FormBenefits.vue";
 import ApplicationProcess from "../pages/ApplicationProcess.vue";
+import FormApplication from "../pages/FormApplication.vue";
 </script>
 
 <template>
@@ -34,6 +35,9 @@ import ApplicationProcess from "../pages/ApplicationProcess.vue";
     <div>
       <FormBenefits />
       <ApplicationProcess />
+    </div>
+    <div>
+      <FormApplication />
     </div>
   </main>
 </template>
