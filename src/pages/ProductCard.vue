@@ -10,6 +10,7 @@ import {
   BookText,
   PawPrint,
   X,
+  SportShoe
 } from "@lucide/vue";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
@@ -161,6 +162,21 @@ const goSignInButton = () => {
         <BookText class="bg-orange-300 p-[8px] w-fit rounded-full" size="60" />
         <div class="text-center">
           <b>School Supplies</b>
+          <p>Product Item Count</p>
+          <button
+            class="border-[1px] p-1.5 w-[150px] rounded-md cursor-pointer text-midOrange border-midOrange font-bold"
+          >
+            View Product
+          </button>
+        </div>
+      </div>
+      <!--Nineth Product Card-->
+      <div
+        class="bg-gray-50 w-45 h-[190px] rounded-md shadow-md/30 flex flex-col items-center justify-center p-2"
+      >
+        <SportShoe class="bg-orange-300 p-[8px] w-fit rounded-full" size="60" />
+        <div class="text-center">
+          <b>Shoes & Bags</b>
           <p>Product Item Count</p>
           <button
             class="border-[1px] p-1.5 w-[150px] rounded-md cursor-pointer text-midOrange border-midOrange font-bold"
