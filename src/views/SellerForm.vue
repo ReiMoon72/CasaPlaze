@@ -32,12 +32,14 @@ import FormApplication from "../pages/FormApplication.vue";
   </header>
 
   <main>
-    <div>
-      <FormBenefits />
-      <ApplicationProcess />
-    </div>
-    <div>
-      <FormApplication />
+    <div class="flex items-center justify-around md:flex-row flex-col flex-wrap">
+      <div class=" flex md:flex-col flex-row flex-wrap">
+        <FormBenefits />
+        <ApplicationProcess />
+      </div>
+      <div>
+        <FormApplication />
+      </div>
     </div>
   </main>
 </template>
