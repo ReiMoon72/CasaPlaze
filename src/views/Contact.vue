@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import ContactImage from "../assets/img/Contact_Background.png";
 import ContactReach from "../pages/ContactReach.vue";
+import ContactForm from "../pages/ContactForm.vue";
 </script>
 
 <template>
@@ -22,10 +23,13 @@ import ContactReach from "../pages/ContactReach.vue";
     </div>
   </header>
 
-  <main>
-    <div>
+  <main class="p-2">
+    <div class="flex justify-around items-center p-10">
       <div>
         <ContactReach />
+      </div>
+      <div>
+        <ContactForm />
       </div>
     </div>
   </main>
