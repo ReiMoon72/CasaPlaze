@@ -4,4 +4,10 @@ const api = axios.create({
   baseURL: "/api/auth",
 });
 
-export default { api };
+const userCreating = axios.create({
+  baseURL: "/api",
+});
+
+export { api, userCreating };
+
+export default api;

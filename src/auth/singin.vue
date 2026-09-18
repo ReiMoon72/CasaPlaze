@@ -3,10 +3,46 @@ import { ref } from "vue";
 import LoginNavbar from "../components/LoginNavbar.vue";
 import { ArrowRight } from "@lucide/vue";
 import AuthenticationImage from "../pages/AuthenticationImage.vue";
+import { useRouter } from "vue-router";
+import { userCreating } from "../services/ApiUrl.js";
+
+const router = useRouter();
 
 const checkboxDisable = ref(false);
+const fullName = ref("");
+const phoneNumber = ref("");
+const email = ref("");
+const password = ref("");
+const confirmPassword = ref("");
+//For the action if the password is the same
+const passwordIsNotTheSame = ref("");
 
+const buttonSignIn = async () => {
+  try {
+    //Confirming if the password is the same
+    if (password != confirmPassword) {
+      return (passwordIsNotTheSame.value = "The Password is not the same");
+    }
 
+    const creatingUserResponse = await userCreating.post("/singin", {
+      fullName: fullName.value,
+      email: email.value,
+      password: password.value,
+      phoneNumber: phoneNumber.value,
+    });
+
+    localStorage.setItem("token", creatingUserResponse.data.token);
+
+    router.push("/login");
+    fullName.value = "",
+    password.value = "";
+    confirmPassword.value = "";
+    email.value = "";
+    phoneNumber.value = "";
+  } catch (error) {
+    console.log("There was a error happening");
+  }
+};
 </script>
 
 <template>
@@ -42,6 +78,18 @@ const checkboxDisable = ref(false);
             />
           </div>
           <div>
+            <label>Contact Person <span class="text-red-600">*</span></label>
+            <br />
+            <input
+              class="border-[1px] w-88 p-[3px] rounded-[4px] border-gray"
+              type="tel"
+              v-model="phoneNumber"
+              pattern="(+639|09)\d{9}"
+              placeholder="09654214821 or +63542145154"
+              required
+            />
+          </div>
+          <div>
             <label>Email Addres:</label>
             <br />
             <input
@@ -71,6 +119,7 @@ const checkboxDisable = ref(false);
               placeholder="Confirm Password"
             />
           </div>
+          <p class="text-red-700 font-semibold">{{ passwordIsNotTheSame }}</p>
           <!--This is for Terms And Conditions-->
           <div class="flex items-center gap-2">
             <input type="checkbox" v-model="checkboxDisable" />
@@ -83,8 +132,14 @@ const checkboxDisable = ref(false);
           </div>
           <div>
             <button
-              class="bg-orange-600 text-white flex items-center justify-center gap-[10px] p-1.5 w-88 rounded-md cursor-pointer"
+              class="bg-orange text-white flex items-center justify-center gap-[10px] p-1.5 w-88 rounded-md duration-300"
+              @click="buttonSignIn"
               :disabled="!checkboxDisable"
+              :class="
+                !checkboxDisable
+                  ? 'bg-gray-800 text-white cursor-not-allowed'
+                  : 'bg-orange-600 cursor-pointer'
+              "
             >
               Sign Up
             </button>
