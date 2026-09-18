@@ -5,6 +5,8 @@ import { ArrowRight } from "@lucide/vue";
 import AuthenticationImage from "../pages/AuthenticationImage.vue";
 
 const checkboxDisable = ref(false);
+
+
 </script>
 
 <template>
@@ -35,6 +37,7 @@ const checkboxDisable = ref(false);
             <input
               class="border-[1px] w-88 p-[3px] rounded-[4px] border-gray"
               type="text"
+              v-model="fullName"
               placeholder="Enter Your Fullname"
             />
           </div>
@@ -44,6 +47,7 @@ const checkboxDisable = ref(false);
             <input
               class="border-[1px] p-[3px] rounded-[4px] border-gray w-88"
               type="email"
+              v-model="email"
               placeholder="Enter Your Email"
             />
           </div>
@@ -53,6 +57,7 @@ const checkboxDisable = ref(false);
             <input
               class="border-[1px] p-[3px] rounded-[4px] border-gray w-88"
               type="password"
+              v-model="password"
               placeholder="Create Password"
             />
           </div>
@@ -62,6 +67,7 @@ const checkboxDisable = ref(false);
             <input
               class="border-[1px] p-[3px] rounded-[4px] border-gray w-88"
               type="password"
+              v-model="confirmPassword"
               placeholder="Confirm Password"
             />
           </div>
