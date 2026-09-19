@@ -6,7 +6,7 @@ export async function userCreating(req, res) {
     const { fullName, phoneNumber, email, password } = req.body;
 
     //Checking if the user does fulfill all the requirements need to input
-    if (!fullName || phoneNumber || email || password) {
+    if (!fullName || !phoneNumber || !email || !password) {
       console.log("Missing Field");
       return res.status(400).json({ msg: "You forgot to input." });
     }
@@ -32,15 +32,15 @@ export async function userCreating(req, res) {
       jwtToken,
       user: {
         id: createUser.UserID,
-        email: creatingUser.Email,
-        fullName: creatingUser.Username,
-        passsoword: creatingUser.password,
+        email: createUser.Email,
+        fullName: createUser.Username,
+        passsoword: createUser.password,
       },
     });
   } catch (error) {
-    console.log("Error has Occured" + error)
+    console.log("Error has Occured" + error);
     res.status(500).json({
-        msg: 'Erorr has occured'
-    })
+      msg: "Erorr has occured",
+    });
   }
 }

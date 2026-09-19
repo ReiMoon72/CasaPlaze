@@ -1,8 +1,9 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import createUser from "./routes/createUser.js";
 import { connectedDB } from "./db/Database.js";
+import createUser from "./routes/createUser.js";
+
 dotenv.config();
 const PORT = process.env.PORT || 5001;
 
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use("/api", createUser);
 
 connectedDB();
-app.listen((PORT) => {
+
+app.listen(PORT, () => {
   console.log("Server Has Been Start");
 });

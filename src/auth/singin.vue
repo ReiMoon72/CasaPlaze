@@ -20,11 +20,11 @@ const passwordIsNotTheSame = ref("");
 const buttonSignIn = async () => {
   try {
     //Confirming if the password is the same
-    if (password != confirmPassword) {
+    if (password.value != confirmPassword.value) {
       return (passwordIsNotTheSame.value = "The Password is not the same");
     }
 
-    const creatingUserResponse = await userCreating.post("/singin", {
+    const creatingUserResponse = await userCreating.post("/signin", {
       fullName: fullName.value,
       email: email.value,
       password: password.value,

@@ -15,10 +15,8 @@ const dbConfiguration = {
   },
 };
 
-const pool = new sql.ConnectionPool(config);
-
 export const promisePool = sql
-  .connect(config)
+  .connect(dbConfiguration)
   .then((pool) => {
     return pool;
   })
@@ -36,4 +34,4 @@ export const connectedDB = async () => {
   }
 };
 
-export default dbConfig;
+export default sql;
