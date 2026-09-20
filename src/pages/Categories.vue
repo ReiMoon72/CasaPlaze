@@ -16,6 +16,10 @@ const router = useRouter();
 const categoriesButton = () => {
   router.push('/categories')
 }
+
+const categoriesShopButton = () => {
+  router.push('/categories')
+}
 </script>
 
 <template>
@@ -24,7 +28,7 @@ const categoriesButton = () => {
       <!--Navigations-->
       <div class="flex justify-between items-center px-2 py-1">
         <b class="text-[17px]">Shop Categories</b>
-        <button>View all categories →</button>
+        <button class="cursor-pointer hover:text-gray duration-300" @click="categoriesShopButton">View all categories →</button>
       </div>
       <!--Categories-->
       <div

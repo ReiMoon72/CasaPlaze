@@ -1,2 +1,1 @@
-SELECT *
-FROM   users;
+DELETE FROM users WHERE UserID IN(8)

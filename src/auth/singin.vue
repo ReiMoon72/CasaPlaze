@@ -33,12 +33,12 @@ const buttonSignIn = async () => {
 
     localStorage.setItem("token", creatingUserResponse.data.token);
 
-    router.push("/login");
     fullName.value = "",
     password.value = "";
     confirmPassword.value = "";
     email.value = "";
     phoneNumber.value = "";
+    router.push("/login");
   } catch (error) {
     console.log("There was a error happening");
   }
@@ -53,14 +53,14 @@ const buttonSignIn = async () => {
   <main class="font-inter">
     <!--Div Parent Element-->
     <div
-      class="flex justify-between items-center flex-col lg:flex-row md:flex-col sm:flex-col md:flex-wrap lg:flex-nowrap gap-[10px] xl:pb-5"
+      class="flex justify-between items-center flex-col lg:flex-row md:flex-col sm:flex-col md:flex-wrap lg:flex-nowrap gap-[10px] sm:pb-5"
     >
       <!--Image Container-->
       <div>
         <AuthenticationImage />
       </div>
       <form
-        class="font-inter bg-gray-100 md:w-[600px] rounded-xl shadow-2xl m-auto w-93 h-[680px] md:h-[630px] p-2"
+        class="font-inter bg-gray-100 md:w-[600px] rounded-xl shadow-2xl m-auto w-93 h-[680px] md:h-[670px] p-2"
       >
         <div class="flex flex-col justify-center items-center gap-5 px-10 pt-7">
           <div class="flex flex-col items-start justify-start">

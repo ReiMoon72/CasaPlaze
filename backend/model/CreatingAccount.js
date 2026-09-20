@@ -13,10 +13,11 @@ export async function createUser(fullName, phoneNumber, email, password) {
 
   if (checkingUser.recordset.length > 0) {
     console.log("User is already created");
+    return;
   }
 
   //Hashing the password for safety of the users information
-  const passwordHashhing = await bcrypt.genSalt(12);
+  const passwordHashhing = await bcrypt.genSalt(10);
   const hashPassword = await bcrypt.hash(password, passwordHashhing);
 
   //Inserting the users
@@ -25,10 +26,8 @@ export async function createUser(fullName, phoneNumber, email, password) {
     .input("fullName", sql.VarChar, fullName)
     .input("email", sql.VarChar, email)
     .input("phoneNumber", sql.VarChar, String(phoneNumber))
-    .input("password", sql.VarChar, password)
+    .input("password", sql.VarChar, hashPassword)
     .query(
       `INSERT INTO users (Username, Email, Phonenumber, Password) VALUES (@fullName, @email, @phoneNumber, @password)`,
     );
-
-  return creatingUser.recordset[0];
 }
