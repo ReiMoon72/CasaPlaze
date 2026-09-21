@@ -2,15 +2,42 @@
 import { ref } from "vue";
 import LoginNavbar from "../components/LoginNavbar.vue";
 import AuthenticationImage from "../pages/AuthenticationImage.vue";
+import { useRouter } from "vue-router";
+import { userAuthentication } from "../store/authentication.js";
 
+const auth = userAuthentication();
 const emailErorr = ref("");
-const emailUserAdmin = ref("");
+const emailUser = ref("");
+const password = ref("");
+const loginError = ref("");
+const router = useRouter();
 
-function loginButton() {
-  if (!emailUserAdmin.includes("@")) {
-    emailErorr.value = "The Email has no @";
+async function loginButton() {
+  try {
+    const loginProcedure = await auth.login(emailUser.value, password.value);
+    const user = loginProcedure.user;
+
+    if (user.role === "admin") {
+      router.push("/admin-dashboard");
+    } else {
+      router.push("/home-dashboard");
+    }
+  } catch (error) {
+    console.error (error);
+    loginError.value = "LoginFailed";
   }
+
+  // if (!emailUser.includes("@")) {
+  //   emailErorr.value = "The Email has no @";
+  // }
+
+  emailUser.value = "";
+  password.value = "";
 }
+
+const forgotPassword = () => {
+  router.push("/forgot-password");
+};
 </script>
 
 <template>
@@ -42,7 +69,7 @@ function loginButton() {
             <input
               class="border-[1px] border-gray rounded-[4px] p-[4px] w-[320px]"
               type="email"
-              v-model="emailUserAdmin"
+              v-model="emailUser"
               placeholder="Enter Your Email..."
             />
           </div>
@@ -52,14 +79,17 @@ function loginButton() {
             <input
               class="border-[1px] border-gray rounded-[4px] p-[4px] bg-white w-[320px]"
               type="password"
+              v-model="password"
               placeholder="Enter Your Password..."
             />
             <p class="text-red-700">{{ emailErorr }}</p>
+            <p class="text-red-700">{{ loginError }}</p>
           </div>
           <!--Forgot Password-->
           <div>
             <button
               class="text-midOrange font-semibold text-[13px] cursor-pointer"
+              @click="forgotPassword"
             >
               Forgot Passoword
             </button>

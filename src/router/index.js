@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { userAuthentication } from "../store/authentication.js";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -45,6 +46,21 @@ const router = createRouter({
       name: "ApplyForm",
       component: () => import("../views/SellerForm.vue"),
     },
+    {
+      path: "/forgot-password",
+      name: "ForgotPassword",
+      component: () => import("../auth/ForgetPassword.vue"),
+    },
+    {
+      path: "/home-dashboard",
+      name: "UserDashboard",
+      component: () => import("../user-pages/UserHome.vue"),
+    },
+    {
+      path: "/admin-dashboard",
+      name: "AdminDashboard",
+      component: () => import("../admin-pages/AdmiDashBoard.vue"),
+    },
     //For route page that is not exist in the website
     {
       path: "/:pathMatch(.*)*",
@@ -52,6 +68,23 @@ const router = createRouter({
       component: () => import("../components/404.vue"),
     },
   ],
+});
+
+router.beforeEach((to, from) => {
+  const authentication = userAuthentication();
+
+  if (!authentication.user) {
+    authentication.loadUser();
+  }
+
+  const protectedRouter = ["UserDashboard", "AdminDashboard"];
+  const protectedRoute = protectedRouter.includes(to.name);
+
+  if (protectedRoute && !authentication.user) {
+    return { name: "Login" };
+  }
+
+  return true;
 });
 
 export default router;
