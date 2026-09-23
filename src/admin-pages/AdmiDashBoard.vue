@@ -4,6 +4,6 @@ import { ref } from "vue";
 
 <template>
   <div>
-    <p>Hello WOrld</p>
+    <p>Hello admin</p>
   </div>
 </template>

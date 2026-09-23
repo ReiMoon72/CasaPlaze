@@ -55,6 +55,7 @@ const router = createRouter({
       path: "/home-dashboard",
       name: "UserDashboard",
       component: () => import("../user-pages/UserHome.vue"),
+      meta: {hideNavbar: true, hideFooter: true}
     },
     {
       path: "/admin-dashboard",

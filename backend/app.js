@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { connectedDB } from "./db/Database.js";
 import createUser from "./routes/createUser.js";
+import userloginroute from './routes/LoginRoutes.js'
 
 dotenv.config();
 const PORT = process.env.PORT || 5001;
@@ -12,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api", createUser);
+app.use("/api/auth", userloginroute)
 
 connectedDB();
 

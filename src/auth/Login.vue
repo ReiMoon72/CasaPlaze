@@ -12,28 +12,24 @@ const password = ref("");
 const loginError = ref("");
 const router = useRouter();
 
-async function loginButton() {
+const loginButton = async () => {
   try {
     const loginProcedure = await auth.login(emailUser.value, password.value);
-    const user = loginProcedure.user;
+    const userAcc = loginProcedure.userAcc;
 
-    if (user.role === "admin") {
+    if (userAcc.role === "admin") {
       router.push("/admin-dashboard");
     } else {
       router.push("/home-dashboard");
     }
   } catch (error) {
-    console.error (error);
-    loginError.value = "LoginFailed";
+    console.error("Log In Failed" +error);
+    loginError.value = "Login Failed";
   }
-
-  // if (!emailUser.includes("@")) {
-  //   emailErorr.value = "The Email has no @";
-  // }
 
   emailUser.value = "";
   password.value = "";
-}
+};
 
 const forgotPassword = () => {
   router.push("/forgot-password");

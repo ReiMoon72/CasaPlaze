@@ -11,5 +11,5 @@ const route = useRoute();
 
     <Navbar v-if="!route.meta.hideNavbar" />
     <RouterView />
-    <Footer />
+    <Footer v-if="!route.meta.hideFooter" />
 </template>

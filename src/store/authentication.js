@@ -11,18 +11,18 @@ export const userAuthentication = defineStore("auth", {
     async login(emailUser, password) {
       try {
         const responses = await api.post("/login", {
-          email,
+          emailUser,
           password,
         });
 
         //store the user
-        this.user = responses.data.user;
+        this.user = responses.data.userAcc;
         //store the token/JWT
-        this.token = responses.data.token;
+        this.token = responses.data.tokenJWT;
 
         //saves to the localstorage
         localStorage.setItem("user", JSON.stringify(this.user));
-        localStorage.setItem("token", responses.data.token);
+        localStorage.setItem("token", this.token);
 
         return responses.data;
       } catch (error) {
@@ -41,7 +41,7 @@ export const userAuthentication = defineStore("auth", {
       const tokenDatas = localStorage.getItem("token");
 
       if (userDatas) {
-        this.user = localStorage.getItem("user");
+        this.user = JSON.parse(userDatas)
       }
 
       if (tokenDatas) {

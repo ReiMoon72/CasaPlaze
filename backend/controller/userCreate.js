@@ -11,6 +11,7 @@ export async function userCreating(req, res) {
       return res.status(400).json({ msg: "You forgot to input." });
     }
 
+    //Inputing the user dataf
     const userCreates = await createUser(
       fullName,
       phoneNumber,
@@ -18,13 +19,15 @@ export async function userCreating(req, res) {
       password,
     );
 
+    //Execute if the user is already created
     if (!userCreates) {
       return res.status(409).json({
         msg: "The User is already created",
       });
     }
+
     //Creating a JWT (JSON Web Token)
-    const jwtToken = generateToken(creatingUser);
+    const jwtToken = generateToken(userCreates);
 
     //Applying a JWT to the account
     res.status(201).json({
