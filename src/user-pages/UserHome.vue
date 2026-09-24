@@ -1,14 +1,14 @@
 <script setup>
 import { ref } from "vue";
-import { userAuthentication } from "../store/authentication.js";
+import UserNavbar from "../user_compoenents/UserNavbar.vue";
 
-const authenUser = userAuthentication();
 </script>
 
 <template>
-  <div>
+  <UserNavbar />
+  <!-- <div>
     <p>
       Hello <span class="font-bold">{{ authenUser.user?.name }}</span>
     </p>
-  </div>
+  </div> -->
 </template>
