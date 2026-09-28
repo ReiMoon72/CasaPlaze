@@ -1,14 +1,27 @@
 <script setup>
-import { Hand, Menu } from "@lucide/vue";
+import { ArrowDown, Hand, Menu } from "@lucide/vue";
 import logoimage from "../assets/img/laguertaLogo.png";
 import { userAuthentication } from "../store/authentication.js";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 
 const authenUser = userAuthentication();
 const navigationLinksShow = ref(true);
+const dropDownLogout = ref(false);
+const router = useRouter();
 
 const navigationShow = () => {
   navigationLinksShow.value = !navigationLinksShow.value;
+};
+
+//For Drop Down Button
+const dropDownButton = () => {
+  dropDownLogout.value = !dropDownLogout.value;
+};
+
+const logoutButton = () => {
+  authenUser.logout();
+  router.push("/");
 };
 </script>
 
@@ -52,10 +65,25 @@ const navigationShow = () => {
         </div>
         <!--Username-->
         <div>
-          <p class="flex gap-2">
-            Welcome Back
+          <button class="flex gap-2 cursor-pointer" @click="dropDownButton">
+            Welcome Back <ArrowDown />
+          </button>
+        </div>
+        <!--Drop Down-->
+        <div
+          class="bg-navy p-2 w-37 text-center absolute md:top-14 md:left-[1200px] top-91 rounded-md"
+          v-show="dropDownLogout"
+        >
+          <div class="flex flex-col gap-2 items-center">
             <span class="font-semibold">{{ authenUser.user?.name }}</span>
-          </p>
+            <p>Settings</p>
+            <button
+              class="bg-midOrange p-1.5 w-30 rounded-md cursor-pointer"
+              @click="logoutButton"
+            >
+              Log Out
+            </button>
+          </div>
         </div>
       </div>
     </div>

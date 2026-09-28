@@ -5,7 +5,7 @@ import imageplaceholder from "../assets/img/placeholderImage.avif";
 
 <template>
   <main class="font-inter p-2">
-    <div class="grid grid-cols-4 gap-y-5 place-items-center">
+    <div class="grid md:grid-cols-4 grid-cols-1 gap-y-5 place-items-center">
       <div class="bg-gray p-2 w-50 text-white flex flex-col rounded-md">
         <!--Image container-->
         <div class="flex flex-col items-center">

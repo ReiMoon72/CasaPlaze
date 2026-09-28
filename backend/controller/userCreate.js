@@ -31,7 +31,7 @@ export async function userCreating(req, res) {
 
     //Applying a JWT to the account
     res.status(201).json({
-      message: "User Account has been Created!!",
+      msg: "User Account has been Created!!",
       jwtToken,
       user: {
         id: createUser.UserID,
