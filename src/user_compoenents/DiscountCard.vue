@@ -12,7 +12,7 @@ import { ref } from "vue";
           <p class="text-[12px]">Up to 15% to 20% off sales this WEEK!!</p>
         </div>
         <div>
-          <button class="bg-midOrange p-1.5 w-35 rounded-md">SHOP NOW →</button>
+          <button class="bg-midOrange p-1.5 w-35 rounded-md cursor-pointer">SHOP NOW →</button>
         </div>
       </div>
     </div>

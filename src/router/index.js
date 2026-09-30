@@ -62,6 +62,12 @@ const router = createRouter({
       name: "AdminDashboard",
       component: () => import("../admin-pages/AdmiDashBoard.vue"),
     },
+    {
+      path: '/user-categories',
+      name: 'UserCategories',
+      component: () => import("../user-pages/UserCategories.vue"),
+      meta: {hideNavbar: true, hideFooter: true}
+    },
     //For route page that is not exist in the website
     {
       path: "/:pathMatch(.*)*",
