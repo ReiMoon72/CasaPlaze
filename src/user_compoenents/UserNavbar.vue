@@ -61,7 +61,7 @@ const logoutButton = () => {
           <router-link>Home</router-link>
           <router-link>Categories</router-link>
           <router-link>Deals</router-link>
-          <router-link>News</router-link>
+          <router-link>Blog</router-link>
         </div>
         <!--Username-->
         <div>
