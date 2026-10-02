@@ -8,7 +8,7 @@ import ProductCardNavigation from "../user_compoenents/ProductCard&Navigation.vu
 <template>
   <UserNavbar />
   <header
-    class="font-inter w-full md:h-60 bg-center bg-cover p-10 px-30"
+    class="font-inter w-full md:h-60 bg-center bg-cover p-10 px-10 md:px-30"
     :style="{ backgroundImage: `url(${HeadCategory})` }"
   >
     <div>
@@ -24,7 +24,7 @@ import ProductCardNavigation from "../user_compoenents/ProductCard&Navigation.vu
     </div>
   </header>
 
-  <main>
+  <!-- <main>
     <ProductCardNavigation />
-  </main>
+  </main> -->
 </template>

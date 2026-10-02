@@ -27,20 +27,20 @@ const logoutButton = () => {
 
 <template>
   <nav class="font-inter bg-black p-2 text-white">
-    <div class="flex justify-between items-center flex-col md:flex-row gap-3">
+    <div class="flex justify-between min-w-screen items-center flex-col lg:flex-row md:flex-row gap-3">
       <!--For Logo-->
-      <div class="flex items-center gap-30">
+      <div class="flex items-center lg:gap-[840px] md:gap-30">
         <img class="w-35" :src="logoimage" alt="Website Logo" />
         <button
           @click="navigationShow"
-          class="bg-midOrange p-[7px] rounded-md md:hidden"
+          class="bg-midOrange p-[7px] rounded-md lg:block md:hidden"
         >
           <Menu />
         </button>
       </div>
       <!--Search Bar-->
       <div
-        class="flex items-center md:gap-18 gap-6 md:flex-row flex-col"
+        class="flex items-center min-w-screen md:gap-18 gap-6 lg:flex-row md:flex-row flex-col"
         v-show="navigationLinksShow"
       >
         <div class="flex gap-2 flex-col md:flex-row items-center">
@@ -57,7 +57,7 @@ const logoutButton = () => {
           </button>
         </div>
         <!--Navigation Links-->
-        <div class="flex gap-5 flex-col md:flex-row">
+        <div class="flex gap-5 flex-col lg:flex-row md:flex-row">
           <router-link class="flex flex-col items-center" active-class="underline underline-offset-6" to="/home-dashboard">
             <Home size="20" />
             <p class="text-[15px]">Home</p>
