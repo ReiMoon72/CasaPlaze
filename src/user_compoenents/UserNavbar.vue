@@ -62,7 +62,7 @@ const logoutButton = () => {
             <Home size="20" />
             <p class="text-[15px]">Home</p>
           </router-link>
-          <router-link class="flex flex-col items-center" active-class="underline underline-offset-6" to="/user-categories">
+          <router-link class="flex flex-col items-center" active-class="underline underline-offset-6" to="/product-categories">
             <ScanBox size="20" />
             <p class="text-[15px]">Categories</p>
           </router-link>
@@ -74,6 +74,7 @@ const logoutButton = () => {
             <Rss size="20" />
             <p class="text-[15px]">Blog</p>
           </router-link>
+            
         </div>
         <!--Username--> 
         <div>

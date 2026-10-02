@@ -63,7 +63,7 @@ const router = createRouter({
       component: () => import("../admin-pages/AdmiDashBoard.vue"),
     },
     {
-      path: '/user-categories',
+      path: '/product-categories',
       name: 'UserCategories',
       component: () => import("../user-pages/UserCategories.vue"),
       meta: {hideNavbar: true, hideFooter: true}
