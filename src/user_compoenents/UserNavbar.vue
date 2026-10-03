@@ -26,7 +26,7 @@ const logoutButton = () => {
 </script>
 
 <template>
-  <nav class="font-inter bg-black p-2 text-white">
+  <nav class="font-inter bg-black p-4 text-white">
     <div class="flex justify-between items-center flex-col md:flex-row gap-3">
       <!--For Logo-->
       <div class="flex items-center md:gap-30">
@@ -35,7 +35,10 @@ const logoutButton = () => {
           @click="navigationShow"
           class="bg-midOrange p-[7px] rounded-md md:hidden"
         >
-          <Menu class="transition-transform duration-400" :class="navigationLinksShow ? `rotate-180` : ``" />
+          <Menu
+            class="transition-transform duration-400"
+            :class="navigationLinksShow ? `rotate-180` : ``"
+          />
         </button>
       </div>
       <!--Search Bar-->
@@ -75,8 +78,9 @@ const logoutButton = () => {
             <p class="text-[15px]">Categories</p>
           </router-link>
           <router-link
-            class="flex flex-col items-center"
+            class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
             active-class="underline underline-offset-6"
+            to="/deals"
           >
             <TagIcon size="20" />
             <p class="text-[15px]">Deals</p>
@@ -95,7 +99,7 @@ const logoutButton = () => {
             Welcome Back
             <ArrowDown
               :class="dropDownLogout ? `rotate-180 duration-300` : ``"
-              class="transition-transform"
+              class="transition-transform hover:rotate-180"
             />
           </button>
         </div>

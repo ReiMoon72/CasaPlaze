@@ -55,7 +55,7 @@ const router = createRouter({
       path: "/home-dashboard",
       name: "UserDashboard",
       component: () => import("../user-pages/UserHome.vue"),
-      meta: {hideNavbar: true, hideFooter: true}
+      meta: { hideNavbar: true, hideFooter: true },
     },
     {
       path: "/admin-dashboard",
@@ -63,10 +63,16 @@ const router = createRouter({
       component: () => import("../admin-pages/AdmiDashBoard.vue"),
     },
     {
-      path: '/product-categories',
-      name: 'UserCategories',
+      path: "/product-categories",
+      name: "UserCategories",
       component: () => import("../user-pages/UserCategories.vue"),
-      meta: {hideNavbar: true, hideFooter: true}
+      meta: { hideNavbar: true, hideFooter: true },
+    },
+    {
+      path: "/deals",
+      name: "Deals",
+      component: () => import("../user-pages/DealsUser.vue"),
+      meta: { hideNavbar: true, hideFooter: true },
     },
     //For route page that is not exist in the website
     {

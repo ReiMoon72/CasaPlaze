@@ -10,6 +10,7 @@ const router = useRouter();
 
 const checkboxDisable = ref(false);
 const fullName = ref("");
+const passwordValidation = ref("");
 const phoneNumber = ref("");
 const email = ref("");
 const password = ref("");
@@ -24,6 +25,10 @@ const buttonSignIn = async () => {
       return (passwordIsNotTheSame.value = "The Password is not the same");
     }
 
+    if (password.value.length <= 5) {
+      passwordValidation.value = "Password is Short...";
+    }
+
     const creatingUserResponse = await userCreating.post("/signin", {
       fullName: fullName.value,
       email: email.value,
@@ -33,8 +38,7 @@ const buttonSignIn = async () => {
 
     localStorage.setItem("token", creatingUserResponse.data.token);
 
-    fullName.value = "",
-    password.value = "";
+    ((fullName.value = ""), (password.value = ""));
     confirmPassword.value = "";
     email.value = "";
     phoneNumber.value = "";
@@ -108,6 +112,7 @@ const buttonSignIn = async () => {
               v-model="password"
               placeholder="Create Password"
             />
+            <p class="text-red-700">{{ passwordValidation }}</p>
           </div>
           <div>
             <label>Confirm Password:</label>
