@@ -24,7 +24,7 @@ import ProductCardNavigation from "../user_compoenents/ProductCard&Navigation.vu
     </div>
   </header>
 
-  <!-- <main>
+  <main>
     <ProductCardNavigation />
-  </main> -->
+  </main>
 </template>

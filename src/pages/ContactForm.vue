@@ -59,7 +59,7 @@ import { ref } from "vue";
         <div class="flex flex-col justify-start items-start">
           <label>Message <span class="text-red-600">*</span></label>
           <textarea
-            class="border-[1px] rounded-md md:w-[400px] w-[305px] h-[100px]"
+            class="border-[1px] rounded-md md:w-[520px] w-[305px] h-[100px]"
           ></textarea>
         </div>
         <!--Button-->

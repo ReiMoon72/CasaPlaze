@@ -17,7 +17,7 @@ CirclePlus;
   <main class="font-inter p-2">
     <div class="flex md:flex-row items-center p-10 justify-between flex-wrap flex-col gap-5">
       <!--Navigation Part-->
-      <div class="bg-gray w-60 text-white rounded-md h-fit mb-auto">
+      <div class="bg-navy w-60 text-white rounded-md h-fit mb-auto">
         <div class="flex flex-col items-start gap-[10px] p-2">
           <div>
             <b class="text-[20px]">Product Categories</b>
@@ -35,9 +35,9 @@ CirclePlus;
         </div>
       </div>
       <!--Product Cards-->
-      <div class="grid md:grid-cols-3 grid-cols-1 place-items-center gap-y-8 gap-x-19">
+      <div class="grid md:grid-cols-3 grid-cols-1 place-items-center gap-y-8 gap-x-19 text-white">
         <!--First Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="Clothes" alt="" />
           </div>
@@ -45,13 +45,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Clothes Products</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Second Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="Appliances" alt="" />
           </div>
@@ -59,13 +59,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Home Appliances</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Third Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img
               class="w-70 h-[191px] rounded-xl p-2"
@@ -77,13 +77,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Automotive</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Fourth Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="PetSupplies" alt="" />
           </div>
@@ -91,13 +91,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Pet Supplies</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Fifth Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="Toys" alt="" />
           </div>
@@ -105,13 +105,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Toys & Hobbies</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Sixth Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="Accessories" alt="" />
           </div>
@@ -119,13 +119,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Accessories</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Seventh Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="Foods" alt="" />
           </div>
@@ -133,13 +133,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Foods and Fruits</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Eighth Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="SportItem" alt="" />
           </div>
@@ -147,13 +147,13 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Sport & Item</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>
         </div>
         <!--Nine Product Card-->
-        <div class="bg-amber-200 w-70 rounded-md">
+        <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
             <img class="w-70 rounded-xl p-2" :src="SchoolSuppliesBook" alt="" />
           </div>
@@ -161,7 +161,7 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Books & School Supplies</b>
             <p>Avaible Product</p>
-            <button class="bg-gray w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
               <CirclePlus color="white" />
             </button>
           </div>

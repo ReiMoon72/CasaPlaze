@@ -27,25 +27,25 @@ const logoutButton = () => {
 
 <template>
   <nav class="font-inter bg-black p-2 text-white">
-    <div class="flex justify-between min-w-screen items-center flex-col lg:flex-row md:flex-row gap-3">
+    <div class="flex justify-between items-center flex-col md:flex-row gap-3">
       <!--For Logo-->
-      <div class="flex items-center lg:gap-[840px] md:gap-30">
+      <div class="flex items-center md:gap-30">
         <img class="w-35" :src="logoimage" alt="Website Logo" />
         <button
           @click="navigationShow"
-          class="bg-midOrange p-[7px] rounded-md lg:block md:hidden"
+          class="bg-midOrange p-[7px] rounded-md md:hidden"
         >
-          <Menu />
+          <Menu class="transition-transform duration-400" :class="navigationLinksShow ? `rotate-180` : ``" />
         </button>
       </div>
       <!--Search Bar-->
       <div
-        class="flex items-center min-w-screen md:gap-18 gap-6 lg:flex-row md:flex-row flex-col"
+        class="flex items-center md:gap-18 gap-6 lg:flex-row md:flex-row flex-col"
         v-show="navigationLinksShow"
       >
         <div class="flex gap-2 flex-col md:flex-row items-center">
           <input
-            class="border-[1px] text-white p-[7px] rounded-md md:w-100 w-60"
+            class="border text-white p-[7px] rounded-md md:w-100 w-60 focus:border-midOrange focus:outline-none"
             type="text"
             v-model="searchBar"
             placeholder="Search For Products..."
@@ -58,40 +58,57 @@ const logoutButton = () => {
         </div>
         <!--Navigation Links-->
         <div class="flex gap-5 flex-col lg:flex-row md:flex-row">
-          <router-link class="flex flex-col items-center" active-class="underline underline-offset-6" to="/home-dashboard">
+          <router-link
+            class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
+            active-class="underline underline-offset-6"
+            to="/home-dashboard"
+          >
             <Home size="20" />
             <p class="text-[15px]">Home</p>
           </router-link>
-          <router-link class="flex flex-col items-center" active-class="underline underline-offset-6" to="/product-categories">
+          <router-link
+            class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
+            active-class="underline underline-offset-6"
+            to="/product-categories"
+          >
             <ScanBox size="20" />
             <p class="text-[15px]">Categories</p>
           </router-link>
-          <router-link class="flex flex-col items-center" active-class="underline underline-offset-6">
+          <router-link
+            class="flex flex-col items-center"
+            active-class="underline underline-offset-6"
+          >
             <TagIcon size="20" />
             <p class="text-[15px]">Deals</p>
           </router-link>
-          <router-link class="flex flex-col items-center" active-class="underline underline-offset-6">
+          <router-link
+            class="flex flex-col items-center"
+            active-class="underline underline-offset-6"
+          >
             <Rss size="20" />
             <p class="text-[15px]">Blog</p>
           </router-link>
-            
         </div>
-        <!--Username--> 
-        <div>
+        <!--Username-->
+        <div class="hover:text-midOrange">
           <button class="flex gap-2 cursor-pointer" @click="dropDownButton">
-            Welcome Back <ArrowDown />
+            Welcome Back
+            <ArrowDown
+              :class="dropDownLogout ? `rotate-180 duration-300` : ``"
+              class="transition-transform"
+            />
           </button>
         </div>
         <!--Drop Down-->
         <!--Login And Profile-->
         <div
-          class="bg-navy p-2 w-37 text-center absolute md:top-14 md:left-[1200px] top-91 rounded-md"
+          class="bg-navy p-2 w-37 text-center absolute md:top-14 md:left-[1200px] top-115 rounded-md"
           v-show="dropDownLogout"
         >
           <div class="flex flex-col gap-2 items-center">
             <span class="font-semibold">{{ authenUser.user?.name }}</span>
-            <p>Settings</p>
-            <button>Profile</button>
+            <button class="hover:text-midOrange duration-300">Settings</button>
+            <button class="hover:text-midOrange duration-300">Profile</button>
             <button
               class="bg-midOrange p-1.5 w-30 rounded-md cursor-pointer"
               @click="logoutButton"
