@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import UserNavbar from "../user_compoenents/UserNavbar.vue";
 import DealsImg from "../assets/img/DealsImage.png";
+import DealsCard from "../user_compoenents/DealsProductCard.vue";
 </script>
 
 <template>
@@ -18,5 +19,9 @@ import DealsImg from "../assets/img/DealsImage.png";
         Limited time offers, don't miss out.
       </p>
     </div>
+  </main>
+
+  <main>
+    <DealsCard />
   </main>
 </template>
