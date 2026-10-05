@@ -80,6 +80,19 @@ const router = createRouter({
       component: () => import("../user-pages/Blog.vue"),
       meta: { hideNavbar: true, hideFooter: true },
     },
+    {
+      path: "/seller",
+      name: "Seller",
+      component: () => import("../Seller.vue"),
+      meta: { hideNavbar: true, hideFooter: true },
+      children: [
+        {
+          path: "/dashboard",
+          name: "Dashboard",
+          component: () => import("../SellerPages/SellerDashboard.vue"),
+        },
+      ],
+    },
     //For route page that is not exist in the website
     {
       path: "/:pathMatch(.*)*",
@@ -96,7 +109,7 @@ router.beforeEach((to, from) => {
     authentication.loadUser();
   }
 
-  const protectedRouter = ["UserDashboard", "AdminDashboard"];
+  const protectedRouter = ["UserDashboard", "AdminDashboard", "Seller"];
   const protectedRoute = protectedRouter.includes(to.name);
 
   if (protectedRoute && !authentication.user) {

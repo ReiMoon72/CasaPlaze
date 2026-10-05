@@ -17,13 +17,15 @@ const loginButton = async () => {
     const loginProcedure = await auth.login(emailUser.value, password.value);
     const userAcc = loginProcedure.userAcc;
 
-    if (userAcc.role === "admin") {
+    if (userAcc.roles == "admin") {
       router.push("/admin-dashboard");
+    } else if (userAcc.roles == "seller") {
+      router.push("/seller");
     } else {
       router.push("/home-dashboard");
     }
   } catch (error) {
-    console.error("Log In Failed" +error);
+    console.error("Log In Failed" + error);
     loginError.value = "Login Failed";
   }
 
