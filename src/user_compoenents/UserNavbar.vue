@@ -86,8 +86,9 @@ const logoutButton = () => {
             <p class="text-[15px]">Deals</p>
           </router-link>
           <router-link
-            class="flex flex-col items-center"
+            class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
             active-class="underline underline-offset-6"
+            to="/blog"
           >
             <Rss size="20" />
             <p class="text-[15px]">Blog</p>

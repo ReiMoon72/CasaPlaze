@@ -74,6 +74,12 @@ const router = createRouter({
       component: () => import("../user-pages/DealsUser.vue"),
       meta: { hideNavbar: true, hideFooter: true },
     },
+    {
+      path: "/blog",
+      name: "Blog",
+      component: () => import("../user-pages/Blog.vue"),
+      meta: { hideNavbar: true, hideFooter: true },
+    },
     //For route page that is not exist in the website
     {
       path: "/:pathMatch(.*)*",
