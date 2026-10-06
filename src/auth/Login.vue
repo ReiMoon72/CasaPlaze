@@ -20,7 +20,7 @@ const loginButton = async () => {
     if (userAcc.roles == "admin") {
       router.push("/admin-dashboard");
     } else if (userAcc.roles == "seller") {
-      router.push("/seller");
+      router.push("/dashboard");
     } else {
       router.push("/home-dashboard");
     }

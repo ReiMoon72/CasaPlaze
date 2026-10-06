@@ -46,7 +46,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to="/home-dashboard"
+          to=""
         >
           <Home size="20" />
           <p class="text-[15px]">Home</p>
@@ -54,7 +54,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to="/product-categories"
+          to=""
         >
           <ShoppingBasket size="20" />
           <p class="text-[15px]">Products</p>
@@ -62,7 +62,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to="/deals"
+          to=""
         >
           <Store size="20" />
           <p class="text-[15px]">Store</p>
@@ -70,7 +70,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to="/blog"
+          to=""
         >
           <Rss size="20" />
           <p class="text-[15px]">Blog</p>

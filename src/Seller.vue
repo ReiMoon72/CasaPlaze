@@ -5,4 +5,5 @@ import SellerNavbar from "./SellerComponent/SellerNavbar.vue";
 
 <template>
     <SellerNavbar />
+    <RouterView />
 </template>
