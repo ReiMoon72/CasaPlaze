@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowDown, Home, Menu, ShoppingBasket, Store, Rss, } from "@lucide/vue";
+import { ArrowDown, Home, Menu, ShoppingBasket, Store, Rss } from "@lucide/vue";
 import logoimage from "../assets/img/laguertaLogo.png";
 import { userAuthentication } from "../store/authentication.js";
 import { ref } from "vue";
@@ -26,7 +26,7 @@ const logoutButton = () => {
 </script>
 
 <template>
-  <nav class="font-inter bg-black p-4 text-white">
+  <nav class="font-inter bg-gray p-4 text-white">
     <div class="flex justify-between items-center flex-col md:flex-row gap-3">
       <!--For Logo-->
       <div class="flex items-center md:gap-30">
