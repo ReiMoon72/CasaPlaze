@@ -3,6 +3,7 @@ import { ref } from "vue";
 import SunSetBackground from "../assets/image-seller/BackgroundSunSets.png";
 import SellerData from "../SellerComponent/SellerData.vue";
 import RecentOrsders from "../SellerComponent/RecentOrsders.vue";
+import QuickLinks from "../SellerComponent/QuickLinks.vue";
 </script>
 
 <template>
@@ -23,6 +24,9 @@ import RecentOrsders from "../SellerComponent/RecentOrsders.vue";
 
   <main>
     <SellerData />
-    <RecentOrsders />
+    <div class="flex justify-between p-10">
+      <RecentOrsders />
+      <QuickLinks />
+    </div>
   </main>
 </template>
