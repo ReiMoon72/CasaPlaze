@@ -46,7 +46,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to=""
+          to="/dashboard"
         >
           <Home size="20" />
           <p class="text-[15px]">Home</p>
@@ -54,7 +54,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to=""
+          to="/products"
         >
           <ShoppingBasket size="20" />
           <p class="text-[15px]">Products</p>

@@ -91,6 +91,11 @@ const router = createRouter({
           name: "Dashboard",
           component: () => import("../SellerPages/SellerDashboard.vue"),
         },
+        {
+          path: '/products',
+          name: 'Products',
+          component: () => import('../SellerPages/Products.vue')
+        },
       ],
     },
     //For route page that is not exist in the website
