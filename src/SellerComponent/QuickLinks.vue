@@ -13,7 +13,7 @@ import { ref } from "vue";
       <!--Links-->
       <div class="flex flex-col gap-2">
         <!--Add Product-->
-        <div class="bg-orange-300 p-[6px] flex items-center gap-10 rounded-md cursor-pointer">
+        <div class="p-[6px] flex items-center gap-10 rounded-md cursor-pointer">
           <div class="flex items-center gap-2">
             <Plus class="bg-midOrange rounded-full p-1 text-white" size="28" />
             <p class="font-semibold">Add New Product</p>
@@ -21,7 +21,7 @@ import { ref } from "vue";
           <button class="cursor-pointer">-></button>
         </div>
         <!--Viewing Order-->
-        <div class="bg-orange-300 p-[6px] flex items-center gap-[80px] rounded-md cursor-pointer">
+        <div class="p-[6px] flex items-center gap-[80px] rounded-md cursor-pointer">
           <div class="flex items-center gap-2">
             <NotepadText
               class="bg-midOrange rounded-full p-1 text-white"
@@ -32,7 +32,7 @@ import { ref } from "vue";
           <button class="cursor-pointer">-></button>
         </div>
         <!--Viewing Store-->
-        <div class="bg-orange-300 p-[6px] flex items-center gap-[89px] rounded-md cursor-pointer">
+        <div class="p-[6px] flex items-center gap-[89px] rounded-md cursor-pointer">
           <div class="flex items-center gap-2">
             <Store class="bg-midOrange rounded-full p-1 text-white" size="28" />
             <p class="font-semibold">View Store</p>
@@ -40,7 +40,7 @@ import { ref } from "vue";
           <button class="cursor-pointer">-></button>
         </div>
         <!--Blog-->
-        <div class="bg-orange-300 p-[6px] flex items-center gap-[140px] rounded-md cursor-pointer">
+        <div class="p-[6px] flex items-center gap-[140px] rounded-md cursor-pointer">
           <div class="flex items-center gap-2">
             <Rss class="bg-midOrange rounded-full p-1 text-white" size="28" />
             <p class="font-semibold">Blog</p>

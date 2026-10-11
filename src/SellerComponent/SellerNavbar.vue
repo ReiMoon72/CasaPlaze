@@ -26,7 +26,7 @@ const logoutButton = () => {
 </script>
 
 <template>
-  <nav class="font-inter bg-gray p-4 text-white">
+  <nav class="font-inter bg-navy p-4 text-white">
     <div class="flex justify-between items-center flex-col md:flex-row gap-3">
       <!--For Logo-->
       <div class="flex items-center md:gap-30">
@@ -62,7 +62,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to=""
+          to="/seller/store"
         >
           <Store size="20" />
           <p class="text-[15px]">Store</p>

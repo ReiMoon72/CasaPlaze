@@ -92,9 +92,14 @@ const router = createRouter({
           component: () => import("../SellerPages/SellerDashboard.vue"),
         },
         {
-          path: '/products',
-          name: 'Products',
-          component: () => import('../SellerPages/Products.vue')
+          path: "/products",
+          name: "Products",
+          component: () => import("../SellerPages/Products.vue"),
+        },
+        {
+          path: "/seller/store",
+          name: "Store",
+          component: () => import("../SellerPages/StorePage.vue"),
         },
       ],
     },
@@ -114,7 +119,7 @@ router.beforeEach((to, from) => {
     authentication.loadUser();
   }
 
-  const protectedRouter = ["UserDashboard", "AdminDashboard", "Seller"];
+  const protectedRouter = ["UserDashboard", "AdminDashboard", "Seller", "Store"];
   const protectedRoute = protectedRouter.includes(to.name);
 
   if (protectedRoute && !authentication.user) {
