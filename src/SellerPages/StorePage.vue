@@ -3,6 +3,8 @@ import { ref } from "vue";
 import SunSetBackground from "../assets/image-seller/BackgroundSunSets.png";
 import { Pen } from "@lucide/vue";
 import SellerBoard from "../SellerComponent/SellerBoard.vue";
+import StoreTables from "../SellerComponent/StoreTables.vue";
+import QuickLinks from "../SellerComponent/QuickLinks.vue";
 </script>
 
 <template>
@@ -28,5 +30,9 @@ import SellerBoard from "../SellerComponent/SellerBoard.vue";
 
   <main>
     <SellerBoard />
+    <div class="flex justify-around p-5">
+      <StoreTables />
+      <QuickLinks />
+    </div>
   </main>
 </template>
