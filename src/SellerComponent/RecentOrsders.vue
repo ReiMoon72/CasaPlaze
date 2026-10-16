@@ -8,7 +8,9 @@ import { ref } from "vue";
       <!--Header-->
       <div class="flex justify-between items-center">
         <b>Recent Orders</b>
-        <button class="cursor-pointer text-midOrange font-bold">View All -></button>
+        <button class="cursor-pointer text-midOrange font-bold">
+          View All ->
+        </button>
       </div>
       <!--Tables-->
       <div class="p-2">

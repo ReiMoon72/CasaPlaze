@@ -101,6 +101,12 @@ const router = createRouter({
           name: "Store",
           component: () => import("../SellerPages/StorePage.vue"),
         },
+        {
+          path: "/create-product",
+          name: "CreateProduct",
+          component: () => import("../SellerPages/CreateProduct.vue"),
+          meta: { sellerNavbars: true },
+        },
       ],
     },
     //For route page that is not exist in the website
@@ -119,7 +125,12 @@ router.beforeEach((to, from) => {
     authentication.loadUser();
   }
 
-  const protectedRouter = ["UserDashboard", "AdminDashboard", "Seller", "Store"];
+  const protectedRouter = [
+    "UserDashboard",
+    "AdminDashboard",
+    "Seller",
+    "Store",
+  ];
   const protectedRoute = protectedRouter.includes(to.name);
 
   if (protectedRoute && !authentication.user) {

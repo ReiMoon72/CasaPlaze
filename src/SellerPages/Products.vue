@@ -2,6 +2,13 @@
 import { Container, Plus } from "@lucide/vue";
 import { ref } from "vue";
 import ProductCardSearch from "../SellerComponent/ProductCardSearch.vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const createProduct = () => {
+  router.push("/create-product");
+};
 </script>
 
 <template>
@@ -19,6 +26,7 @@ import ProductCardSearch from "../SellerComponent/ProductCardSearch.vue";
       <!--Button-->
       <div>
         <button
+          @click="createProduct"
           class="flex gap-2 bg-midOrange text-white p-1.5 rounded-md cursor-pointer"
         >
           <Plus />Add New Product
