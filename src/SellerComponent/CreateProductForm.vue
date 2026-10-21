@@ -1,19 +1,10 @@
 <script setup>
-import { SquareText, Tag, Truck, Settings } from "@lucide/vue";
 import { ref } from "vue";
 </script>
 
 <template>
   <form class="font-inter shadow-2xl p-10 w-200">
     <div class="p-2 flex flex-col gap-2">
-      <!--Navigation-->
-      <div class="text-[17px] flex justify-between items-center">
-        <p class="flex items-center gap-2 underline underline-offset-8 text-midOrange font-bold"><SquareText /> Basic Informatio</p>
-        <p class="flex items-center gap-2"><Tag /> Pricing Stock</p>
-        <p class="flex items-center gap-2"><Truck /> Shopping</p>
-        <p class="flex items-center gap-2"><Settings /> Additional Settings</p>
-      </div>
-      <hr />
       <!--Form-->
       <div class="flex flex-col gap-2">
         <!--Product Name-->
@@ -46,9 +37,12 @@ import { ref } from "vue";
         <div class="flex flex-col">
           <label>Product Description</label>
           <textarea
-            class="border-2 h-20 rounded-md p-[5px]"
+            class="border-2 h-30 rounded-md p-[5px]"
             placeholder="Describe What you product..."
           ></textarea>
+        </div>
+        <div>
+          <button class="bg-navy text-white p-1.5 w-30 rounded-md cursor-pointer">Next -></button>
         </div>
       </div>
     </div>

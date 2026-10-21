@@ -3,6 +3,7 @@ import { ref } from "vue";
 import BackToHome from "../SellerComponent/BackToHome.vue";
 import { PackageOpen } from "@lucide/vue";
 import CreateProductForm from "../SellerComponent/CreateProductForm.vue";
+import CreateProductNavigation from "../SellerComponent/CreateProductNavigation.vue";
 </script>
 
 <template>
@@ -26,6 +27,7 @@ import CreateProductForm from "../SellerComponent/CreateProductForm.vue";
 
   <!--Form File and Other's will be input here-->
   <main class="p-2">
+    <CreateProductNavigation />
     <CreateProductForm />
   </main>
 </template>

@@ -106,6 +106,9 @@ const router = createRouter({
           name: "CreateProduct",
           component: () => import("../SellerPages/CreateProduct.vue"),
           meta: { sellerNavbars: true },
+          children: [
+            
+          ],
         },
       ],
     },
