@@ -107,7 +107,17 @@ const router = createRouter({
           component: () => import("../SellerPages/CreateProduct.vue"),
           meta: { sellerNavbars: true },
           children: [
-            
+            {
+              path: "/product-form",
+              name: "ProductForm",
+              component: () => import("../SellerComponent/CreateProductForm.vue")
+            },
+            {
+              path: "/pricing",
+              name: "Pricing",
+              component: () => import("../SellerComponent/ProductPricing.vue"),
+              meta: { sellerNavbars: true },
+            },
           ],
         },
       ],

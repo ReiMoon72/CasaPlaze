@@ -1,3 +1,67 @@
 <script setup>
+import { Tag } from "@lucide/vue";
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 
+const router = useRouter();
+
+const goBack = () => {
+  router.push("/product-form");
+};
+
+const publishProduct = () => {};
 </script>
+
+<template>
+  <main class="p-5 font-inter shadow-2xl rounded-md w-200">
+    <div>
+      <!--Acts Like the header-->
+      <div class="flex items-center gap-2">
+        <Tag class="bg-orange-200 p-2 rounded-xl" size="50" color="orange" />
+        <div>
+          <b class="text-2xl">Pricing & Stock</b>
+          <p class="text-[12px]">
+            Set you product Price and Stock For your product
+          </p>
+        </div>
+      </div>
+      <form class="font-inter p-2">
+        <div class="grid grid-cols-1 gap-2">
+          <div class="flex flex-col">
+            <label>Price<span class="text-red-600">*</span></label>
+            <input class="border-2 rounded-md p-[3px]" type="number" />
+          </div>
+          <!--Stock-->
+          <div class="flex justify-between flex-col">
+            <div class="flex flex-col">
+              <label>Stock<span class="text-red-600">*</span></label>
+              <input class="border-2 rounded-md p-[3px]" type="number" />
+            </div>
+            <div class="flex flex-col">
+              <label
+                >Low Stock Alert
+                <span class="text-gray-400">(Optional)</span></label
+              >
+              <input class="border-2 rounded-md p-[3px]" type="number" />
+            </div>
+          </div>
+        </div>
+      </form>
+      <!--Btn-->
+      <div class="flex gap-5">
+        <button
+          class="bg-navy p-1 text-white w-30 rounded-md cursor-pointer"
+          @click="goBack"
+        >
+          <- Back
+        </button>
+        <button
+          class="bg-midOrange p-1 text-white w-30 rounded-md cursor-pointer"
+          @click="publishProduct"
+        >
+          Publish ->
+        </button>
+      </div>
+    </div>
+  </main>
+</template>

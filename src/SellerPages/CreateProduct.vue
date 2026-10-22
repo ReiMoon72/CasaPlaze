@@ -14,7 +14,11 @@ import CreateProductNavigation from "../SellerComponent/CreateProductNavigation.
   <main class="font-inter p-5">
     <div class="flex items-center gap-4">
       <div>
-        <PackageOpen class="bg-orange-200 p-3 rounded-xl" color="#fe7f2d" size="55" />
+        <PackageOpen
+          class="bg-orange-200 p-3 rounded-xl"
+          color="#fe7f2d"
+          size="55"
+        />
       </div>
       <div>
         <b class="text-3xl text-midOrange">Add New Product</b>
@@ -28,6 +32,6 @@ import CreateProductNavigation from "../SellerComponent/CreateProductNavigation.
   <!--Form File and Other's will be input here-->
   <main class="p-2">
     <CreateProductNavigation />
-    <CreateProductForm />
+    <RouterView />
   </main>
 </template>

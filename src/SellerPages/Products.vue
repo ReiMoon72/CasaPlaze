@@ -7,7 +7,7 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 
 const createProduct = () => {
-  router.push("/create-product");
+  router.push("/product-form");
 };
 </script>
 
