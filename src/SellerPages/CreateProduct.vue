@@ -4,6 +4,7 @@ import BackToHome from "../SellerComponent/BackToHome.vue";
 import { PackageOpen } from "@lucide/vue";
 import CreateProductForm from "../SellerComponent/CreateProductForm.vue";
 import CreateProductNavigation from "../SellerComponent/CreateProductNavigation.vue";
+import ProductImage from "../SellerComponent/ProductImage.vue";
 </script>
 
 <template>
@@ -32,6 +33,9 @@ import CreateProductNavigation from "../SellerComponent/CreateProductNavigation.
   <!--Form File and Other's will be input here-->
   <main class="p-2">
     <CreateProductNavigation />
-    <RouterView />
+    <div class="flex justify-between">
+      <RouterView />
+      <ProductImage />
+    </div>
   </main>
 </template>
