@@ -4,13 +4,17 @@ import { useRouter } from "vue-router";
 
 const router = useRouter();
 
-const productPricing = () => {
-  router.push("/pricing");
-};
-
 const categoryProduct = ref("");
 const productName = ref("");
 const productDescription = ref("");
+
+function productPricing() {
+  router.push("/pricing");
+
+  localStorage.setItem("categoryProduct", categoryProduct.value);
+  localStorage.setItem("productName", productName.value);
+  localStorage.setItem("productDescription", productDescription.value);
+}
 </script>
 
 <template>

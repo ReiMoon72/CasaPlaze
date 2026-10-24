@@ -1,9 +1,15 @@
 <script setup>
 import { Tag } from "@lucide/vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import { productPost } from "../services/ApiUrl";
 
 const router = useRouter();
+const productPrice = ref("");
+const productStock = ref("");
+const productCategory = ref("");
+const productsName = ref("");
+const productsDescription = ref("");
 
 const goBack = () => {
   router.push("/product-form");
@@ -11,10 +17,17 @@ const goBack = () => {
 
 const publishProduct = () => {
   router.push("/products");
+  localStorage.getItem("productPrice", productPrice.value);
+  localStorage.getItem("productStock", productStock.value);
 };
 
-const productPrice = ref("");
-const productStock = ref("");
+//localItem from CreateProductForm.vue
+
+onMounted(() => {
+  productCategory.value = localStorage.getItem("categoryProduct");
+  productsName.value = localStorage.getItem("productName");
+  productsDescription = localStorage.getItem("productDescription");
+});
 </script>
 
 <template>
