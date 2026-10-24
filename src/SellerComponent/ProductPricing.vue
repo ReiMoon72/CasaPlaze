@@ -9,7 +9,12 @@ const goBack = () => {
   router.push("/product-form");
 };
 
-const publishProduct = () => {};
+const publishProduct = () => {
+  router.push("/products");
+};
+
+const productPrice = ref("");
+const productStock = ref("");
 </script>
 
 <template>
@@ -29,26 +34,27 @@ const publishProduct = () => {};
         <div class="grid grid-cols-1 gap-2">
           <div class="flex flex-col">
             <label>Price<span class="text-red-600">*</span></label>
-            <input class="border-2 rounded-md p-[3px]" type="number" />
+            <input
+              class="border-2 rounded-md p-[3px]"
+              v-model="productPrice"
+              type="number"
+            />
           </div>
           <!--Stock-->
           <div class="flex justify-between flex-col">
             <div class="flex flex-col">
               <label>Stock<span class="text-red-600">*</span></label>
-              <input class="border-2 rounded-md p-[3px]" type="number" />
-            </div>
-            <div class="flex flex-col">
-              <label
-                >Low Stock Alert
-                <span class="text-gray-400">(Optional)</span></label
-              >
-              <input class="border-2 rounded-md p-[3px]" type="number" />
+              <input
+                class="border-2 rounded-md p-[3px]"
+                v-model="productStock"
+                type="number"
+              />
             </div>
           </div>
         </div>
       </form>
       <!--Btn-->
-      <div class="flex gap-5">
+      <div class="flex gap-5 p-2">
         <button
           class="bg-navy p-1 text-white w-30 rounded-md cursor-pointer"
           @click="goBack"

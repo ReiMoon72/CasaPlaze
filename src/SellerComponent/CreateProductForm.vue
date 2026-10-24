@@ -3,9 +3,14 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
+
 const productPricing = () => {
   router.push("/pricing");
 };
+
+const categoryProduct = ref("");
+const productName = ref("");
+const productDescription = ref("");
 </script>
 
 <template>
@@ -19,6 +24,7 @@ const productPricing = () => {
             <label>Product Name <span class="text-red-600">*</span></label>
             <input
               class="border-2 p-[5px] rounded-md"
+              v-model="productName"
               type="text"
               placeholder="Enter Product Name"
             />
@@ -26,7 +32,10 @@ const productPricing = () => {
           <!--Product Name-->
           <div class="flex flex-col">
             <label>Product Category <span class="text-red-600">*</span></label>
-            <select class="border-2 p-[5px] rounded-md">
+            <select
+              class="border-2 p-[5px] rounded-md"
+              v-model="categoryProduct"
+            >
               <option>Select Category</option>
               <option value="Electronics">Electronics</option>
               <option value="Appliances">Appliances</option>
@@ -44,6 +53,7 @@ const productPricing = () => {
           <div class="flex flex-col">
             <label>Product Description</label>
             <textarea
+              v-model="productDescription"
               class="border-2 h-30 rounded-md p-[5px]"
               placeholder="Describe What you product..."
             ></textarea>
@@ -51,7 +61,7 @@ const productPricing = () => {
         </div>
       </div>
     </form>
-    <div>
+    <div class="p-2">
       <button
         class="bg-navy text-white p-1.5 w-30 rounded-md cursor-pointer"
         @click="productPricing"
