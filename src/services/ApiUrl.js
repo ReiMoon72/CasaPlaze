@@ -8,9 +8,9 @@ const userCreating = axios.create({
   baseURL: "/api",
 });
 
-const productPost = {
+const productPost = axios.create({
   baseURL: "/api",
-};
+});
 
 export { api, userCreating, productPost };
 

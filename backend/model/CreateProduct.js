@@ -6,16 +6,22 @@ export async function postProducts(
   productStock,
   productCategory,
   productsName,
-  productsDescription,
+  productDescription,
+  image,
 ) {
   const pool = await promisePool;
 
   const postingProducts = pool
     .request()
-    .input("productPrice", sql.VarChar, productPrice)
+    .input("productPrice", sql.Decimal(10, 2), productPrice)
     .input("productStock", sql.VarChar, productStock)
     .input("productCategory", sql.VarChar, productCategory)
     .input("productsName", sql.VarChar, productsName)
-    .input("productsDescription", sql.VarChar, productsDescription)
-    .query(`INSERT INTO products ()`)
+    .input("productDescription", sql.VarChar, productDescription)
+    .input("image", sql.VarBinary(sql.MAX), image)
+    .query(
+      `INSERT INTO products (@product_name, @product_category, @product_description, @product_price, @product_stock, @product_image)`,
+    );
+
+  return postingProducts.recordset[0];
 }

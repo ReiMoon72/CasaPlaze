@@ -3,22 +3,48 @@ import { Tag } from "@lucide/vue";
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { productPost } from "../services/ApiUrl";
+import { productImageCreating } from "../store/ImageCreating";
 
+const imageCreating = productImageCreating();
 const router = useRouter();
 const productPrice = ref("");
 const productStock = ref("");
 const productCategory = ref("");
 const productsName = ref("");
-const productsDescription = ref("");
+const productDescription = ref("");
 
 const goBack = () => {
   router.push("/product-form");
 };
 
+//Publish the file
 const publishProduct = () => {
-  router.push("/products");
-  localStorage.getItem("productPrice", productPrice.value);
-  localStorage.getItem("productStock", productStock.value);
+  const fileImage = imageCreating.imageFile; //Will take the image that come from the pinia
+
+  if (!fileImage) return alert("Upload a File First");
+  if (productPrice.value === "" || productStock.value === "") {
+    alert("Put a Stock Or Price First");
+  }
+
+  const readerFile = new FileReader();
+  readerFile.onload = async () => {
+    try {
+      await productPost.post("/pricing", {
+        productsName: productsName.value,
+        productCategory: productCategory.value,
+        productDescription: productDescription.value,
+        productPrice: Number(productPrice.value),
+        productStock: Number(productStock.value),
+        image: readerFile.result.split(",")[1],
+      });
+      imageCreating.imageSet(null);
+      router.push("/products");
+    } catch (error) {
+      console.error(error);
+      alert("Product Publish Failed");
+    }
+  };
+  readerFile.readAsDataURL(fileImage);
 };
 
 //localItem from CreateProductForm.vue
@@ -26,7 +52,7 @@ const publishProduct = () => {
 onMounted(() => {
   productCategory.value = localStorage.getItem("categoryProduct");
   productsName.value = localStorage.getItem("productName");
-  productsDescription = localStorage.getItem("productDescription");
+  productDescription.value = localStorage.getItem("productDescription");
 });
 </script>
 

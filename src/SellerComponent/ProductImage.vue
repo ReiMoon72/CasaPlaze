@@ -1,22 +1,43 @@
 <script setup>
 import { Image } from "@lucide/vue";
-import { ref } from "vue";
+import { ref, onBeforeUnmount } from "vue";
+import { productImageCreating } from "../store/ImageCreating.js";
+
+const imageCreate = productImageCreating();
 
 const photoPreview = ref(null);
-const photoSelected = ref(null);
-const noImageText = ref("No Image Has been inputed");
+const noImageText = ref("No Image Has been inputted");
+
+const IMAGE_MB_COUNT = 5 * 1024 * 1024;
 
 function photoHandler(event) {
   const file = event.target.files[0];
 
-  if (file) {
-    photoPreview.value = file;
-    photoPreview.value = URL.createObjectURL(file);
-    noImageText.value = "";
-  } else {
-    noImageText.value = "No Image Has been inputed";
+  if (!file) {
+    return;
   }
+
+  if (file.size > IMAGE_MB_COUNT) {
+    alert("The file is too large. The maximum size is 5MB.");
+    event.target.value = "";
+    return;
+  }
+
+  imageCreate.imageSet = file;
+
+  if (photoPreview.value) {
+    URL.revokeObjectURL(photoPreview.value);
+  }
+
+  photoPreview.value = URL.createObjectURL(file);
+  noImageText.value = "";
 }
+
+onBeforeUnmount(() => {
+  if (photoPreview.value) {
+    URL.revokeObjectURL(photoPreview.value);
+  }
+});
 </script>
 
 <template>
