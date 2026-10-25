@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 5001;
 const app = express();
 app.use(cors());
 app.use(rateLimiter);
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
 
 app.use("/api", createUser);
 app.use("/api/auth", userloginroute);

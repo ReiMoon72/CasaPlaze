@@ -23,7 +23,7 @@ function photoHandler(event) {
     return;
   }
 
-  imageCreate.imageSet = file;
+  imageCreate.imageSet(file);
 
   if (photoPreview.value) {
     URL.revokeObjectURL(photoPreview.value);

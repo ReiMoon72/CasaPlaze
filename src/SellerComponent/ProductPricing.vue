@@ -19,7 +19,7 @@ const goBack = () => {
 
 //Publish the file
 const publishProduct = () => {
-  const fileImage = imageCreating.imageFile; //Will take the image that come from the pinia
+  const fileImage = imageCreating.imageFile;
 
   if (!fileImage) return alert("Upload a File First");
   if (productPrice.value === "" || productStock.value === "") {

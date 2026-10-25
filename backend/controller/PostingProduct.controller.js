@@ -17,13 +17,13 @@ export const createProducts = async (req, res) => {
 
     const imaggeConvert = Buffer.from(image, "base64");
 
-    const uploadProduct = await productUploading({
+    const uploadProduct = await postProducts({
       productsName,
       productCategory,
-      productsDescription,
+      productDescription,
       productPrice,
       productStock,
-      image,
+      image: imaggeConvert,
     });
 
     res.status(201).json({ msg: "Product Has Been Added!!" });
