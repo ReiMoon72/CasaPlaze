@@ -8,7 +8,7 @@ const imageCreate = productImageCreating();
 const photoPreview = ref(null);
 const noImageText = ref("No Image Has been inputted");
 
-const IMAGE_MB_COUNT = 5 * 1024 * 1024;
+const IMAGE_MB_COUNT = 10 * 1024 * 1024;
 
 function photoHandler(event) {
   const file = event.target.files[0];
