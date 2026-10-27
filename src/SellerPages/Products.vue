@@ -1,6 +1,6 @@
 <script setup>
 import { Container, Plus } from "@lucide/vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import ProductCardSearch from "../SellerComponent/ProductCardSearch.vue";
 import { useRouter } from "vue-router";
 

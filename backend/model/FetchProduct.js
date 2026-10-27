@@ -1,0 +1,25 @@
+import sql from "mssql";
+import { promisePool } from "../db/Database.js";
+
+export async function fetchProduct() {
+  const pool = await promisePool;
+
+  const productFetch = await pool
+    .request()
+    .query(
+      `SELECT product_id, product_name, product_category, product_description, product_price, product_stock FROM products ORDER BY product_id DESC`,
+    );
+
+  return productFetch.recordset;
+}
+
+export async function imageFetchProduct(product_id) {
+  const pool = await promisePool;
+
+  const imageFetch = await pool
+    .request()
+    .input("product_id", sql.Int, product_id)
+    .query(`SELECT product_image FROM products WHERE product_id = @product_id`);
+
+    return imageFetch.recordset[0]?.product_image;
+}
