@@ -1,6 +1,7 @@
 import sql from "mssql";
 import { promisePool } from "../db/Database.js";
 
+//For Fetching the product name, category, description, price, and stocks
 export async function fetchProduct() {
   const pool = await promisePool;
 
@@ -13,6 +14,7 @@ export async function fetchProduct() {
   return productFetch.recordset;
 }
 
+//For fetching the images
 export async function imageFetchProduct(product_id) {
   const pool = await promisePool;
 

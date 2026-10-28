@@ -79,7 +79,9 @@ onMounted(async () => {
           <button class="border w-40 p-1.5 rounded-md cursor-pointer">
             Edit
           </button>
-          <button class="border p-1.5 rounded-md"><Ellipsis /></button>
+          <button class="border p-1.5 rounded-md cursor-pointer">
+            <Ellipsis />
+          </button>
         </div>
       </div>
     </div>

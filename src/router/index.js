@@ -110,7 +110,8 @@ const router = createRouter({
             {
               path: "/product-form",
               name: "ProductForm",
-              component: () => import("../SellerComponent/CreateProductForm.vue")
+              component: () =>
+                import("../SellerComponent/CreateProductForm.vue"),
             },
             {
               path: "/pricing",
@@ -119,6 +120,12 @@ const router = createRouter({
               meta: { sellerNavbars: true },
             },
           ],
+        },
+        {
+          path: "/edit-product/:product_id",
+          name: "EditProduct",
+          component: () => import("../SellerPages/EditProduct.vue"),
+          meta: { sellerNavbars: true },
         },
       ],
     },
