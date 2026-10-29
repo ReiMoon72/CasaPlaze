@@ -58,7 +58,7 @@ function productPricing() {
             <label>Product Description</label>
             <textarea
               v-model="productDescription"
-              class="border-2 h-30 rounded-md p-[5px]"
+              class="border-2 h-30 rounded-md p-[5px] field-sizing-content"
               placeholder="Describe What you product..."
             ></textarea>
           </div>

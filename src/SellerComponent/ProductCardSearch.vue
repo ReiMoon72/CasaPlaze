@@ -1,8 +1,8 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import SellerPlaceholder from "../assets/img/clotchesProduct.jpg";
 import { Ellipsis } from "@lucide/vue";
 import { productPost } from "../services/ApiUrl.js";
+import { useRouter } from "vue-router";
 
 //Note Next TODO
 /*
@@ -11,6 +11,8 @@ make some planning first before i do that.
 
 Product Fetch Task Day: 1 - Finished
 */
+
+const router = useRouter();
 
 const productFetchs = ref([]);
 onMounted(async () => {
@@ -21,6 +23,12 @@ onMounted(async () => {
     console.log("Error Has Occured" + error);
   }
 });
+
+//Btn that go in the edit product
+
+const editProduct = () => {
+  router.push('/edit-product')
+}
 </script>
 
 <template>
@@ -76,7 +84,7 @@ onMounted(async () => {
           <p class="text-[12px]">Stock: {{ product.product_stock }}</p>
         </div>
         <div class="p-2 flex items-center justify-around">
-          <button class="border w-40 p-1.5 rounded-md cursor-pointer">
+          <button class="border w-40 p-1.5 rounded-md cursor-pointer" @click="editProduct">
             Edit
           </button>
           <button class="border p-1.5 rounded-md cursor-pointer">
