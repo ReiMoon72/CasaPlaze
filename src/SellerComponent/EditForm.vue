@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
@@ -11,7 +11,7 @@ const editPrice = ref("");
 const editStock = ref("");
 
 const cancelEditProduct = () => {
-    router.push('/products')
+  router.push("/products");
 };
 </script>
 

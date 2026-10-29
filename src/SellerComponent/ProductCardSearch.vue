@@ -27,7 +27,7 @@ onMounted(async () => {
 //Btn that go in the edit product
 
 const editProduct = () => {
-  router.push('/edit-product')
+  router.push('/edit-product/${product_id}')
 }
 </script>
 
@@ -84,7 +84,7 @@ const editProduct = () => {
           <p class="text-[12px]">Stock: {{ product.product_stock }}</p>
         </div>
         <div class="p-2 flex items-center justify-around">
-          <button class="border w-40 p-1.5 rounded-md cursor-pointer" @click="editProduct">
+          <button class="border w-40 p-1.5 rounded-md cursor-pointer" @click="editProduct(product.product_id)">
             Edit
           </button>
           <button class="border p-1.5 rounded-md cursor-pointer">

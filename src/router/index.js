@@ -122,7 +122,7 @@ const router = createRouter({
           ],
         },
         {
-          path: "/edit-product",
+          path: "/edit-product/:product_id",
           name: "EditProduct",
           component: () => import("../SellerPages/EditProduct.vue"),
           meta: { sellerNavbars: true },

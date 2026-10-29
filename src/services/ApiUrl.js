@@ -12,6 +12,10 @@ const productPost = axios.create({
   baseURL: "/api",
 });
 
-export { api, userCreating, productPost };
+const productImageFetch = axios.create({
+  baseURL: "/api",
+});
+
+export { api, userCreating, productPost, productImageFetch };
 
 export default api;
