@@ -4,17 +4,11 @@ import SellerPlaceholder from "../assets/img/clotchesProduct.jpg";
 import EditForm from "../SellerComponent/EditForm.vue";
 import HeaderEditProduct from "../SellerComponent/HeaderEditProduct.vue";
 import { productImageFetch } from "../services/ApiUrl.js";
+import { useRoute } from "vue-router";
 
-const imageProductFetchs = ref([]);
+const route = useRoute();
 
-onMounted(async () => {
-  try {
-    const { data } = await productImageFetch.get("/edit-product");
-    imageProductFetchs.value = data;
-  } catch (error) {
-    console.log("Image Cannot Fetch" + error);
-  }
-});
+const productID = route.params.id;
 /*
 TODO: 
 
@@ -25,6 +19,19 @@ Image Fetch Task Day 2 - Ongoing
 
 Now for the next day i need to make a new Model and controlle for the EditProduct.vue file since i cannot 
 reuse the same model and controller i make in the ProductCardSearch.vue.
+
+DAY 2 
+
+I didn't know how to fix it and i go to claude, and this is the answer, i just need to remove the onMounted and 
+just use the useRoute, since it will direct me to that specific id of the image. 
+
+Products.vue:  click Edit → router.push(`/edit-product/5`)
+↓
+Address bar:   /edit-product/5
+↓
+EditProduct:   useRoute() reads "5"
+↓
+<img src="/api/products/5/image">  → browser asks the backend → picture appears
 */
 </script>
 
@@ -33,14 +40,10 @@ reuse the same model and controller i make in the ProductCardSearch.vue.
 
   <main class="font-inter">
     <div class="flex justify-around items-center">
-      <div
-        class="p-15"
-        v-for="productFetch in imageProductFetchs"
-        :key="productFetch.product_id"
-      >
+      <div class="p-15">
         <img
           class="w-100 rounded-xl"
-          :src="`/api/edit-product/${productFetch.product_id}/image`"
+          :src="`/api/edit-product/${productID}/image`"
           alt="productFetch.product_name"
         />
       </div>
