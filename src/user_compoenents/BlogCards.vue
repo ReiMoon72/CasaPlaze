@@ -1,6 +1,13 @@
 <script setup>
 import { ref } from "vue";
 import Appliances from "../assets/img/HomeAppliances.jpg";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const goBlogPage = () => {
+  router.push('/blog-page')
+};
 </script>
 
 <template>
@@ -28,7 +35,10 @@ import Appliances from "../assets/img/HomeAppliances.jpg";
             </div>
             <div class="flex items-center justify-between">
               <p class="text-[12px]">Date of Release</p>
-              <button class="text-[12px] font-bold cursor-pointer">
+              <button
+                class="text-[12px] font-bold cursor-pointer"
+                @click="goBlogPage"
+              >
                 Read More ->
               </button>
             </div>

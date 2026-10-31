@@ -15,7 +15,7 @@ TODO:
 In this one, when the seller click the button, the seller can Edit the item.
 Either it was a Price, name, image, stock, or category.
 
-Image Fetch Task Day 2 - Ongoing
+Image Fetch Task Day 2 - Finish
 
 Now for the next day i need to make a new Model and controlle for the EditProduct.vue file since i cannot 
 reuse the same model and controller i make in the ProductCardSearch.vue.
