@@ -7,6 +7,10 @@ const route = useRoute();
 </script>
 
 <template>
-  <AdminNavbar />
-  <RouterView />
+  <div class="flex">
+    <AdminNavbar />
+    <main class="flex-1 overflow-auto">
+      <RouterView />
+    </main>
+  </div>
 </template>
