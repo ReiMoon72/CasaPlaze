@@ -127,7 +127,11 @@ const buttonSignIn = async () => {
           <p class="text-red-700 font-semibold">{{ passwordIsNotTheSame }}</p>
           <!--This is for Terms And Conditions-->
           <div class="flex items-center gap-2">
-            <input type="checkbox" v-model="checkboxDisable" />
+            <input
+              class="cursor-pointer"
+              type="checkbox"
+              v-model="checkboxDisable"
+            />
             <p class="text-[14px]">
               I agree to the
               <span class="text-midOrange font-bold">Terms & Conditions</span>

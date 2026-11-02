@@ -18,7 +18,7 @@ const loginButton = async () => {
     const userAcc = loginProcedure.userAcc;
 
     if (userAcc.roles == "admin") {
-      router.push("/admin-dashboard");
+      router.push("/admin");
     } else if (userAcc.roles == "seller") {
       router.push("/dashboard");
     } else {

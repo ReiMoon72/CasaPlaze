@@ -58,11 +58,6 @@ const router = createRouter({
       meta: { hideNavbar: true, hideFooter: true },
     },
     {
-      path: "/admin-dashboard",
-      name: "AdminDashboard",
-      component: () => import("../admin-pages/AdmiDashBoard.vue"),
-    },
-    {
       path: "/product-categories",
       name: "UserCategories",
       component: () => import("../user-pages/UserCategories.vue"),
@@ -132,6 +127,19 @@ const router = createRouter({
           name: "BlogPage",
           component: () => import("../views/BlogPage.vue"),
           meta: { showUserNavbar: true, sellerNavbars: true },
+        },
+      ],
+    },
+    {
+      path: "/admin",
+      name: "Admin",
+      component: () => import("../Admin.vue"),
+      meta: { hideNavbar: true, hideFooter: true },
+      children: [
+        {
+          path: "",
+          name: "AdminDashbaord",
+          component: () => import("../admin-pages/AdmiDashBoard.vue")
         },
       ],
     },
