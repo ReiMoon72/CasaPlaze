@@ -141,6 +141,11 @@ const router = createRouter({
           name: "AdminDashbaord",
           component: () => import("../admin-pages/AdmiDashBoard.vue")
         },
+        {
+          path: 'seller-pages', 
+          name: "SellerPage",
+          component: () => import("../admin-pages/AdminSellers.vue")
+        },
       ],
     },
     //For route page that is not exist in the website

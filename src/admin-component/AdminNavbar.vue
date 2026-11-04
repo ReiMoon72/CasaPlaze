@@ -12,10 +12,12 @@ import { Home, User, Store, Settings, ChartColumn, Rss } from "@lucide/vue";
       </div>
       <div class="flex flex-col text-white p-3 gap-5">
         <router-link
+          :to="{ name: 'AdminDashbaord' }"
           class="flex gap-2 items-center hover:bg-midOrange p-3 max-w-3xl rounded-md hover:zoom-105 duration-300"
           ><Home /> Home</router-link
         >
         <router-link
+          :to="{ name: 'SellerPage' }"
           class="flex gap-2 items-center hover:bg-midOrange p-3 max-w-3xl rounded-md hover:zoom-105 duration-300"
           ><User />Sellers</router-link
         >
