@@ -1,5 +1,11 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+const sellerCreation = () => {
+  router.push({ name: "SellerFormCreation" });
+};
 </script>
 
 <template>
@@ -13,7 +19,10 @@ import { ref } from "vue";
         </p>
       </div>
       <div class="ml-auto px-3">
-        <button class="bg-midOrange p-1.5 w-40 rounded-md cursor-pointer">
+        <button
+          class="bg-midOrange p-1.5 w-40 rounded-md cursor-pointer"
+          @click="sellerCreation"
+        >
           Create Seller
         </button>
       </div>

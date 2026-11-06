@@ -1,9 +1,74 @@
 <script setup>
-import { ref } from 'vue';
+import { ref } from "vue";
+import CreateSellerFormNavigation from "../admin-component/CreateSellerFormNavigation.vue";
 
+const sellerCategory = ref("");
 
+console.log(sellerCategory);
 </script>
 
 <template>
-    <p>Seller Form</p>
+  <CreateSellerFormNavigation />
+
+  <form class="font-inter p-10 flex flex-col gap-2" @click.prevent>
+    <header class="font-inter">
+      <div>
+        <b class="text-3xl">Seller Creator</b>
+        <p class="text-[12px]">
+          This page dedicated to admins to create sellers account
+        </p>
+      </div>
+    </header>
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-col">
+        <label>Seller Name</label>
+        <input class="p-1.5 border rounded" type="text" />
+      </div>
+      <div class="flex flex-col">
+        <label>Seller Business Name</label>
+        <input
+          class="p-1.5 border rounded"
+          type="text"
+          placeholder="Ex.Alehandro Handy"
+        />
+      </div>
+      <div class="flex flex-col">
+        <label>Seller Business</label>
+        <select class="border-2 p-[5px] rounded-md" v-model="sellerCategory">
+          <option>Select Category</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Appliances">Appliances</option>
+          <option value="Clothes">Clothes</option>
+          <option value="Sports">Sports</option>
+          <option value="Toys & Games">Toys & Games</option>
+          <option value="Automotive">Automotive</option>
+          <option value="Medicine">Medicine</option>
+          <option value="School Supplies">School Supplies</option>
+          <option value="Shoes & Bags">Shoes & Bags</option>
+          <option value="Pet Supplies">Pet Supplies</option>
+        </select>
+      </div>
+      <div class="flex flex-col">
+        <label>Seller Email</label>
+        <input
+          class="p-1.5 border rounded"
+          type="email"
+          placeholder="Ex.exampleemail@gmail.com"
+        />
+      </div>
+      <div class="flex flex-col">
+        <label>Seller Email</label>
+        <input
+          class="p-1.5 border rounded"
+          type="number"
+          placeholder="Ex.093457896345"
+        />
+      </div>
+      <div>
+        <button class="bg-navy w-full p-1.5 rounded text-white cursor-pointer">
+          Create Seller
+        </button>
+      </div>
+    </div>
+  </form>
 </template>
