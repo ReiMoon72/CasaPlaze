@@ -1,6 +1,13 @@
 <script setup>
 import { Plus } from "@lucide/vue";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const newBlogPost = () => {
+  router.push({ name: "CreateBlogPost" });
+};
 </script>
 <template>
   <header class="font-inter p-2">
@@ -10,7 +17,10 @@ import { ref } from "vue";
         <p class="text-[12px]">Create, Edit, and publish blog posts.</p>
       </div>
       <div>
-        <button class="bg-midOrange p-1.5 w-42 rounded text-white flex cursor-pointer">
+        <button
+          class="bg-midOrange p-1.5 w-42 rounded text-white flex cursor-pointer"
+          @click="newBlogPost"
+        >
           <Plus /> Create New Blog
         </button>
       </div>

@@ -139,22 +139,27 @@ const router = createRouter({
         {
           path: "",
           name: "AdminDashbaord",
-          component: () => import("../admin-pages/AdmiDashBoard.vue")
+          component: () => import("../admin-pages/AdmiDashBoard.vue"),
         },
         {
-          path: 'seller-pages', 
+          path: "seller-pages",
           name: "SellerPage",
-          component: () => import("../admin-pages/AdminSellers.vue")
+          component: () => import("../admin-pages/AdminSellers.vue"),
         },
         {
-          path: "seller-form-creation", 
+          path: "seller-form-creation",
           name: "SellerFormCreation",
-          component: () => import("../admin-pages/SellerCreationForm.vue")
+          component: () => import("../admin-pages/SellerCreationForm.vue"),
         },
         {
-          path: "blog-creation", 
+          path: "blog-creation",
           name: "BlogAdminCreation",
-          component: () => import("../admin-pages/AdminBlog.vue")
+          component: () => import("../admin-pages/AdminBlog.vue"),
+        },
+        {
+          path: "create-blog",
+          name: "CreateBlogPost",
+          component: () => import("../admin-pages/BlogAdminCreation.vue"),
         },
       ],
     },
