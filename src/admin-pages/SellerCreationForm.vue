@@ -25,6 +25,10 @@ console.log(sellerCategory);
         <input class="p-1.5 border rounded" type="text" />
       </div>
       <div class="flex flex-col">
+        <label>Seller Password</label>
+        <input class="p-1.5 border rounded" type="password" />
+      </div>
+      <div class="flex flex-col">
         <label>Seller Business Name</label>
         <input
           class="p-1.5 border rounded"

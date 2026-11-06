@@ -151,6 +151,11 @@ const router = createRouter({
           name: "SellerFormCreation",
           component: () => import("../admin-pages/SellerCreationForm.vue")
         },
+        {
+          path: "blog-creation", 
+          name: "BlogAdminCreation",
+          component: () => import("../admin-pages/AdminBlog.vue")
+        },
       ],
     },
     //For route page that is not exist in the website

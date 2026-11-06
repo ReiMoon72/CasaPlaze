@@ -23,10 +23,7 @@ import { Home, User, Store, Settings, ChartColumn, Rss } from "@lucide/vue";
         >
         <router-link
           class="flex gap-2 items-center hover:bg-midOrange p-3 max-w-3xl rounded-md hover:zoom-105 duration-300"
-          ><Store />Categories</router-link
-        >
-        <router-link
-          class="flex gap-2 items-center hover:bg-midOrange p-3 max-w-3xl rounded-md hover:zoom-105 duration-300"
+          :to="{ name: 'BlogAdminCreation' }"
           ><Rss />Blog</router-link
         >
         <router-link
