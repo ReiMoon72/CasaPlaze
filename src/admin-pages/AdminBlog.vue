@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import BlogAdminHeader from "../admin-component/BlogAdminHeader.vue";
 import AdminBlogPosts from "../admin-component/AdminBlogPosts.vue";
+import BlogPreviewPost from "./BlogPreviewPost.vue";
 </script>
 
 <template>
@@ -10,6 +11,8 @@ import AdminBlogPosts from "../admin-component/AdminBlogPosts.vue";
   </header>
 
   <main class="p-10">
-    <AdminBlogPosts />
+    <div>
+      <AdminBlogPosts />
+    </div>
   </main>
 </template>
