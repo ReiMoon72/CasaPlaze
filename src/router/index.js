@@ -159,7 +159,7 @@ const router = createRouter({
         {
           path: "create-blog",
           name: "CreateBlogPost",
-          component: () => import("../admin-pages/BlogAdminCreation.vue"),
+          component: () => import("../admin-pages/BlogCreationPostAdmin.vue"),
         },
       ],
     },
