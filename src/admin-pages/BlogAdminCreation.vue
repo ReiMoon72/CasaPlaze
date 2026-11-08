@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from "vue";
-import imagePlaceHolder from "../assets/img/Automotive.jpg";
 import { inputText } from "../store/BlogPreview";
 import { blogImageHolder } from "../store/BlogImage.js";
 import { useRouter } from "vue-router";
@@ -15,7 +14,7 @@ function imageHandler(e) {
   const fileImage = e.target.files[0];
   if (!fileImage) return;
 
-  if (!file.type.startWith("image/")) {
+  if (!fileImage.type.startsWith("image/")) {
     alert("Please, Select A Image");
     e.target.value = "";
     return;
@@ -26,16 +25,16 @@ function imageHandler(e) {
     e.target.value = "";
     return;
   }
-  imagePiniaProvide.imageSetter();
+  imagePiniaProvide.imageSetter(fileImage);
 }
 
-const goPreviewBlog = () => {
+function goPreviewBlog() {
   router.push({ name: "BlogPreview" });
 };
 </script>
 
 <template>
-  <form class="font-inter p-2">
+  <form class="font-inter p-2" @submit.prevent="goPreviewBlog">
     <div class="flex flex-col gap-3 items-center justify-center">
       <div>
         <input
@@ -72,7 +71,7 @@ const goPreviewBlog = () => {
       <div>
         <button
           class="bg-navy p-1.5 w-35 rounded cursor-pointer text-white"
-          @click="goPreviewBlog"
+          type="submit"
         >
           Preview ->
         </button>

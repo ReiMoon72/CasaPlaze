@@ -2,9 +2,15 @@
 import { ref } from "vue";
 import { inputText } from "../store/BlogPreview";
 import { blogImageHolder } from "../store/BlogImage.js";
+import { useRouter } from "vue-router";
 
 const textFromBlog = inputText();
 const imagePreviewBlog = blogImageHolder();
+const router = useRouter();
+
+const goBackInBlog = () => {
+  router.push({ name: "CreateBlogPost" });
+};
 </script>
 
 <template>
@@ -14,7 +20,6 @@ const imagePreviewBlog = blogImageHolder();
         <img
           class="border w-60 rounded-xl"
           :src="imagePreviewBlog.imageURL"
-          v-if="imagePreviewBlog.imageURL"
           alt="ImagePreview"
         />
       </div>
@@ -30,6 +35,14 @@ const imagePreviewBlog = blogImageHolder();
         <p class="text-[15px] text-left whitespace-normal w-100">
           {{ textFromBlog.textAreaTwo }}
         </p>
+      </div>
+      <div>
+        <button
+          class="bg-midOrange p-1.5 w-35 cursor-pointer text-white rounded"
+          @click="goBackInBlog"
+        >
+          <- Back
+        </button>
       </div>
     </div>
   </main>

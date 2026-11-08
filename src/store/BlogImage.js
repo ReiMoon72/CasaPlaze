@@ -17,7 +17,7 @@ export const blogImageHolder = defineStore("blogImage", {
         this.imageURL = "";
         return;
       }
-      imagthis.ePreview = file;
+      this.imagePreview = file;
       this.imageURL = URL.createObjectURL(file);
     },
     clearImage() {
