@@ -8,6 +8,23 @@ const textFromBlog = inputText();
 const imagePreviewBlog = blogImageHolder();
 const router = useRouter();
 
+async function publishBlog() {
+  try {
+    await creatingBlog({
+      blogHeader: textFromBlog.blogHeader,
+      textAreaOne: textFromBlog.textAreaOne,
+      textAreaTwo: textFromBlog.textAreaTwo,
+      imageBlog: imagePreviewBlog.imageURL,
+    });
+
+    textFromBlog.clearText();
+    imagePreviewBlog.clearImage();
+    router.push({ name: "BlogAdminCreation" });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 const goBackInBlog = () => {
   router.push({ name: "CreateBlogPost" });
 };
@@ -36,12 +53,18 @@ const goBackInBlog = () => {
           {{ textFromBlog.textAreaTwo }}
         </p>
       </div>
-      <div>
+      <div class="flex gap-5">
         <button
           class="bg-midOrange p-1.5 w-35 cursor-pointer text-white rounded"
           @click="goBackInBlog"
         >
           <- Back
+        </button>
+        <button
+          class="bg-navy p-1.5 w-35 cursor-pointer text-white rounded"
+          @click="publishBlog"
+        >
+          Publish Blog ->
         </button>
       </div>
     </div>

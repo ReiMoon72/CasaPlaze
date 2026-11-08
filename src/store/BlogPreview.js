@@ -13,5 +13,8 @@ export const inputText = defineStore("bloginput", {
         (this.textAreaOne = textArea),
         (this.textAreaTwo = textArea));
     },
+    clearText() {
+      this.$reset();
+    },
   },
 });

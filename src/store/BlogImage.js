@@ -11,17 +11,14 @@ export const blogImageHolder = defineStore("blogImage", {
   },
   actions: {
     imageSetter(file) {
-      if (this.imageURL) URL.revokeObjectURL(this.imageURL);
-      if (!file) {
-        this.imagePreview = null;
-        this.imageURL = "";
-        return;
-      }
-      this.imagePreview = file;
-      this.imageURL = URL.createObjectURL(file);
+      const imageRenders = new FileReader();
+      imageRenders.onload(() => {
+        this.imageURL = imageRenders.result;
+      });
+      imageRenders.readAsDataURL(file);
     },
     clearImage() {
-      this.imageSetter(null);
+      this.imageURL = "";
     },
   },
   // return { imagePreview, imageURL, imageSetter, clearImage };
