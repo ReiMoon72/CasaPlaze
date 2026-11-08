@@ -8,7 +8,6 @@ import BlogPreviewPost from "./BlogPreviewPost.vue";
   <main class="p-2">
     <div class="flex justify-between items-center">
       <BlogAdminCreation />
-      <BlogPreviewPost />
-    </div>
+      </div>
   </main>
 </template>

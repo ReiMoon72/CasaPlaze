@@ -3,6 +3,7 @@ import { Image } from "@lucide/vue";
 import { ref, onBeforeUnmount } from "vue";
 import { productImageCreating } from "../store/ImageCreating.js";
 
+//For Pinia
 const imageCreate = productImageCreating();
 
 const photoPreview = ref(null);
