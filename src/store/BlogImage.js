@@ -12,9 +12,9 @@ export const blogImageHolder = defineStore("blogImage", {
   actions: {
     imageSetter(file) {
       const imageRenders = new FileReader();
-      imageRenders.onload(() => {
+      imageRenders.onload = () => {
         this.imageURL = imageRenders.result;
-      });
+      };
       imageRenders.readAsDataURL(file);
     },
     clearImage() {

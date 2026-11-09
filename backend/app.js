@@ -7,6 +7,7 @@ import userloginroute from "./routes/LoginRoutes.js";
 import postProducts from "./routes/ProductCreation.js";
 import productGettingFetch from "./routes/ProductFetch.route.js";
 import imageProductFetch from "./routes/FetchImageProduct.js";
+import blogPageRoute from './routes/BlogPost.route.js'
 import { rateLimiter } from "./middleware/ratelimiter.js";
 
 dotenv.config();
@@ -22,6 +23,7 @@ app.use("/api/auth", userloginroute);
 app.use("/api", postProducts);
 app.use("/api", productGettingFetch);
 app.use("/api", imageProductFetch);
+app.use("/api", blogPageRoute)
 
 connectedDB();
 

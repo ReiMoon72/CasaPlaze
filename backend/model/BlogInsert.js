@@ -1,19 +1,23 @@
 import sql from "mssql";
 import { promisePool } from "../db/Database.js";
 
-export async function blogInsertion(blogCreation) {
+export async function blogInsertion({
+  blogHeader,
+  textAreaOne,
+  textAreaTwo,
+  imageBlog,
+}) {
   const pool = await promisePool;
 
-  const blogInseting = await pool
+  const blogInseting = pool
     .request()
-    .input()
-    .input()
-    .input()
-    .input()
-    .input()
-    .input()
-    .query
-    (`INSERT INTO (blog_image, blog_header, blog_text_one, blog_text_two, blog_date)
-        VALUES ()
+    .input("blogHeader", sql.VarChar, blogHeader)
+    .input("textAreaOne", sql.VarChar, textAreaOne)
+    .input("textAreaTwo", sql.VarChar, textAreaTwo)
+    .input("imageBlog", sql.VarBinary(sql.MAX), imageBlog)
+    .query(`INSERT INTO blog (blog_image, blog_header, blog_text_one, blog_text_two, blog_date)
+        VALUES 
+        (@blogHeader, @textAreaOne, @textAreaTwo, @imageBlog)
         `);
+  return blogInseting.recordset[0];
 }

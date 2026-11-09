@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { inputText } from "../store/BlogPreview";
 import { blogImageHolder } from "../store/BlogImage.js";
 import { useRouter } from "vue-router";
+import { blogSubmitAPI } from "../services/ApiUrl.js";
 
 const textFromBlog = inputText();
 const imagePreviewBlog = blogImageHolder();
@@ -10,7 +11,7 @@ const router = useRouter();
 
 async function publishBlog() {
   try {
-    await creatingBlog({
+    await blogSubmitAPI({
       blogHeader: textFromBlog.blogHeader,
       textAreaOne: textFromBlog.textAreaOne,
       textAreaTwo: textFromBlog.textAreaTwo,
