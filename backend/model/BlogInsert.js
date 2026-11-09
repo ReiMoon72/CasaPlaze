@@ -9,7 +9,7 @@ export async function blogInsertion({
 }) {
   const pool = await promisePool;
 
-  const blogInseting = pool
+  const blogInseting = await pool
     .request()
     .input("blogHeader", sql.VarChar, blogHeader)
     .input("textAreaOne", sql.VarChar, textAreaOne)
@@ -17,7 +17,7 @@ export async function blogInsertion({
     .input("imageBlog", sql.VarBinary(sql.MAX), imageBlog)
     .query(`INSERT INTO blog (blog_image, blog_header, blog_text_one, blog_text_two, blog_date)
         VALUES 
-        (@blogHeader, @textAreaOne, @textAreaTwo, @imageBlog)
+        (@blogHeader, @textAreaOne, @textAreaTwo, @imageBlog, GETDATE())
         `);
   return blogInseting.recordset[0];
 }

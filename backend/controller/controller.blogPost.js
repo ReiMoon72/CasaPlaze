@@ -16,6 +16,8 @@ export const controllerBlogFunction = async (req, res) => {
       textAreaTwo,
       imageBlog: imageConverterBlog,
     });
+
+    res.status(201).json({ message: "Posting Blog Success" });
   } catch (error) {
     console.log("Blog Backend Have a Error", error);
     res
