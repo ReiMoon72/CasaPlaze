@@ -11,7 +11,7 @@ const router = useRouter();
 
 async function publishBlog() {
   try {
-    await blogSubmitAPI({
+    await blogSubmitAPI.post("/blog-preview", {
       blogHeader: textFromBlog.blogHeader,
       textAreaOne: textFromBlog.textAreaOne,
       textAreaTwo: textFromBlog.textAreaTwo,
