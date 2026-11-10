@@ -17,7 +17,6 @@ export async function blogInsertion({
     .input("imageBlog", sql.VarBinary(sql.MAX), imageBlog)
     .query(`INSERT INTO blog (blog_image, blog_header, blog_text_one, blog_text_two, blog_date)
         VALUES 
-        (@blogHeader, @textAreaOne, @textAreaTwo, @imageBlog, GETDATE())
+        (@imageBlog, @blogHeader, @textAreaOne, @textAreaTwo, GETDATE())
         `);
-  return blogInseting.recordset[0];
 }

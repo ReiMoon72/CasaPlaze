@@ -3,6 +3,6 @@ import { controllerBlogFunction } from "../controller/controller.blogPost.js";
 
 const router = express.Router();
 
-router.post("/create-blog", controllerBlogFunction);
+router.post("/blog-preview", controllerBlogFunction);
 
 export default router;

@@ -17,7 +17,7 @@ const productImageFetch = axios.create({
 });
 
 const blogSubmitAPI = axios.create({
-  baseURL: "/api/admin/create-blog",
+  baseURL: "/api/admin",
 });
 
 export { api, userCreating, productPost, productImageFetch, blogSubmitAPI };

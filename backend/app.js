@@ -23,7 +23,7 @@ app.use("/api/auth", userloginroute);
 app.use("/api", postProducts);
 app.use("/api", productGettingFetch);
 app.use("/api", imageProductFetch);
-app.use("/api", blogPageRoute)
+app.use("/api/admin", blogPageRoute)
 
 connectedDB();
 
