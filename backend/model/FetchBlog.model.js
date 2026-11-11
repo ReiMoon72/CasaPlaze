@@ -1,7 +1,7 @@
 import sql from "mssql";
 import { promisePool } from "../db/Database.js";
 
-//For Text Fetching 
+//For Text Fetching
 export async function fetchingBlogs() {
   const pool = await promisePool;
 
@@ -23,5 +23,5 @@ export async function imageBlogFetching(blog_id) {
         WHERE blog_id = @blog_id
         `);
 
-        return blogImageFetch.recordset[0]?.blog_image;
+  return blogImageFetch.recordset[0]?.blog_image;
 }

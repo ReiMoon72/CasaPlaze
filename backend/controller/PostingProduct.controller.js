@@ -15,6 +15,7 @@ export const createProducts = async (req, res) => {
       return res.status(400).json({ msg: "Error On this Field" });
     }
 
+    
     const imaggeConvert = Buffer.from(image, "base64");
 
     const uploadProduct = await postProducts({

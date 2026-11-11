@@ -6,4 +6,7 @@ import {
 
 const router = express.Router();
 
-router.get("/blog-creation", textFetching, imageBLogFetchingNow)
+router.get("/blog-creation", textFetching);
+router.get("/blog-creation/:blog_id/imageBlog", imageBLogFetchingNow);
+
+export default router;

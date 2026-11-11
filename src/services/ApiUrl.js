@@ -20,6 +20,10 @@ const blogSubmitAPI = axios.create({
   baseURL: "/api/admin",
 });
 
-export { api, userCreating, productPost, productImageFetch, blogSubmitAPI };
+const blogFetching = axios.create({
+  baseURL: "/api/admin",
+});
+
+export { api, userCreating, productPost, productImageFetch, blogSubmitAPI, blogFetching };
 
 export default api;
