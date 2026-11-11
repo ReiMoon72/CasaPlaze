@@ -62,6 +62,13 @@ function goPreviewBlog() {
         ></textarea>
       </div>
       <div>
+        <select class="border p-1.5 w-40 text-center rounded">
+          <option>Status</option>
+          <option value="">Publish</option>
+          <option value="">Pending</option>
+        </select>
+      </div>
+      <div>
         <textarea
           class="border w-100 h-30 p-1 rounded-md field-sizing-content"
           v-model="blogTextInput.textAreaTwo"

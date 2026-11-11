@@ -7,8 +7,7 @@ export const controllerBlogFunction = async (req, res) => {
     if (!blogHeader || !imageBlog) {
       return res.status(404).json({ msg: "Text Header and Blog Image Needed" });
     }
-    const imageSplit = imageBlog.split(",")[1];
-    const imageConverterBlog = Buffer.from(imageSplit, "base64");
+    const imageConverterBlog = Buffer.from(imageBlog, "base64");
 
     const postBlog = await blogInsertion({
       blogHeader,

@@ -66,7 +66,7 @@ onMounted(async () => {
         <td class="text-left p-2">{{ blog.blog_header }}</td>
         <td class="text-left p-2">{{ blog.blog_date }}</td>
         <td class="text-left p-2">Publish</td>
-        <td class="text-left p-2 flex items-center gap-2 py-5">
+        <td class="text-left p-2 flex items-center gap-2">
           <button class="border p-1 rounded cursor-pointer">
             <PencilLine size="18" />
           </button>
