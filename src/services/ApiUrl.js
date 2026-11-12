@@ -24,6 +24,18 @@ const blogFetching = axios.create({
   baseURL: "/api/admin",
 });
 
-export { api, userCreating, productPost, productImageFetch, blogSubmitAPI, blogFetching };
+const sellerPostAccount = axios.create({
+  baseURL: "/api/admin",
+});
+
+export {
+  api,
+  userCreating,
+  productPost,
+  productImageFetch,
+  blogSubmitAPI,
+  blogFetching,
+  sellerPostAccount,
+};
 
 export default api;
