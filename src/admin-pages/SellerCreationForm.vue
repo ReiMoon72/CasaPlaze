@@ -3,8 +3,10 @@ import { ref } from "vue";
 import CreateSellerFormNavigation from "../admin-component/CreateSellerFormNavigation.vue";
 
 const sellerCategory = ref("");
-
-console.log(sellerCategory);
+const NumberReference = Math.floor(100000 + Math.random() * 900000);
+const sellerPassword = ref(NumberReference);
+console.log(NumberReference);
+const showPassword = ref(false);
 </script>
 
 <template>
@@ -24,9 +26,20 @@ console.log(sellerCategory);
         <label>Seller Name</label>
         <input class="p-1.5 border rounded" type="text" />
       </div>
-      <div class="flex flex-col">
+      <div class="flex flex-col gap-2">
         <label>Seller Password</label>
-        <input class="p-1.5 border rounded" type="password" />
+        <input
+          class="p-1.5 border rounded"
+          :type="showPassword ? 'text' : 'password'"
+          v-model="sellerPassword"
+          type="password"
+        />
+        <button
+          class="text-left p-1 cursor-pointer"
+          @click="showPassword = !showPassword"
+        >
+          {{ showPassword ? "Hide" : "Show" }}
+        </button>
       </div>
       <div class="flex flex-col">
         <label>Seller Business Name</label>
@@ -61,7 +74,7 @@ console.log(sellerCategory);
         />
       </div>
       <div class="flex flex-col">
-        <label>Seller Email</label>
+        <label>Seller PhoneNumber</label>
         <input
           class="p-1.5 border rounded"
           type="number"
