@@ -3,6 +3,10 @@ import { ref } from "vue";
 import CreateSellerFormNavigation from "../admin-component/CreateSellerFormNavigation.vue";
 
 const sellerCategory = ref("");
+const sellerName = ref("");
+const businessName = ref("");
+const sellerEmail = ref("");
+const sellerPhoneNumber = ref("");
 const NumberReference = Math.floor(100000 + Math.random() * 900000);
 const sellerPassword = ref(NumberReference);
 console.log(NumberReference);
@@ -12,7 +16,7 @@ const showPassword = ref(false);
 <template>
   <CreateSellerFormNavigation />
 
-  <form class="font-inter p-10 flex flex-col gap-2" @click.prevent>
+  <form class="font-inter p-10 flex flex-col gap-2" @submit.prevent>
     <header class="font-inter">
       <div>
         <b class="text-3xl">Seller Creator</b>
@@ -24,7 +28,7 @@ const showPassword = ref(false);
     <div class="flex flex-col gap-3">
       <div class="flex flex-col">
         <label>Seller Name</label>
-        <input class="p-1.5 border rounded" type="text" />
+        <input class="p-1.5 border rounded" v-model="sellerName" type="text" />
       </div>
       <div class="flex flex-col gap-2">
         <label>Seller Password</label>
@@ -35,7 +39,7 @@ const showPassword = ref(false);
           type="password"
         />
         <button
-          class="text-left p-1 cursor-pointer"
+          class="text-left p-1 cursor-pointer w-fit"
           @click="showPassword = !showPassword"
         >
           {{ showPassword ? "Hide" : "Show" }}
@@ -46,6 +50,7 @@ const showPassword = ref(false);
         <input
           class="p-1.5 border rounded"
           type="text"
+          v-model="businessName"
           placeholder="Ex.Alehandro Handy"
         />
       </div>
@@ -70,6 +75,7 @@ const showPassword = ref(false);
         <input
           class="p-1.5 border rounded"
           type="email"
+          v-model="sellerEmail"
           placeholder="Ex.exampleemail@gmail.com"
         />
       </div>
@@ -78,6 +84,7 @@ const showPassword = ref(false);
         <input
           class="p-1.5 border rounded"
           type="number"
+          v-model="sellerPhoneNumber"
           placeholder="Ex.093457896345"
         />
       </div>
