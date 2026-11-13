@@ -1,22 +1,41 @@
 <script setup>
 import { ref } from "vue";
 import CreateSellerFormNavigation from "../admin-component/CreateSellerFormNavigation.vue";
+import { sellerFormCreate } from "../store/SellerPostForm.js";
+import { storeToRefs } from "pinia";
 
-const sellerCategory = ref("");
-const sellerName = ref("");
-const businessName = ref("");
-const sellerEmail = ref("");
-const sellerPhoneNumber = ref("");
-const NumberReference = Math.floor(100000 + Math.random() * 900000);
-const sellerPassword = ref(NumberReference);
-console.log(NumberReference);
+//Store Form
+const storeForm = sellerFormCreate();
 const showPassword = ref(false);
+
+//Form Submition in pinia
+
+const {
+  sellerName,
+  sellerCategory,
+  businessName,
+  sellerEmail,
+  sellerPhoneNumber,
+  sellerPassword,
+  loading,
+} = storeToRefs(storeForm);
+
+async function submitSelerFormPassword() {
+  try {
+    await storeForm.submitForm();
+  } catch (error) {
+    console.error(error);
+  }
+}
 </script>
 
 <template>
   <CreateSellerFormNavigation />
 
-  <form class="font-inter p-10 flex flex-col gap-2" @submit.prevent>
+  <form
+    class="font-inter p-10 flex flex-col gap-2"
+    @submit.prevent="submitSelerFormPassword"
+  >
     <header class="font-inter">
       <div>
         <b class="text-3xl">Seller Creator</b>
@@ -89,8 +108,12 @@ const showPassword = ref(false);
         />
       </div>
       <div>
-        <button class="bg-navy w-full p-1.5 rounded text-white cursor-pointer">
-          Create Seller
+        <button
+          class="bg-navy w-full p-1.5 rounded text-white cursor-pointer"
+          type="submit"
+          :disabled="loading || !formValidation"
+        >
+          {{ loading ? " Submit" : "Submitting..." }}
         </button>
       </div>
     </div>

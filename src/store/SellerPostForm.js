@@ -3,7 +3,55 @@ import { sellerPostAccount } from "../services/ApiUrl.js";
 
 export const sellerFormCreate = defineStore("sellerCreating", {
   // State Property
-  state: () => {
-    
-  }
+  state: () => ({
+    //Form
+    sellerName: "",
+    sellerPassword: "",
+    businessName: "",
+    sellerCategory: "",
+    sellerEmail: "",
+    sellerPhoneNumber: "",
+
+    //UI value
+    loading: false,
+  }),
+
+  getters: {
+    formValidation: (state) => {
+      !!state.sellerName && !!state.sellerEmail && !!state.sellerPassword;
+    },
+  },
+
+  actions: {
+    async submitForm() {
+      this.loading = true;
+      try {
+        const submitFormed = {
+          sellerName: this.sellerName,
+          sellerPassword: this.sellerPassword,
+          businessName: this.businessName,
+          sellerCategory: this.sellerCategory,
+          sellerEmail: this.sellerEmail,
+          sellerPhoneNumber: this.sellerPhoneNumber,
+        };
+        const { data } = await sellerPostAccount.post(
+          "/seller-form-creation",
+          submitFormed,
+        );
+        this.formReset();
+        return data;
+      } catch (error) {
+        console.log("There Was a Error", error);
+      } finally {
+      }
+    },
+    formReset() {
+      ((this.sellerName = ""),
+        (this.sellerPassword = ""),
+        (this.sellerCategory = ""),
+        (this.sellerPhoneNumber = ""),
+        (this.sellerEmail = ""),
+        (this.businessName = ""));
+    },
+  },
 });
