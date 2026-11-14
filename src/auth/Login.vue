@@ -36,6 +36,10 @@ const loginButton = async () => {
 const forgotPassword = () => {
   router.push("/forgot-password");
 };
+
+const loginSeller = () => {
+  router.push("/seller-login");
+};
 </script>
 
 <template>
@@ -84,12 +88,18 @@ const forgotPassword = () => {
             <p class="text-red-700">{{ loginError }}</p>
           </div>
           <!--Forgot Password-->
-          <div>
+          <div class="flex flex-col">
             <button
               class="text-midOrange font-semibold text-[13px] cursor-pointer"
               @click="forgotPassword"
             >
               Forgot Passoword
+            </button>
+            <button
+              class="text-midOrange text-left font-semibold text-[13px] cursor-pointer"
+              @click="loginSeller"
+            >
+              Login as Seller
             </button>
           </div>
           <!--Log in Button-->

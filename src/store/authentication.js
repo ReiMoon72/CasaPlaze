@@ -41,7 +41,7 @@ export const userAuthentication = defineStore("auth", {
       const tokenDatas = localStorage.getItem("token");
 
       if (userDatas) {
-        this.user = JSON.parse(userDatas)
+        this.user = JSON.parse(userDatas);
       }
 
       if (tokenDatas) {

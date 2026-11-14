@@ -25,6 +25,12 @@ const router = createRouter({
       component: () => import("../views/ApplyAsSeller.vue"),
     },
     {
+      path: "/seller-login",
+      name: "SellerLogin",
+      component: () => import("../auth/LoginSeller.vue"),
+      meta: { hideNavbar: true, hiddenSignIn: true, hideFooter: true },
+    },
+    {
       path: "/contact",
       name: "contact",
       component: () => import("../views/Contact.vue"),
