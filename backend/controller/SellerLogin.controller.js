@@ -1,7 +1,7 @@
-import { sellerLogin } from "../model/SellerLogin.model.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+import { sellerLogin } from "../model/SellerLogin.model.js";
 
 dotenv.config();
 
@@ -41,7 +41,7 @@ export async function sellerCreationController(req, res) {
     );
     res.status(201).json({
       message: "Log In Success",
-      sellerLoggingIn: sellerLoggingIn,
+      sellerLoggingIn,
       sellerAuthentication: {
         id: sellerAuthentication.seller_id,
         name: sellerAuthentication.business,

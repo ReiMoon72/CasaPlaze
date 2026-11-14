@@ -13,7 +13,7 @@ const sellerPassword = ref("");
 const sellerEmail = ref("");
 
 //Login In Seller Account
-async function sellerLoginButton() {
+const sellerLoginButton = async () => {
   try {
     const sellerLogin = await sellerAuth.sellerLogin(
       sellerEmail.value,
@@ -31,7 +31,7 @@ async function sellerLoginButton() {
   }
   sellerEmail.value = "";
   sellerPassword.value = "";
-}
+};
 
 const forgotPassword = () => {
   router.push("/forgot-password");

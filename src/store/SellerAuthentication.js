@@ -10,7 +10,7 @@ export const userAuthentication = defineStore("sellerAuth", {
   actions: {
     async sellerLogin(sellerPassword, sellerEmail) {
       try {
-        const responses = await api.post("/login", {
+        const responses = await loginSeller.post("/seller-login", {
           sellerEmail,
           sellerPassword,
         });
@@ -18,7 +18,7 @@ export const userAuthentication = defineStore("sellerAuth", {
         //store the user
         this.user = responses.data.sellerAuthentication;
         //store the token/JWT
-        this.token = responses.data.tokenJWT;
+        this.token = responses.data.sellerLoggingIn;
 
         //saves to the localstorage
         localStorage.setItem("user", JSON.stringify(this.user));
@@ -26,7 +26,7 @@ export const userAuthentication = defineStore("sellerAuth", {
 
         return responses.data;
       } catch (error) {
-        throw error.responses?.data.message || "Login Failed";
+        throw error.responses?.data.msg || "Login Failed";
       }
     },
     logout() {
