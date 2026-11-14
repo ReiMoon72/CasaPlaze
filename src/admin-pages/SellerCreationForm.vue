@@ -18,6 +18,7 @@ const {
   sellerPhoneNumber,
   sellerPassword,
   loading,
+  formValidation,
 } = storeToRefs(storeForm);
 
 async function submitSelerFormPassword() {
@@ -55,10 +56,10 @@ async function submitSelerFormPassword() {
           class="p-1.5 border rounded"
           :type="showPassword ? 'text' : 'password'"
           v-model="sellerPassword"
-          type="password"
         />
         <button
           class="text-left p-1 cursor-pointer w-fit"
+          type="button"
           @click="showPassword = !showPassword"
         >
           {{ showPassword ? "Hide" : "Show" }}
@@ -76,7 +77,7 @@ async function submitSelerFormPassword() {
       <div class="flex flex-col">
         <label>Seller Business</label>
         <select class="border-2 p-[5px] rounded-md" v-model="sellerCategory">
-          <option>Select Category</option>
+          <option value="">Select Category</option>
           <option value="Electronics">Electronics</option>
           <option value="Appliances">Appliances</option>
           <option value="Clothes">Clothes</option>
@@ -102,7 +103,8 @@ async function submitSelerFormPassword() {
         <label>Seller PhoneNumber</label>
         <input
           class="p-1.5 border rounded"
-          type="number"
+          type="tel"
+          inputmode="numeric"
           v-model="sellerPhoneNumber"
           placeholder="Ex.093457896345"
         />
@@ -113,7 +115,7 @@ async function submitSelerFormPassword() {
           type="submit"
           :disabled="loading || !formValidation"
         >
-          {{ loading ? " Submit" : "Submitting..." }}
+          {{ loading ? "Submitting..." : "Submit" }}
         </button>
       </div>
     </div>

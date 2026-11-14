@@ -18,7 +18,14 @@ export const sellerFormCreate = defineStore("sellerCreating", {
 
   getters: {
     formValidation: (state) => {
-      !!state.sellerName && !!state.sellerEmail && !!state.sellerPassword;
+      return (
+        !!state.sellerName &&
+        !!state.sellerPassword &&
+        !!state.businessName &&
+        !!state.sellerCategory &&
+        !!state.sellerEmail &&
+        !!state.sellerPhoneNumber
+      );
     },
   },
 
@@ -41,7 +48,8 @@ export const sellerFormCreate = defineStore("sellerCreating", {
         this.formReset();
         return data;
       } catch (error) {
-        console.log("There Was a Error", error);
+        console.error("There Was a Error" + error);
+        throw error;
       } finally {
       }
     },

@@ -166,6 +166,16 @@ const router = createRouter({
           name: "BlogPreview",
           component: () => import("../admin-pages/BlogPreviewPost.vue"),
         },
+        {
+          path: "report",
+          name: "Report",
+          component: () => import("../admin-pages/Reports.vue"),
+        },
+        {
+          path: "settings-admin",
+          name: "SettingsAdmin",
+          component: () => import("../admin-pages/Settings.vue"),
+        },
       ],
     },
     //For route page that is not exist in the website

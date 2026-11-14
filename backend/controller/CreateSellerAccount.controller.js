@@ -18,14 +18,14 @@ export async function createSellerAccountForm(req, res) {
     }
 
     //Inserting the data in the database
-    const insertData = await createSeller(
+    const insertData = await createSeller({
       sellerName,
       sellerPassword,
       businessName,
       sellerCategory,
       sellerEmail,
       sellerPhoneNumber,
-    );
+    });
 
     //Execute if the user is already created
     if (!insertData) {

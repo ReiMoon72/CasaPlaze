@@ -16,7 +16,7 @@ export async function createSeller({
   const accountChecking = await pooldb
     .request()
     .input("sellerEmail", sql.VarChar, sellerEmail)
-    .query(`SELECT * FROM seller WHERE seller_email = @seller_email`);
+    .query(`SELECT * FROM seller WHERE seller_email = @sellerEmail`);
 
   if (accountChecking.recordset.length > 0) {
     console.log("Account Is Already Created");
@@ -44,5 +44,5 @@ export async function createSeller({
       (@sellerName, @businessName, @sellerEmail, @sellerPhoneNumber, @sellerPassword, @sellerCategory)
       `,
     );
-  return sellerAccountInserting.recordset[0];
+    return sellerAccountInserting.recordset[0]
 }
