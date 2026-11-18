@@ -11,7 +11,7 @@ const dbConfiguration = {
   port: Number(process.env.DB_port),
   options: {
     encrypt: true,
-    trustServerCertificate: false,
+    trustServerCertificate: true,
   },
 };
 
