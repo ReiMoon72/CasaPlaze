@@ -3,6 +3,9 @@ import { ref } from "vue";
 import CreateSellerFormNavigation from "../admin-component/CreateSellerFormNavigation.vue";
 import { sellerFormCreate } from "../store/SellerPostForm.js";
 import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 //Store Form
 const storeForm = sellerFormCreate();
@@ -24,6 +27,7 @@ const {
 async function submitSelerFormPassword() {
   try {
     await storeForm.submitForm();
+    router.push({ name: "SellerPage"})
   } catch (error) {
     console.error(error);
   }
