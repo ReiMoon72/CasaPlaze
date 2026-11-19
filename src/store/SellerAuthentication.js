@@ -1,9 +1,9 @@
 import { defineStore } from "pinia";
 import { loginSeller } from "../services/ApiUrl.js";
 
-export const userAuthentication = defineStore("sellerAuth", {
+export const sellerAuthentication = defineStore("sellerAuth", {
   state: () => ({
-    user: null,
+    seller: null,
     token: null,
   }),
 
@@ -15,13 +15,13 @@ export const userAuthentication = defineStore("sellerAuth", {
           sellerPassword,
         });
 
-        //store the user
-        this.user = responses.data.sellerAuthentication;
+        //store the seller
+        this.seller = responses.data.sellerAuthentication;
         //store the token/JWT
         this.token = responses.data.sellerLoggingIn;
 
         //saves to the localstorage
-        localStorage.setItem("user", JSON.stringify(this.user));
+        localStorage.setItem("seller", JSON.stringify(this.seller));
         localStorage.setItem("token", this.token);
 
         return responses.data;
@@ -30,18 +30,18 @@ export const userAuthentication = defineStore("sellerAuth", {
       }
     },
     logout() {
-      this.user = null;
+      this.seller = null;
       this.token = null;
-      localStorage.removeItem("user");
+      localStorage.removeItem("seller");
       localStorage.removeItem("token");
     },
 
-    loadUser() {
-      const userDatas = localStorage.getItem("user");
+    loadseller() {
+      const sellerDatas = localStorage.getItem("seller");
       const tokenDatas = localStorage.getItem("token");
 
-      if (userDatas) {
-        this.user = JSON.parse(userDatas);
+      if (sellerDatas) {
+        this.seller = JSON.parse(sellerDatas);
       }
 
       if (tokenDatas) {

@@ -32,7 +32,7 @@ export async function sellerCreationController(req, res) {
         seller_id: sellerAuthentication.seller_id,
         seller_email: sellerAuthentication.seller_email,
         business: sellerAuthentication.business,
-        seller_role: sellerAuthentication.seller_role,
+        roles: sellerAuthentication.roles,
       },
       JWTSECRET,
       {
@@ -46,7 +46,7 @@ export async function sellerCreationController(req, res) {
         id: sellerAuthentication.seller_id,
         name: sellerAuthentication.business,
         email: sellerAuthentication.seller_email,
-        roles: sellerAuthentication.seller_role,
+        roles: sellerAuthentication.roles,
       },
     });
   } catch (error) {

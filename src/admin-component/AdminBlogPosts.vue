@@ -6,6 +6,7 @@ import { blogSubmitAPI } from "../services/ApiUrl.js";
 
 const progressBar = ref(0);
 const blogs = ref([]);
+const showProgressBar = ref(true);
 
 onMounted(() => {
   const processInterval = setInterval(() => {
@@ -13,6 +14,9 @@ onMounted(() => {
       progressBar.value += 5;
     } else {
       clearInterval(processInterval);
+    }
+    if (progressBar.value == 100) {
+      showProgressBar.value = false;
     }
   }, 200);
 });
@@ -30,7 +34,11 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main class="font-inter p-2" v-if="blogs.length === 0">
+  <main
+    class="font-inter p-2"
+    v-show="showProgressBar"
+    v-if="blogs.length === 0"
+  >
     <div class="flex flex-col items-center justify-center p-4">
       <div
         class="w-full max-w-md bg-navy rounded-full h-4 overflow-hidden mb-3"

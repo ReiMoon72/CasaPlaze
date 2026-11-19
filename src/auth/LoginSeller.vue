@@ -3,9 +3,9 @@ import { ref } from "vue";
 import LoginNavbar from "../components/LoginNavbar.vue";
 import AuthenticationImage from "../pages/AuthenticationImage.vue";
 import { useRouter } from "vue-router";
-import { userAuthentication } from "../store/SellerAuthentication.js";
+import { sellerAuthentication } from "../store/SellerAuthentication.js";
 
-const sellerAuth = userAuthentication();
+const sellerAuth = sellerAuthentication();
 
 const router = useRouter();
 const sellerLoginError = ref("");
@@ -26,7 +26,7 @@ const sellerLoginButton = async () => {
       router.push("/dashboard");
     }
   } catch (error) {
-    console.error(error);
+    console.log(error);
     sellerLoginError.value = "Login Error";
   }
   sellerEmail.value = "";
@@ -84,7 +84,7 @@ const loginSeller = () => {
               v-model="sellerPassword"
               placeholder="Enter Your Password..."
             />
-            <p class="text-red-700">{{ sellerLoginError }}</p>
+            <p class="text-red-700 p-2">{{ sellerLoginError }}</p>
           </div>
           <!--Forgot Password-->
           <div class="flex flex-col justify-baseline items-baseline">

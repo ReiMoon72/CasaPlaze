@@ -6,6 +6,6 @@ import BlogPreviewPost from "./BlogPreviewPost.vue";
 
 <template>
   <main class="p-2">
-      <BlogAdminCreation />
+    <BlogAdminCreation />
   </main>
 </template>
