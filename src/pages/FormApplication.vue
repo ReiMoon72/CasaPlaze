@@ -58,6 +58,17 @@ const sendProductImage = (event) => {
         >
           <div>
             <label
+              >Name <span class="text-red-600">*</span></label
+            >
+            <input
+              class="border-[1.5px] p-2 rounded-md border-gray-700"
+              type="text"
+              placeholder="e.g. Dela Crux, Andrei Bill"
+              required
+            />
+          </div>
+          <div>
+            <label
               >Business/Store Name <span class="text-red-600">*</span></label
             >
             <input
@@ -72,13 +83,13 @@ const sendProductImage = (event) => {
             <label>Business Type <span class="text-red-600">*</span></label>
             <select class="border-[2px] p-2 rounded-md border-gray-200">
               <option value="">Select business type</option>
-              <option value="">Individual Seller</option>
-              <option value="">Small Business</option>
-              <option value="">Online Seller</option>
-              <option value="">Retail Store</option>
-              <option value="">Home-Based Business</option>
-              <option value="">Manufacturer / Producer</option>
-              <option value="">Reseller</option>
+              <option value="Individual Seller">Individual Seller</option>
+              <option value="Small Business">Small Business</option>
+              <option value="Online Seller">Online Seller</option>
+              <option value="Retail Store">Retail Store</option>
+              <option value="Home-Based Business">Home-Based Business</option>
+              <option value="Manufacturer / Producer">Manufacturer / Producer</option>
+              <option value="Reseller">Reseller</option>
             </select>
           </div>
           <!--Location-->
@@ -101,19 +112,9 @@ const sendProductImage = (event) => {
               required
             />
           </div>
-          <!--Contact Person-->
-          <div>
-            <label>Contact Person <span class="text-red-600">*</span></label>
-            <input
-              class="border-[1.5px] p-2 rounded-md border-gray-700"
-              type="email"
-              placeholder="you@example.com"
-              required
-            />
-          </div>
           <!--Phone Number-->
           <div>
-            <label>Contact Person <span class="text-red-600">*</span></label>
+            <label>Contact Person Number <span class="text-red-600">*</span></label>
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="tel"
@@ -179,37 +180,15 @@ const sendProductImage = (event) => {
               class="border-[1px] rounded-md md:w-[539px] w-[305px] h-[150px]"
             ></textarea>
           </div>
-          <!--Drop Down-->
-          <div class="flex flex-col">
-            <label
-              >Upload a sample photo of your product
-              <span class="text-red-600">*</span></label
-            >
-            <label
-              for="fileOutput"
-              class="border-[1px] rounded-md p-2 md:w-135 w-80 text-center cursor-pointer flex flex-col items-center"
-            >
-              Select A File
-              <FileUp />
-              Upload Your Photo Here JPG, PNG(5MB MAX File)
-            </label>
-            <input
-              type="file"
-              accept=".jpg,.jpeg,.png"
-              id="fileOutput"
-              @change="sendProductImage"
-              hidden
-            />
-            <p v-if="productImageInput">
-              {{ productImageInput?.name || "No File Has Been Input" }}
-            </p>
-            <p v-else>{{ errorMessageFile }}</p>
-          </div>
         </div>
         <!--Submit Btn-->
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-3">
-            <input type="checkbox" v-model="inputCheckboxCheck" />
+            <input
+              class="cursor-pointer"
+              type="checkbox"
+              v-model="inputCheckboxCheck"
+            />
             <p>
               By creating an Account, you agree to our
               <span class="text-midOrange font-bold">Terms & Conditions</span>
