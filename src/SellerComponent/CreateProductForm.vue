@@ -40,7 +40,7 @@ function productPricing() {
               class="border-2 p-[5px] rounded-md"
               v-model="categoryProduct"
             >
-              <option>Select Category</option>
+              <option value="">Select Category</option>
               <option value="Electronics">Electronics</option>
               <option value="Appliances">Appliances</option>
               <option value="Clothes">Clothes</option>

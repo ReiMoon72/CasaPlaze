@@ -8,7 +8,7 @@ export const sellerAuthentication = defineStore("sellerAuth", {
   }),
 
   actions: {
-    async sellerLogin(sellerPassword, sellerEmail) {
+    async sellerLogin(sellerEmail, sellerPassword) {
       try {
         const responses = await loginSeller.post("/seller-login", {
           sellerEmail,
