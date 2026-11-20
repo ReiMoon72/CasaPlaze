@@ -1,34 +1,40 @@
 <script setup>
 import { Store, PackageIcon, FileUp, ArrowRight } from "@lucide/vue";
 import { ref } from "vue";
+import { postSellerApplication } from "../store/PostProducts.js";
+import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
 
-const productImageInput = ref(null);
-const errorMessageFile = ref("");
+const router = useRouter();
+const sellerApp = postSellerApplication();
 const inputCheckboxCheck = ref(false);
 
-//For the input Limiting into 5 MB
-const sendProductImage = (event) => {
-  const file = event.target.files[0];
+const {
+  applicantName,
+  storeName,
+  businessTypeApplicant,
+  applicantAdress,
+  contactPerson,
+  applicantNumber,
+  applicantRegistration,
+  applicantProductCategory,
+  applicantProductType,
+  formValidations,
+  loading,
+} = storeToRefs(sellerApp);
 
-  /* For the calculation for 5MB and i decide to go for this one
-  becuase it looks like a .env file like.
-  */
-  const maxSizeFile = 5 * 1024 * 1024;
-  if (file.size > maxSizeFile) {
-    //Throwing this error message if the file is too much
-    errorMessageFile.value = "The File is Too Much, 5MB is Decent";
-    event.target.value = "";
-    productImageInput.value = null;
-    return;
+async function name(params) {
+  try {
+    await sellerApp.applicantFormSubmit();
+    router.push("/");
+  } catch (error) {
+    console.log("There was a error", error);
   }
-
-  //printing the name of the file
-  productImageInput.value = file;
-};
+}
 </script>
 
 <template>
-  <form class="font-inter">
+  <form class="font-inter" @submit.prevent="submitApplicationForm">
     <div class="shadow-2xl md:w-150 w-90 rounded-md flex flex-col p-5 gap-2">
       <!--Header-->
       <div class="flex flex-col gap-5">
@@ -57,12 +63,11 @@ const sendProductImage = (event) => {
           class="grid md:grid-cols-2 grid-cols-1 place-items-center gap-x-[30px] gap-y-[20px] p-2"
         >
           <div>
-            <label
-              >Name <span class="text-red-600">*</span></label
-            >
+            <label>Name <span class="text-red-600">*</span></label>
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="text"
+              v-model="applicantName"
               placeholder="e.g. Dela Crux, Andrei Bill"
               required
             />
@@ -74,6 +79,7 @@ const sendProductImage = (event) => {
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="text"
+              v-model="storeName"
               placeholder="e.g. Linda Wooden Craft"
               required
             />
@@ -81,14 +87,19 @@ const sendProductImage = (event) => {
           <!--Business type-->
           <div class="flex flex-col">
             <label>Business Type <span class="text-red-600">*</span></label>
-            <select class="border-[2px] p-2 rounded-md border-gray-200">
+            <select
+              class="border-[2px] p-2 rounded-md border-gray-200"
+              v-model="businessTypeApplicant"
+            >
               <option value="">Select business type</option>
               <option value="Individual Seller">Individual Seller</option>
               <option value="Small Business">Small Business</option>
               <option value="Online Seller">Online Seller</option>
               <option value="Retail Store">Retail Store</option>
               <option value="Home-Based Business">Home-Based Business</option>
-              <option value="Manufacturer / Producer">Manufacturer / Producer</option>
+              <option value="Manufacturer / Producer">
+                Manufacturer / Producer
+              </option>
               <option value="Reseller">Reseller</option>
             </select>
           </div>
@@ -98,6 +109,7 @@ const sendProductImage = (event) => {
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="text"
+              v-model="applicantAdress"
               placeholder="Block No. Lot No. & Phase No."
               required
             />
@@ -108,17 +120,21 @@ const sendProductImage = (event) => {
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="text"
+              v-model="contactPerson"
               placeholder="Full name"
               required
             />
           </div>
           <!--Phone Number-->
           <div>
-            <label>Contact Person Number <span class="text-red-600">*</span></label>
+            <label
+              >Contact Person Number <span class="text-red-600">*</span></label
+            >
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="tel"
               pattern="(+639|09)\d{9}"
+              v-model="applicantNumber"
               placeholder="09654214821 or +63542145154"
               required
             />
@@ -133,6 +149,7 @@ const sendProductImage = (event) => {
           <input
             class="border-[1.5px] p-2 rounded-md border-gray-700 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             type="number"
+            v-model="applicantRegistration"
             placeholder="Enter Registration Number (Optional)"
             required
           />
@@ -156,18 +173,19 @@ const sendProductImage = (event) => {
             >
             <select
               class="border-[2px] p-2 rounded-md border-gray-200 text-justify"
+              v-model="applicantProductCategory"
             >
               <option value="">Choose A Product Categories</option>
-              <option value="">Electronics</option>
-              <option value="">Appliances</option>
-              <option value="">Clothes</option>
-              <option value="">Sports</option>
-              <option value="">Toys & Games</option>
-              <option value="">Automotive</option>
-              <option value="">Medicine</option>
-              <option value="">School Supplies</option>
-              <option value="">Shoes & Bags</option>
-              <option value="">Pet Supplies</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Appliances">Appliances</option>
+              <option value="Clothes">Clothes</option>
+              <option value="Sports">Sports</option>
+              <option value="Toys & Games">Toys & Games</option>
+              <option value="Automotive">Automotive</option>
+              <option value="Medicine">Medicine</option>
+              <option value="School Supplies">School Supplies</option>
+              <option value="Shoes & Bags">Shoes & Bags</option>
+              <option value="Pet Supplies">Pet Supplies</option>
             </select>
           </div>
           <!--Product Categories-->
@@ -178,6 +196,7 @@ const sendProductImage = (event) => {
             >
             <textarea
               class="border-[1px] rounded-md md:w-[539px] w-[305px] h-[150px]"
+              v-model="applicantProductType"
             ></textarea>
           </div>
         </div>
@@ -201,15 +220,16 @@ const sendProductImage = (event) => {
           <div>
             <button
               class="text-white flex gap-2 items-center p-2 md:w-135 w-75 justify-center rounded-md duration-300"
-              @click="submitApplicationForm"
-              :disabled="!inputCheckboxCheck"
+              type="button"
+              :disabled="(!inputCheckboxCheck && loading) || !formValidations"
               :class="
                 !inputCheckboxCheck
                   ? 'bg-gray-800 text-gray-100 cursor-not-allowed'
                   : 'bg-midOrange cursor-pointer'
               "
             >
-              Submit Application <ArrowRight color="white" />
+              {{ loading ? "Submitting..." : "Submit" }}
+              <ArrowRight color="white" />
             </button>
           </div>
         </div>

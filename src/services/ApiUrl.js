@@ -36,6 +36,10 @@ const fetchSellerAccount = axios.create({
   baseURL: "/api/admin",
 });
 
+const postApplicant = axios.create({
+  baseURL: "/api",
+});
+
 export {
   api,
   userCreating,
@@ -46,6 +50,7 @@ export {
   sellerPostAccount,
   loginSeller,
   fetchSellerAccount,
+  postApplicant
 };
 
 export default api;
