@@ -11,6 +11,7 @@ import blogPageRoute from "./routes/BlogPost.route.js";
 import blogFetchingFile from "./routes/BlogFetching.route.js";
 import sellerAccountCreating from "./routes/CreateSellerAcccount.route.js";
 import sellerAccountLogin from "./routes/SellerLggin.route.js";
+import SellerFetching from "./routes/SellerFetch.route.js";
 import { rateLimiter } from "./middleware/ratelimiter.js";
 
 dotenv.config();
@@ -30,6 +31,7 @@ app.use("/api/admin", blogPageRoute);
 app.use("/api/admin", blogFetchingFile);
 app.use("/api/admin", sellerAccountCreating);
 app.use("/api/auth", sellerAccountLogin);
+app.use("/api/admin", SellerFetching);
 
 connectedDB();
 

@@ -1,5 +1,17 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+import { fetchSellerAccount } from "../services/ApiUrl.js";
+
+const sellersAccount = ref([]);
+
+onMounted(async () => {
+  try {
+    const { data } = await fetchSellerAccount.get("/seller-pages");
+    sellersAccount.value = data;
+  } catch (error) {
+    console.log("Error Has Occured" + error);
+  }
+});
 
 /*
 PS: The table in the tamplate is only a placeholder, the data in the table can be change 
@@ -17,16 +29,22 @@ if the backend and database will be implemented
             <th class="text-left p-2">Seller Name</th>
             <th class="text-left p-2">Seller Email</th>
             <th class="text-left p-2">Seller Business</th>
+            <th class="text-left p-2">Seller Category</th>
             <th class="text-left p-2">Seller No.</th>
           </tr>
         </thead>
         <tbody class="">
-          <tr class="border-b">
-            <td class="text-left p-2">1</td>
-            <td class="text-left p-2">Andrei</td>
-            <td class="text-left p-2">exampleemail@gmail.com</td>
-            <td class="text-left p-2">Automotive</td>
-            <td class="text-left p-2">0921236547892</td>
+          <tr
+            class="border-b"
+            v-for="sellerAcc in sellersAccount"
+            :key="seller_id"
+          >
+            <td class="text-left p-2">{{ sellerAcc.seller_id }}</td>
+            <td class="text-left p-2">{{ sellerAcc.seller_name }}</td>
+            <td class="text-left p-2">{{ sellerAcc.seller_email }}</td>
+            <td class="text-left p-2">{{ sellerAcc.business }}</td>
+            <td class="text-left p-2">{{ sellerAcc.store_category }}</td>
+            <td class="text-left p-2">{{ sellerAcc.seller_number }}</td>
           </tr>
         </tbody>
       </table>
