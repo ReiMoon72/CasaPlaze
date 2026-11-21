@@ -15,27 +15,22 @@ export async function postSellerApplicant({
 }) {
   const pooldb = await promisePool;
 
-  const postSellerAccounts = await pooldb
-    .request()
-    .input("emailApplicant", sql.VarChar, emailApplicant)
-    .query(
-      `SELECT * FROM applicationseller WHERE applicant_email = @emailApplicant `,
-    );
-
-  if (postSellerAccounts.recordset.length >= 3) {
-    return res.status(409).json({ msg: "Too much applicant Request" });
-  }
-
   const applicantPostRequest = await pooldb
-    .request("applicantName", sql.VarChar, applicantName)
-    .request("emailApplicant", sql.VarChar, emailApplicant)
-    .request("storeName", sql.VarChar, storeName)
-    .request("businessTypeApplicant", sql.VarChar, businessTypeApplicant)
-    .request("applicantAdress", sql.VarChar, applicantAdress)
-    .request("contactPerson", sql.VarChar, contactPerson)
-    .request("applicantNumber", sql.VarChar, applicantNumber)
-    .request("applicantRegistration", sql.VarChar, applicantRegistration)
-    .request("applicantProductCategory", sql.VarChar, applicantProductCategory)
-    .request("applicantProductType", sql.VarChar, applicantProductType)
-    .query(`INSERT INTO ()`);
+    .request()
+    .input("applicantName", sql.VarChar, applicantName)
+    .input("emailApplicant", sql.VarChar, emailApplicant)
+    .input("storeName", sql.VarChar, storeName)
+    .input("businessTypeApplicant", sql.VarChar, businessTypeApplicant)
+    .input("applicantAdress", sql.VarChar, applicantAdress)
+    .input("contactPerson", sql.VarChar, contactPerson)
+    .input("applicantNumber", sql.VarChar, applicantNumber)
+    .input("applicantRegistration", sql.VarChar, applicantRegistration)
+    .input("applicantProductCategory", sql.VarChar, applicantProductCategory)
+    .input("applicantProductType", sql.VarChar, applicantProductType)
+    .query(
+      `INSERT INTO applicationseller (applicant_name, applicant_email, applicant_store, applicant_businesstype, applicant_person, applicant_person_contact, applicant_business_reg, applicant_category, applicant_person_contact)
+      VALUES (@applicantName, @emailApplicant, @storeName, @businessTypeApplicant, @applicantAdress, @contactPerson, @applicantNumber, @applicantRegistration, @applicantProductCategory, @applicantProductType)
+      `,
+    );
+  return applicantPostRequest.recordset[0];
 }

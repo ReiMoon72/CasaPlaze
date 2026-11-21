@@ -42,6 +42,7 @@ export const postSellerApplication = defineStore("authApplicant", {
       try {
         const formSubmitted = {
           applicantName: this.applicantName,
+          emailApplicant: this.emailApplicant,
           storeName: this.storeName,
           businessTypeApplicant: this.businessTypeApplicant,
           applicantAdress: this.applicantAdress,
@@ -51,7 +52,6 @@ export const postSellerApplication = defineStore("authApplicant", {
           applicantProductCategory: this.applicantProductCategory,
           applicantProductType: this.applicantProductType,
         };
-
         const { data } = await postApplicant.post("/apply-form", formSubmitted);
         this.applicationFormReset();
         return data;
@@ -63,6 +63,7 @@ export const postSellerApplication = defineStore("authApplicant", {
     },
     applicationFormReset() {
       ((this.applicantName = ""),
+      (this.emailApplicant = "")
         (this.storeName = ""),
         (this.businessTypeApplicant = ""),
         (this.applicantAdress = ""),

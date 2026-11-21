@@ -11,6 +11,7 @@ const inputCheckboxCheck = ref(false);
 
 const {
   applicantName,
+  emailApplicant,
   storeName,
   businessTypeApplicant,
   applicantAdress,
@@ -23,12 +24,8 @@ const {
   loading,
 } = storeToRefs(sellerApp);
 
-async function name(params) {
+async function submitApplicationForm() {
   try {
-    if (!emailApplicant.value.includes("@")) {
-      alert("Include A Email First");
-    }
-
     await sellerApp.applicantFormSubmit();
     router.push("/");
   } catch (error) {
@@ -147,7 +144,6 @@ async function name(params) {
             <input
               class="border-[1.5px] p-2 rounded-md border-gray-700"
               type="tel"
-              pattern="(+639|09)\d{9}"
               v-model="applicantNumber"
               placeholder="09654214821 or +63542145154"
               required
@@ -234,10 +230,10 @@ async function name(params) {
           <div>
             <button
               class="text-white flex gap-2 items-center p-2 md:w-135 w-75 justify-center rounded-md duration-300"
-              type="button"
+              type="submit"
               :disabled="
-                (!inputCheckboxCheck && loading) ||
-                (!formValidations && !emailApplicant)
+                !inputCheckboxCheck || loading ||
+                !formValidations
               "
               :class="
                 !inputCheckboxCheck
