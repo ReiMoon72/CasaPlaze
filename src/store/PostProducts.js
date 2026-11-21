@@ -5,6 +5,7 @@ export const postSellerApplication = defineStore("authApplicant", {
   state: () => ({
     //Forms
     applicantName: "",
+    emailApplicant: "",
     storeName: "",
     businessTypeApplicant: "",
     applicantAdress: "",
@@ -22,6 +23,7 @@ export const postSellerApplication = defineStore("authApplicant", {
     formValidations: (state) => {
       return (
         !!state.applicantName &&
+        !!state.emailApplicant &&
         !!state.storeName &&
         !!state.businessTypeApplicant &&
         !!state.applicantAdress &&

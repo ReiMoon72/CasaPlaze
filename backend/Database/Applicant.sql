@@ -1,1 +1,1 @@
-SELECT * From applicationseller
+SELECT * FROM applicationseller

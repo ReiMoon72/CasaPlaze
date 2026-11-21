@@ -25,6 +25,10 @@ const {
 
 async function name(params) {
   try {
+    if (!emailApplicant.value.includes("@")) {
+      alert("Include A Email First");
+    }
+
     await sellerApp.applicantFormSubmit();
     router.push("/");
   } catch (error) {
@@ -69,6 +73,16 @@ async function name(params) {
               type="text"
               v-model="applicantName"
               placeholder="e.g. Dela Crux, Andrei Bill"
+              required
+            />
+          </div>
+          <div>
+            <label>Email <span class="text-red-600">*</span></label>
+            <input
+              class="border-[1.5px] p-2 rounded-md border-gray-700"
+              type="email"
+              v-model="emailApplicant"
+              placeholder="email@gmail.com"
               required
             />
           </div>
@@ -221,7 +235,10 @@ async function name(params) {
             <button
               class="text-white flex gap-2 items-center p-2 md:w-135 w-75 justify-center rounded-md duration-300"
               type="button"
-              :disabled="(!inputCheckboxCheck && loading) || !formValidations"
+              :disabled="
+                (!inputCheckboxCheck && loading) ||
+                (!formValidations && !emailApplicant)
+              "
               :class="
                 !inputCheckboxCheck
                   ? 'bg-gray-800 text-gray-100 cursor-not-allowed'
