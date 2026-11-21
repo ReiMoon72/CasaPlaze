@@ -37,7 +37,7 @@ if the backend and database will be implemented
           <tr
             class="border-b"
             v-for="sellerAcc in sellersAccount"
-            :key="seller_id"
+            :key="sellerAcc.seller_id"
           >
             <td class="text-left p-2">{{ sellerAcc.seller_id }}</td>
             <td class="text-left p-2">{{ sellerAcc.seller_name }}</td>

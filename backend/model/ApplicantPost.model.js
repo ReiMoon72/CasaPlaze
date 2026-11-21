@@ -24,13 +24,18 @@ export async function postSellerApplicant({
     .input("applicantAdress", sql.VarChar, applicantAdress)
     .input("contactPerson", sql.VarChar, contactPerson)
     .input("applicantNumber", sql.VarChar, applicantNumber)
-    .input("applicantRegistration", sql.VarChar, applicantRegistration)
+    .input("applicantRegistration", sql.VarChar, String(applicantRegistration))
     .input("applicantProductCategory", sql.VarChar, applicantProductCategory)
     .input("applicantProductType", sql.VarChar, applicantProductType)
     .query(
-      `INSERT INTO applicationseller (applicant_name, applicant_email, applicant_store, applicant_businesstype, applicant_person, applicant_person_contact, applicant_business_reg, applicant_category, applicant_person_contact)
-      VALUES (@applicantName, @emailApplicant, @storeName, @businessTypeApplicant, @applicantAdress, @contactPerson, @applicantNumber, @applicantRegistration, @applicantProductCategory, @applicantProductType)
-      `,
+      `INSERT INTO applicationseller
+      (applicant_name, applicant_email, applicant_store, applicant_businesstype,
+       applicant_address, applicant_person, applicant_person_contact,
+       applicant_business_reg, applicant_category, applicant_why)
+     VALUES
+      (@applicantName, @emailApplicant, @storeName, @businessTypeApplicant,
+       @applicantAdress, @contactPerson, @applicantNumber,
+       @applicantRegistration, @applicantProductCategory, @applicantProductType)`,
     );
-  return applicantPostRequest.recordset[0];
+  return applicantPostRequest.rowsAffected[0];
 }

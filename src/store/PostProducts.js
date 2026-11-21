@@ -56,22 +56,22 @@ export const postSellerApplication = defineStore("authApplicant", {
         this.applicationFormReset();
         return data;
       } catch (error) {
-        console.log("Error Has Occured");
+        console.error("Error Has Occured" + error);
       } finally {
         this.loading = false;
       }
     },
     applicationFormReset() {
-      ((this.applicantName = ""),
-      (this.emailApplicant = "")
-        (this.storeName = ""),
-        (this.businessTypeApplicant = ""),
-        (this.applicantAdress = ""),
-        (this.contactPerson = ""),
-        (this.applicantNumber = ""),
-        (this.applicantRegistration = ""),
-        (this.applicantProductCategory = ""),
-        (this.applicantProductType = ""));
+      this.applicantName = "",
+      this.emailApplicant = ""
+      this.storeName = "",
+      this.businessTypeApplicant = "",
+      this.applicantAdress = "",
+      this.contactPerson = "",
+      this.applicantNumber = "",
+      this.applicantRegistration = "",
+      this.applicantProductCategory = "",
+      this.applicantProductType = "";
     },
   },
 });

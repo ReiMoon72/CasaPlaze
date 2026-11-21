@@ -13,6 +13,7 @@ import sellerAccountCreating from "./routes/CreateSellerAcccount.route.js";
 import sellerAccountLogin from "./routes/SellerLggin.route.js";
 import SellerFetching from "./routes/SellerFetch.route.js";
 import ApplicantForm from "./routes/ApplicantPost.route.js";
+import ApplicantFetchAccounts from "./routes/ApplicantFetch.route.js";
 import { rateLimiter } from "./middleware/ratelimiter.js";
 
 dotenv.config();
@@ -34,6 +35,7 @@ app.use("/api/admin", sellerAccountCreating);
 app.use("/api/auth", sellerAccountLogin);
 app.use("/api/admin", SellerFetching);
 app.use("/api", ApplicantForm);
+app.use("/api/admin", ApplicantFetchAccounts);
 
 connectedDB();
 

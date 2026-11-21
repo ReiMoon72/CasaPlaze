@@ -39,6 +39,7 @@ export async function postControllerApplicant(req, res) {
 
     res.status(201).json({ msg: "Success Insertions" });
   } catch (error) {
+    console.log("Error Happened In Controller", error)
     res.status(500).json({ msg: "Problem in the backend" });
   }
 }
