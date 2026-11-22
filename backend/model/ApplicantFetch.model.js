@@ -1,6 +1,6 @@
 import { promisePool } from "../db/Database.js";
 
-export async function fetchApplicantForms(params) {
+export async function fetchApplicantForms() {
   const pooldb = await promisePool;
 
   const fetchApplicant = await pooldb
