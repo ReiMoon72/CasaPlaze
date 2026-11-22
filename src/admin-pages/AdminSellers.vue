@@ -2,8 +2,6 @@
 import { ref } from "vue";
 import CreateSellerBanner from "../admin-component/CreateSellerBanner.vue";
 import SellerTable from "../admin-component/SellerTable.vue";
-import SellerAdminApplication from "../admin-component/SellerAdminApplication.vue";
-import SellerApplicantTable from "../admin-component/SellerApplicantTable.vue";
 </script>
 
 <template>
@@ -24,11 +22,5 @@ import SellerApplicantTable from "../admin-component/SellerApplicantTable.vue";
     <SellerTable />
   </main>
 
-  <main>
-    <SellerAdminApplication />
-  </main>
-
-  <main>
-    <SellerApplicantTable />
-  </main>
+  
 </template>

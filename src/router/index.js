@@ -182,6 +182,11 @@ const router = createRouter({
           name: "SettingsAdmin",
           component: () => import("../admin-pages/Settings.vue"),
         },
+        {
+          path: "seller-applicants",
+          name: "SellerApplicants",
+          component: () => import("../admin-pages/ApplicantPage.vue"),
+        },
       ],
     },
     //For route page that is not exist in the website

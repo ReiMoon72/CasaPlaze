@@ -3,6 +3,6 @@ import express from "express";
 
 const router = express.Router();
 
-router.get("/seller-pages", fetchApplicantController);
+router.get("/seller-applicants", fetchApplicantController);
 
 export default router;

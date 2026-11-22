@@ -7,7 +7,7 @@ const Applicants = ref([]);
 
 onMounted(async () => {
   try {
-    const { data } = await fetchApplicantAccount.get("/seller-pages");
+    const { data } = await fetchApplicantAccount.get("/seller-applicants");
     Applicants.value = data;
   } catch (error) {
     console.error(error);
