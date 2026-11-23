@@ -1,0 +1,13 @@
+import { changeControllerStatusApplicant } from "../controller/ChangeStatus.controller.js";
+import { rateLimiter } from "../middleware/ratelimiter.js";
+import express from "express";
+
+const router = express.Router();
+
+router.patch(
+  "/applicant-preview",
+  rateLimiter,
+  changeControllerStatusApplicant,
+);
+
+export default router;
