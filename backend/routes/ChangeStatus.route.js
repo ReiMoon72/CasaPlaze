@@ -4,8 +4,6 @@ import express from "express";
 
 const router = express.Router();
 
-router.get("/app")
-
 router.patch(
   "/applicant-preview/:id/status",
   rateLimiter,

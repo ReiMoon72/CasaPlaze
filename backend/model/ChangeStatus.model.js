@@ -12,5 +12,5 @@ export async function changeStatus(id, status) {
       `UPDATE applicationseller SET status = @status WHERE applicant_id = @id`,
     );
 
-  return changeStatus.rowsAffected[0];
+  return changeStatus.recordset[0];
 }

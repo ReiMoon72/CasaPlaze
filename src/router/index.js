@@ -178,11 +178,6 @@ const router = createRouter({
           component: () => import("../admin-pages/Reports.vue"),
         },
         {
-          path: "settings-admin",
-          name: "SettingsAdmin",
-          component: () => import("../admin-pages/Settings.vue"),
-        },
-        {
           path: "seller-applicants",
           name: "SellerApplicants",
           component: () => import("../admin-pages/ApplicantPage.vue"),
