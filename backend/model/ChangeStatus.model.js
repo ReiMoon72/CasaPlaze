@@ -6,11 +6,11 @@ export async function changeStatus(id, status) {
 
   const changeStatus = await pooldb
     .request()
-    .input("id", id)
+    .input("id", sql.Int, id)
     .input("status", sql.VarChar, status)
     .query(
       `UPDATE applicationseller SET status = @status WHERE applicant_id = @id`,
     );
 
-  return changeStatus.recordset;
+  return changeStatus.rowsAffected[0];
 }

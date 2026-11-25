@@ -17,8 +17,8 @@ onMounted(async () => {
   }
 });
 
-const seeApplicant = () => {
-  router.push({ name: "ApplicantPreview"})
+const seeApplicant = (id) => {
+  router.push({ name: "ApplicantPreview", params: { id } });
 };
 
 const deleteApplicant = () => {};
@@ -54,7 +54,7 @@ const deleteApplicant = () => {};
             <td class="flex gap-2 text-left p-2">
               <button
                 class="border p-[2px] rounded cursor-pointer"
-                @click="seeApplicant"
+                @click="seeApplicant(applicant.applicant_id)"
               >
                 <PencilLine size="19" />
               </button>

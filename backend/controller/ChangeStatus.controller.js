@@ -1,25 +1,27 @@
 import { changeStatus } from "../model/ChangeStatus.model.js";
 
-const ALLOWED = ["Accepted", "Rejected"];
+const ALLOWEDSTATUS = ["Accepted", "Rejected"];
 
 export async function changeControllerStatusApplicant(req, res) {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
     const { status } = req.body;
 
-    if (!ALLOWED.includes(status)) {
-      return res.status(404).json({ msg: "Status Not Found" });
+    if (!Number.isInteger(id)) {
+      return res.status(404).json({ msg: "Applicant ID invalid" });
+    }
+
+    if (!ALLOWEDSTATUS.includes(status)) {
+      return res.status(400).json({ msg: "Invalid status" });
     }
 
     const updatedStatus = await changeStatus(id, status);
 
-    if (updatedStatus === 0) {
+    if (updatedStatus === 0 ) {
       return res.status(404).json({ msg: "Applicant not Found" });
     }
 
-    res
-      .status(201)
-      .json({ msg: `Applicant Status Change SuccessFully ${status}` });
+    res.status(201).json(updatedStatus);
   } catch (error) {
     res.status(500).json({
       msg: "Problem in Changing the Status of Applicant Controller",

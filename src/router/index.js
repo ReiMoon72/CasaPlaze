@@ -188,7 +188,7 @@ const router = createRouter({
           component: () => import("../admin-pages/ApplicantPage.vue"),
         },
         {
-          path: "applicant-preview",
+          path: "applicant-preview/:id",
           name: "ApplicantPreview",
           component: () => import("../admin-pages/ApplicantPagePreview.vue"),
         },

@@ -2,14 +2,17 @@
 import { onMounted, ref } from "vue";
 import { fetchDatasApplicants } from "../services/ApiUrl.js";
 import { X, Check } from "@lucide/vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 const applicantsFetchsDatas = ref([]);
 const router = useRouter();
+const route = useRoute();
 
 onMounted(async () => {
   try {
-    const { data } = await fetchDatasApplicants.get("/applicant-preview");
+    const { data } = await fetchDatasApplicants.get(
+      `/applicant-preview/${route.params.id}`,
+    );
     applicantsFetchsDatas.value = data;
   } catch (error) {
     console.log("Error In The Fetching", error);
@@ -19,7 +22,7 @@ onMounted(async () => {
 async function statusChanging(applicantDatas, status) {
   try {
     await fetchDatasApplicants.patch(
-      "/applicant-preview/${applicantDatas.applicant_id}/status",
+      `/applicant-preview/${route.params.id}/status`,
       { status },
     );
     applicantDatas.status = status;
