@@ -11,12 +11,19 @@ import {
   ChevronDown,
 } from "@lucide/vue";
 import { userAuthentication } from "../store/authentication.js";
-const authen = userAuthentication();
+import { useRouter } from "vue-router";
 
+const authen = userAuthentication();
 const popUpAdmin = ref(false);
+const router = useRouter();
 
 const arrowUpButton = () => {
   popUpAdmin.value = !popUpAdmin.value;
+};
+
+const adminLogOutButton = () => {
+  router.push("/");
+  authen.logout();
 };
 </script>
 
@@ -54,12 +61,14 @@ const arrowUpButton = () => {
           v-show="popUpAdmin"
         >
           <button
-            class="bg-white/20 p-2 text-[12px] text-white shadow-lg backdrop-blur-md rounded-xl w-full"
+            class="bg-white/20 p-2 text-[12px] text-white shadow-lg backdrop-blur-md rounded-xl w-full cursor-pointer"
+            @click="adminLogOutButton"
           >
             Log Out
           </button>
           <button
-            class="bg-white/20 p-2 text-[12px] text-white shadow-lg backdrop-blur-md rounded-xl w-full"
+            class="bg-white/20 p-2 text-[12px] text-white shadow-lg backdrop-blur-md rounded-xl w-full cursor-pointer"
+            @click="adminDarkModeButton"
           >
             Dark Mode
           </button>
@@ -70,7 +79,11 @@ const arrowUpButton = () => {
             @click="arrowUpButton"
           >
             {{ authen.user?.name }}
-            <ChevronDown :class="popUpAdmin ? 'rotate-180 duration-300' : 'rotate-0 duration-300'" />
+            <ChevronDown
+              :class="
+                popUpAdmin ? 'rotate-180 duration-300' : 'rotate-0 duration-300'
+              "
+            />
           </button>
         </div>
       </div>

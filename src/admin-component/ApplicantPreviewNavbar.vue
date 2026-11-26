@@ -12,7 +12,7 @@ const goBackMenu = () => {
   <header class="font-inter p-5">
     <div>
       <button class="cursor-pointer" @click="goBackMenu">
-        <- Back In Page
+        <- Back In Page 
       </button>
     </div>
   </header>

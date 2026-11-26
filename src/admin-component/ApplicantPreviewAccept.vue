@@ -40,73 +40,73 @@ async function statusChanging(applicantDatas, status) {
   <main class="font-inter p-2">
     <div class="flex flex-col items-center gap-3">
       <div
-        class="flex flex-col gap-3"
+        class="grid grid-cols-3 gap-10 p-5"
         v-for="applicantDatas in applicantsFetchsDatas"
         :key="applicantDatas.applicant_id"
       >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant ID:
           <span class="font-normal">{{ applicantDatas.applicant_id }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Name:
           <span class="font-normal">{{
             applicantDatas.applicant_name
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Email:
           <span class="font-normal">{{
             applicantDatas.applicant_email
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Store Name:
           <span class="font-normal">{{
             applicantDatas.applicant_store
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Business Type:
           <span class="font-normal">{{
             applicantDatas.applicant_businesstype
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Address:
           <span class="font-normal">{{
             applicantDatas.applicant_address
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Contact Person:
           <span class="font-normal">{{
             applicantDatas.applicant_person
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Contact Person No.:
           <span class="font-normal">{{
             applicantDatas.applicant_person_contact
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Business Registration:
           <span class="font-normal">{{
             applicantDatas.applicant_business_reg
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Business Category:
           <span class="font-normal">{{
             applicantDatas.applicant_category
           }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Why:
           <span class="font-normal">{{ applicantDatas.applicant_why }}</span></b
         >
-        <b
+        <b class="bg-white/20 p-1.5 rounded-md shadow-md backdrop-blur-md"
           >Applicant Status:
           <span class="font-normal">{{ applicantDatas.status }}</span></b
         >
