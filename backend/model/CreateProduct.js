@@ -20,7 +20,7 @@ export async function postProducts({
     .input("productDescription", sql.VarChar, productDescription)
     .input("image", sql.VarBinary(sql.MAX), image)
     .query(
-      `INSERT INTO products (product_name, product_category, product_description, product_price, product_stock, product_image) 
+      `INSERT INTO proudcts (product_name, product_category, product_description, product_price, product_stock, product_image) 
       VALUES
       (@productsName, @productCategory, @productDescription, @productPrice, @productStock, @image)
       `,

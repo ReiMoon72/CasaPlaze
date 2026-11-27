@@ -15,7 +15,6 @@ export const createProducts = async (req, res) => {
       return res.status(400).json({ msg: "Error On this Field" });
     }
 
-    
     const imaggeConvert = Buffer.from(image, "base64");
 
     const uploadProduct = await postProducts({
@@ -27,7 +26,7 @@ export const createProducts = async (req, res) => {
       image: imaggeConvert,
     });
 
-    res.status(201).json({ msg: "Product Has Been Added!!" });
+    res.status(201).json({ uploadProduct, msg: "Product Has Been Added!!" });
   } catch (error) {
     console.log(error);
     res.status(500).json({ msg: "Server Error" });

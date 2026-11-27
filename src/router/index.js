@@ -198,11 +198,11 @@ const router = createRouter({
   ],
 });
 
-router.beforeEach((to, from) => {
+router.beforeEach(async (to) => {
   const authentication = userAuthentication();
 
   if (!authentication.user) {
-    authentication.loadUser();
+    await authentication.loadUser();
   }
 
   const protectedRoutes = [
@@ -210,10 +210,14 @@ router.beforeEach((to, from) => {
     "AdminDashboard",
     "Seller",
     "Store",
+    "AdminDashbaord",
   ];
   const protectedRoute = protectedRoutes.includes(to.name);
 
-  if (protectedRoute && !authentication.user) {
+  if (
+    to.matched.some((record) => record.meta.requiresAuth) &&
+    !authentication.user
+  ) {
     return { name: "Login" };
   }
 
