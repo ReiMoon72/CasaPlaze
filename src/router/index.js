@@ -103,6 +103,12 @@ const router = createRouter({
           component: () => import("../SellerPages/StorePage.vue"),
         },
         {
+          path: "/search-result",
+          name: "SearchResults",
+          component: () => import("../user-pages/SearchResult.vue"),
+          meta: { sellerNavbars: true },
+        },
+        {
           path: "/create-product",
           name: "CreateProduct",
           component: () => import("../SellerPages/CreateProduct.vue"),

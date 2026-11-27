@@ -23,6 +23,10 @@ const logoutButton = () => {
   authenUser.logout();
   router.push("/");
 };
+
+const searchItem = () => {
+  router.push("/search-result");
+};
 </script>
 
 <template>
@@ -55,6 +59,7 @@ const logoutButton = () => {
           />
           <button
             class="bg-midOrange p-2 rounded-md md:w-[130px] w-30 cursor-pointer"
+            @click="searchItem"
           >
             Search
           </button>
