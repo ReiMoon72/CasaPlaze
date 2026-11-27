@@ -62,7 +62,7 @@ const logoutButton = () => {
         <router-link
           class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
           active-class="underline underline-offset-6"
-          to="/seller/store"
+          :to="{ name: 'Store'}"
         >
           <Store size="20" />
           <p class="text-[15px]">Store</p>

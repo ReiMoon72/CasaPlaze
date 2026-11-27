@@ -98,7 +98,7 @@ const router = createRouter({
           component: () => import("../SellerPages/Products.vue"),
         },
         {
-          path: "/seller/store",
+          path: "/store",
           name: "Store",
           component: () => import("../SellerPages/StorePage.vue"),
         },

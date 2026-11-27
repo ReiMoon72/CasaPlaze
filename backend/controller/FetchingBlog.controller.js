@@ -12,7 +12,6 @@ export async function textFetching(req, res) {
 }
 
 //For The Image Fetching
-
 export async function imageBLogFetchingNow(req, res) {
   try {
     const imageBlog = await imageBlogFetching(Number(req.params.blog_id));
