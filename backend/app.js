@@ -16,6 +16,7 @@ import ApplicantForm from "./routes/ApplicantPost.route.js";
 import ApplicantFetchAccounts from "./routes/ApplicantFetch.route.js";
 import ApplicantFetchDatas from "./routes/FetchApplicants.route.js";
 import statusCchangeApplicant from "./routes/ChangeStatus.route.js";
+import ProductsSearching from "./routes/ProductSearch.route.js";
 import { rateLimiter } from "./middleware/ratelimiter.js";
 
 dotenv.config();
@@ -40,7 +41,7 @@ app.use("/api", ApplicantForm);
 app.use("/api/admin", ApplicantFetchAccounts);
 app.use("/api/admin", ApplicantFetchDatas);
 app.use("/api/admin", statusCchangeApplicant);
-
+app.use("/api", ProductsSearching);
 
 connectedDB();
 

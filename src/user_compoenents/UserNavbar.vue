@@ -9,6 +9,7 @@ const authenUser = userAuthentication();
 const navigationLinksShow = ref(true);
 const dropDownLogout = ref(false);
 const router = useRouter();
+const searchBar = ref("");
 
 const navigationShow = () => {
   navigationLinksShow.value = !navigationLinksShow.value;
@@ -25,7 +26,10 @@ const logoutButton = () => {
 };
 
 const searchItem = () => {
-  router.push("/search-result");
+  router.push({
+    name: "SearchResults",
+    query: { q: searchBar.value },
+  });
 };
 </script>
 
