@@ -38,7 +38,7 @@ const searchItem = () => {
     <div class="flex justify-between items-center flex-col md:flex-row gap-3">
       <!--For Logo-->
       <div class="flex items-center md:gap-30">
-        <img class="w-35" :src="logoimage" alt="Website Logo" />
+        <img class="w-35 cursor-pointer" :src="logoimage" alt="Website Logo" />
         <button
           @click="navigationShow"
           class="bg-midOrange p-[7px] rounded-md md:hidden"
