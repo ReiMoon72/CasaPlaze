@@ -8,7 +8,7 @@ export async function searchProducts(productSearch) {
     .request()
     .input("productSearch", sql.VarChar, `%${productSearch}%`)
     .query(
-      `SELECT product_id, product_name, product_category, product_stock, product_price FROM proudcts WHERE product_name LIKE @productSearch`,
+      `SELECT product_id, product_name, product_category, product_stock, product_price FROM products WHERE product_name LIKE @productSearch`,
     );
 
   return productSearching.recordset;

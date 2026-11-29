@@ -1,1 +1,1 @@
-SELECT * FROM proudcts
+SELECT * FROM products
