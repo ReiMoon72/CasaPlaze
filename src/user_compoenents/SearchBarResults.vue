@@ -64,7 +64,7 @@ watch(
             <span class="font-normal">{{ product.product_price }}</span></b
           >
           <button
-            class="cursor-pointer border border-black p-1.5 w-30 rounded-md font-semibold"
+            class="cursor-pointer border border-white p-1.5 w-30 rounded-md font-semibold"
           >
             View Item
           </button>

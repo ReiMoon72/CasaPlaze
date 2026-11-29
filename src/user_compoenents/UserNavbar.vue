@@ -26,10 +26,14 @@ const logoutButton = () => {
 };
 
 const searchItem = () => {
-  router.push({
-    name: "SearchResults",
-    query: { q: searchBar.value },
-  });
+  if (!searchBar.value.trim()) {
+    return alert("The Input Has no Value.");
+  } else {
+    router.push({
+      name: "SearchResults",
+      query: { q: searchBar.value },
+    });
+  }
 };
 </script>
 
