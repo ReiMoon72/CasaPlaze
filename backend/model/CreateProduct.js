@@ -10,6 +10,8 @@ export async function postProducts({
   productDescription,
   image,
 }) {
+  console.log("SELLER ID RECEIVED:", seller_id);
+
   const pool = await promisePool;
 
   const postingProducts = await pool
