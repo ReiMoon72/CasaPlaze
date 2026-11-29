@@ -18,6 +18,7 @@ export const createProducts = async (req, res) => {
     const imaggeConvert = Buffer.from(image, "base64");
 
     const uploadProduct = await postProducts({
+      seller_id: req.seller.seller_id,
       productsName,
       productCategory,
       productDescription,

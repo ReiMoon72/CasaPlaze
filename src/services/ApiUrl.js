@@ -52,6 +52,16 @@ const productFetchs = axios.create({
   baseURL: "/api",
 });
 
+const addToken = (config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+};
+
+productPost.interceptors.request.use(addToken);
+
 export {
   api,
   userCreating,
