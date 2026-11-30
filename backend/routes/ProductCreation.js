@@ -4,6 +4,6 @@ import { sellerAuthentication } from "../middleware/SellerAuthencitation.middlew
 
 const router = express.Router();
 
-router.post("/pricing", sellerAuthentication, createProducts);
+router.post("/pricing",  sellerAuthentication, createProducts);
 
 export default router;

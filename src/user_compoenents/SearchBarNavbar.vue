@@ -5,7 +5,7 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 
 const backHomeMenu = () => {
-  router.push("/home-dashboard");
+  router.push("/search");
 };
 </script>
 

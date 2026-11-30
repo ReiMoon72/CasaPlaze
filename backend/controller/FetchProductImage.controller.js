@@ -2,7 +2,7 @@ import { fetchProduct, imageFetchProduct } from "../model/FetchProduct.js";
 
 export async function productFetching(req, res) {
   try {
-    const producsFetch = await fetchProduct();
+    const producsFetch = await fetchProduct(req.seller.seller_id);
     res.json(producsFetch);
   } catch (error) {
     console.log("Error Just Happened" + error);

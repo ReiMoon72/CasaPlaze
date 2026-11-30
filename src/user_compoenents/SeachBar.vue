@@ -12,11 +12,25 @@ const authenUser = userAuthentication();
 const backHome = () => {
   router.push("/home-dashboard");
 };
+
+function searchItemProductButton() {
+  if (!searchItemProduct.value.trim()) {
+    alert("The Input Has no Value");
+  } else {
+    router.push({
+      name: "SearchResults",
+      query: { q: searchItemProduct.value },
+    });
+  }
+}
 </script>
 
 <template>
-  <form class="font-inter p-3 bg-black text-white" @submit.prevent="">
-    <div class="flex items-center justify-between">
+  <form
+    class="font-inter p-3 bg-black text-white"
+    @submit.prevent="searchItemProductButton"
+  >
+    <div class="flex items-center justify-between flex-col gap-3 md:flex-row">
       <div>
         <img
           class="w-35 cursor-pointer"
@@ -25,14 +39,16 @@ const backHome = () => {
           alt="Website Logo"
         />
       </div>
-      <div class="flex items-center gap-4 relative">
+      <div class="flex items-center gap-4 relative flex-col md:flex-row">
         <input
           type="text"
           v-model="searchItemProduct"
           class="border border-white pl-10 pr-4 py-1.5 rounded-full focus:border-midOrange focus:outline duration-200 ease-in-out"
           placeholder="Search Item"
         />
-        <Search class="absolute left-3 top-1/2 -translate-y-1/2" />
+        <Search
+          class="absolute left-3 md:top1/2 top-1/5 md:translate-y-0 -translate-y-1/2"
+        />
         <div>
           <button
             class="bg-navy p-[0.3rem] w-30 rounded-md cursor-pointer"

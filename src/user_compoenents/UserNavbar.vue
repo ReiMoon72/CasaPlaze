@@ -15,7 +15,6 @@ const navigationShow = () => {
   navigationLinksShow.value = !navigationLinksShow.value;
 };
 
-//For Drop Down Button
 const dropDownButton = () => {
   dropDownLogout.value = !dropDownLogout.value;
 };
@@ -24,17 +23,6 @@ const logoutButton = () => {
   authenUser.logout();
   router.push("/");
 };
-
-// const searchItem = () => {
-//   if (!searchBar.value.trim()) {
-//     return alert("The Input Has no Value.");
-//   } else {
-//     router.push({
-//       name: "SearchResults",
-//       query: { q: searchBar.value },
-//     });
-//   }
-// };
 
 const searchBarSearhcing = () => {
   router.push("/search");
@@ -130,7 +118,7 @@ const searchBarSearhcing = () => {
               class="bg-midOrange p-1.5 w-30 rounded-md cursor-pointer"
               @click="logoutButton"
             >
-              Log Out
+              Log out
             </button>
           </div>
         </div>
