@@ -25,15 +25,19 @@ const logoutButton = () => {
   router.push("/");
 };
 
-const searchItem = () => {
-  if (!searchBar.value.trim()) {
-    return alert("The Input Has no Value.");
-  } else {
-    router.push({
-      name: "SearchResults",
-      query: { q: searchBar.value },
-    });
-  }
+// const searchItem = () => {
+//   if (!searchBar.value.trim()) {
+//     return alert("The Input Has no Value.");
+//   } else {
+//     router.push({
+//       name: "SearchResults",
+//       query: { q: searchBar.value },
+//     });
+//   }
+// };
+
+const searchBarSearhcing = () => {
+  router.push("/search");
 };
 </script>
 
@@ -60,17 +64,12 @@ const searchItem = () => {
       >
         <div class="flex gap-2 flex-col md:flex-row items-center">
           <input
-            class="border text-white p-[7px] rounded-md md:w-100 w-60 focus:border-midOrange focus:outline-none"
+            class="border text-white p-[7px] rounded-md md:w-130 w-60 focus:border-midOrange focus:outline-none"
             type="text"
             v-model="searchBar"
             placeholder="Search For Products..."
+            @click="searchBarSearhcing"
           />
-          <button
-            class="bg-midOrange p-2 rounded-md md:w-[130px] w-30 cursor-pointer"
-            @click="searchItem"
-          >
-            Search
-          </button>
         </div>
         <!--Navigation Links-->
         <div class="flex gap-5 flex-col lg:flex-row md:flex-row">
