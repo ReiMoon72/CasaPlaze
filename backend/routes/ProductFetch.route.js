@@ -7,7 +7,7 @@ import express from "express";
 
 const router = express.Router();
 
-router.get("/products", productFetching);
+router.get("/products", sellerAuthentication, productFetching);
 router.get("/products/:product_id/image", imageGetter);
 
 export default router;
