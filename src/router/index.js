@@ -70,6 +70,12 @@ const router = createRouter({
       meta: { hideNavbar: true, hideFooter: true },
     },
     {
+      path: "/clothes-products",
+      name: "ClothesProducts",
+      component: () => import("../CategoriesProductPage/ClothesProducts.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
       path: "/deals",
       name: "Deals",
       component: () => import("../user-pages/DealsUser.vue"),

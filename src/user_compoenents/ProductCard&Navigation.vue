@@ -10,12 +10,20 @@ import Foods from "../assets/img/Pods.jpg";
 import SportItem from "../assets/img/Spurt.jpg";
 import SchoolSuppliesBook from "../assets/img/schoolSuplies.jpg";
 import { CirclePlus } from "@lucide/vue";
-CirclePlus;
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const clotchesProducts = () => {
+  router.push("/clothes-products")
+}
 </script>
 
 <template>
   <main class="font-inter p-2">
-    <div class="flex md:flex-row items-center p-10 justify-between flex-wrap flex-col gap-5">
+    <div
+      class="flex md:flex-row items-center p-10 justify-between flex-wrap flex-col gap-5"
+    >
       <!--Navigation Part-->
       <div class="bg-navy w-60 text-white rounded-md h-fit mb-auto">
         <div class="flex flex-col items-start gap-[10px] p-2">
@@ -35,7 +43,9 @@ CirclePlus;
         </div>
       </div>
       <!--Product Cards-->
-      <div class="grid md:grid-cols-3 grid-cols-1 place-items-center gap-y-8 gap-x-19 text-white">
+      <div
+        class="grid md:grid-cols-3 grid-cols-1 place-items-center gap-y-8 gap-x-19 text-white"
+      >
         <!--First Product Card-->
         <div class="bg-midOrange w-70 rounded-md">
           <div class="rounded-md">
@@ -45,7 +55,10 @@ CirclePlus;
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Clothes Products</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="clotchesProducts"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
