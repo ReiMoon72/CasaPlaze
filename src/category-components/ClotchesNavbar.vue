@@ -17,7 +17,7 @@ import { ref } from "vue";
       </div>
       <div class="flex gap-5">
         <select
-          class="border cursor-pointer p-1.5 rounded-full border-gray bg-medyoGray w-25"
+          class="border cursor-pointer p-1.5 rounded-full border-gray bg-medyoGray w-25 text-center"
         >
           <option value="">Sort</option>
           <option value="">Lowest - Highest Price</option>
