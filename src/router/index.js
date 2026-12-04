@@ -94,6 +94,37 @@ const router = createRouter({
       meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
     },
     {
+      path: "/toy-hobbies",
+      name: "ToysHobbies",
+      component: () => import("../CategoriesProductPage/ToysHobbies.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
+      path: "/accessories",
+      name: "Accessories",
+      component: () => import("../CategoriesProductPage/Accessories.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
+      path: "/foods-fruits",
+      name: "FoodsFruits",
+      component: () => import("../CategoriesProductPage/FoodsFruits.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
+      path: "/sports",
+      name: "SportItem",
+      component: () => import("../CategoriesProductPage/SportItem.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
+      path: "/school-supplies",
+      name: "BooksSchoolSupplies",
+      component: () =>
+        import("../CategoriesProductPage/BooksSchoolSupplies.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
       path: "/deals",
       name: "Deals",
       component: () => import("../user-pages/DealsUser.vue"),

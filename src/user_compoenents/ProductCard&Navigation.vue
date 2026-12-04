@@ -27,8 +27,28 @@ const automotiveButton = () => {
 };
 
 const petsuppliesButton = () => {
-  router.push("/pet-supplies")
-}
+  router.push("/pet-supplies");
+};
+
+const toyHobiesButton = () => {
+  router.push("/toy-hobbies");
+};
+
+const accessoriesButton = () => {
+  router.push("/accessories");
+};
+
+const foodsFruitsButton = () => {
+  router.push("/foods-fruits");
+};
+
+const sportsProductsButton = () => {
+  router.push("/sports");
+};
+
+const schoolSuppliesButton = () => {
+  router.push("/school-supplies");
+};
 </script>
 
 <template>
@@ -122,7 +142,10 @@ const petsuppliesButton = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Pet Supplies</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer" @click="petsuppliesButton">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="petsuppliesButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
@@ -136,7 +159,10 @@ const petsuppliesButton = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Toys & Hobbies</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="toyHobiesButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
@@ -150,7 +176,10 @@ const petsuppliesButton = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Accessories</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="accessoriesButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
@@ -164,7 +193,10 @@ const petsuppliesButton = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Foods and Fruits</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="foodsFruitsButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
@@ -178,7 +210,10 @@ const petsuppliesButton = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Sport & Item</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="sportsProductsButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
@@ -192,7 +227,10 @@ const petsuppliesButton = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Books & School Supplies</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="schoolSuppliesButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
