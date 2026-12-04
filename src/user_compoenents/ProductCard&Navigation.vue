@@ -19,7 +19,15 @@ const clotchesProducts = () => {
 };
 
 const homeApplinces = () => {
-  router.push("/home-appliances")
+  router.push("/home-appliances");
+};
+
+const automotiveButton = () => {
+  router.push("/automotive");
+};
+
+const petsuppliesButton = () => {
+  router.push("/pet-supplies")
 }
 </script>
 
@@ -97,7 +105,10 @@ const homeApplinces = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Automotive</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="automotiveButton"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
@@ -111,7 +122,7 @@ const homeApplinces = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Pet Supplies</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer" @click="petsuppliesButton">
               <CirclePlus color="white" />
             </button>
           </div>

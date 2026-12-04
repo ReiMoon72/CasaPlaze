@@ -82,6 +82,18 @@ const router = createRouter({
       meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
     },
     {
+      path: "/automotive",
+      name: "Automotive",
+      component: () => import("../CategoriesProductPage/Automotive.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
+      path: "/pet-supplies",
+      name: "PetSupplies",
+      component: () => import("../CategoriesProductPage/PetSupplies.vue"),
+      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
+    },
+    {
       path: "/deals",
       name: "Deals",
       component: () => import("../user-pages/DealsUser.vue"),

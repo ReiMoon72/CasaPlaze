@@ -60,7 +60,7 @@ const searchBarSearhcing = () => {
           />
         </div>
         <!--Navigation Links-->
-        <div class="flex gap-5 flex-col lg:flex-row md:flex-row">
+        <div class="flex gap-5 flex-row md:flex-row">
           <router-link
             class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
             active-class="underline underline-offset-6"
