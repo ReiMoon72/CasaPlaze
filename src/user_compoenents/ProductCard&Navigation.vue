@@ -15,7 +15,11 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 
 const clotchesProducts = () => {
-  router.push("/clothes-products")
+  router.push("/clothes-products");
+};
+
+const homeApplinces = () => {
+  router.push("/home-appliances")
 }
 </script>
 
@@ -72,7 +76,10 @@ const clotchesProducts = () => {
           <div class="flex flex-col gap-[5px] p-2">
             <b class="text-[19px]">Home Appliances</b>
             <p>Avaible Product</p>
-            <button class="bg-navy w-fit rounded-full p-1 cursor-pointer">
+            <button
+              class="bg-navy w-fit rounded-full p-1 cursor-pointer"
+              @click="homeApplinces"
+            >
               <CirclePlus color="white" />
             </button>
           </div>
