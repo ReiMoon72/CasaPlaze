@@ -52,6 +52,9 @@ const productFetchs = axios.create({
   baseURL: "/api",
 });
 
+const productClothes = axios.create({
+  baseURL: "/api",
+});
 const addToken = (config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -76,6 +79,7 @@ export {
   fetchApplicantAccount,
   fetchDatasApplicants,
   productFetchs,
+  productClothes,
 };
 
 export default api;
