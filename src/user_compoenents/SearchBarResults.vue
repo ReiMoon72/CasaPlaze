@@ -34,7 +34,7 @@ watch(
 
 <template>
   <main class="font-inter p-2">
-    <div class="flex flex-col gap-2 p-3">
+    <div class="grid grid-cols-4 place-items-center place-content-center gap-2 p-3">
       <div
         class="flex flex-col gap-1 items-center justify-center"
         v-if="loading"
