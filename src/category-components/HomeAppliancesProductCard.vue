@@ -1,6 +1,22 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import homeAppliancesImage from "../assets/img/HomeAppliances.jpg";
+import { productAppliances } from "../services/ApiUrl.js";
+
+const productAppliancesFetch = ref([]);
+const loadingWidget = ref(false);
+
+onMounted(async () => {
+  loadingWidget.value = true;
+  try {
+    const { data } = await productAppliances.get("/home-appliances");
+    productAppliancesFetch.value = data;
+  } catch (error) {
+    console.log("Error Happaned", error);
+  } finally {
+    loadingWidget.value = false;
+  }
+});
 </script>
 
 <template>

@@ -7,8 +7,8 @@ const clotchProducts = ref([]);
 const loadingWidget = ref(false);
 
 onMounted(async () => {
+  loadingWidget.value = true;
   try {
-    loadingWidget.value = true;
     const { data } = await productClothes.get("/clothes-products");
     clotchProducts.value = data;
   } catch (error) {
@@ -24,6 +24,15 @@ onMounted(async () => {
     <div
       class="grid md:grid-cols-4 grid-cols-2 grid-row-1 gap-7 p-3 place-items-center"
     >
+      <div class="flex items-center gap-3" v-if="clotchProducts.length === 0">
+        <div
+          class="bg-blue-900 w-5 h-5 rounded-full animate-bounce duration-100"
+        ></div>
+        <p class="text-[16px]">No Product Found...</p>
+      </div>
+      <div v-if="loadingWidget">
+        <p>Loading...</p>
+      </div>
       <div
         class="bg-navy text-white md:w-[15rem] w-[11rem] rounded-xl"
         v-for="clothesProduct in clotchProducts"
@@ -31,7 +40,7 @@ onMounted(async () => {
       >
         <img
           class="rounded-t-xl w-70"
-          :src="clotchesProduct"
+          :src="`/api/products/${clothesProduct.product_id}/image`"
           alt="ClothesImagePlaceHolder"
         />
         <div class="p-2 flex flex-col justify-baseline items-baseline gap-1">

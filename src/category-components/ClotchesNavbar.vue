@@ -1,5 +1,12 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const backInMenu = () => {
+  router.push("/product-categories");
+};
 </script>
 
 <template>
@@ -8,6 +15,12 @@ import { ref } from "vue";
       class="flex justify-between items-center flex-col gap-5 md:flex-row text-white"
     >
       <div class="flex items-center md:flex-row flex-col gap-3 md:gap-10">
+        <button
+          @click="backInMenu"
+          class="font-semibold border-[2px] border-dashed w-22 p-1 rounded-md border-midOrange cursor-pointer"
+        >
+          <- Menu
+        </button>
         <b class="text-[22px] cursor-pointer">Clothing</b>
         <div class="flex gap-3 items-center">
           <button class="cursor-pointer">All</button>
