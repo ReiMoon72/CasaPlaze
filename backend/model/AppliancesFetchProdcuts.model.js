@@ -7,7 +7,7 @@ export async function fetchTextProductsAppliances() {
   const fetchAppliancesText = await pooldb
     .request()
     .query(
-      `SELECT product_id, seller_id, product_name, product_price, product_stock FROM products WHERE product_category = 'Clothes' ORDER BY product_id DESC`,
+      `SELECT product_id, seller_id, product_name, product_price, product_stock FROM products WHERE product_category = 'Appliances' ORDER BY product_id DESC`,
     );
 
   return fetchAppliancesText.recordset;
