@@ -7,7 +7,7 @@ export async function imageGetter(req, res) {
   try {
     const textAppliances = await fetchTextProductsAppliances();
 
-    if (!textAppliances) {
+    if (!textAppliances.length) {
       return res.status(404).json({ msg: "Text Appliances Cannot Fetch" });
     }
     res.json(textAppliances);
