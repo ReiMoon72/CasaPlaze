@@ -22,19 +22,19 @@ export async function fethcText(req, res) {
 
 export async function fetchImageProduct(req, res) {
   try {
-    const { product_id } = req.params;
     const fetchImageProductssss = await fetchToysImage(
       Number(req.params.product_id),
     );
 
-    const imageToysRows = await fetchToysImage(product_id);
-
-    if (!fetchImageProductssss.length || !imageToysRows[0].product_image) {
+    if (
+      !fetchImageProductssss.length ||
+      !fetchImageProductssss[0].product_image
+    ) {
       return res.status(404).json({ msg: "No Product Posted YET" });
     }
 
     res.set("Content-Type", "image/png");
-    res.send(imageToysRows[0].product_image);
+    res.send(fetchImageProductssss[0].product_image);
   } catch (error) {
     res
       .status(500)

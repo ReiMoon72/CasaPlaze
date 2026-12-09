@@ -48,6 +48,7 @@ function productPricing() {
               <option value="Toys & Games">Toys & Games</option>
               <option value="Automotive">Automotive</option>
               <option value="Medicine">Medicine</option>
+              <option value="Accessories">Accessories</option>
               <option value="School Supplies">School Supplies</option>
               <option value="Shoes & Bags">Shoes & Bags</option>
               <option value="Pet Supplies">Pet Supplies</option>
