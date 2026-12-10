@@ -7,7 +7,7 @@ export async function fetchTextFoods() {
   const fetchTextsFoods = await pool
     .request()
     .query(
-      `SELECT product_id, seller_id, product name, product_price, product_stock FROM products WHERE product_category = 'Foods & Fruits' ORDER BY product_id DESC`,
+      `SELECT product_id, seller_id, product_name, product_price, product_stock FROM products WHERE product_category = 'Foods & Fruits' ORDER BY product_id DESC`,
     );
 
   return fetchTextsFoods.recordset;

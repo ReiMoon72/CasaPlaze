@@ -5,7 +5,7 @@ import {
 
 export async function textFetch(req, res) {
   try {
-    const fetchText = fetchTextFoods();
+    const fetchText = await fetchTextFoods();
 
     if (!fetchText.length) {
       return res.status(404).json({ msg: "Failed to fetch the text" });

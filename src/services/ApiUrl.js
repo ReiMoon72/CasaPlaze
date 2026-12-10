@@ -76,7 +76,11 @@ const productAccessories = axios.create({
   baseURL: "/api",
 });
 
-const productFoods = axios.create({
+const productFoodssss = axios.create({
+  baseURL: "/api",
+});
+
+const productSports = axios.create({
   baseURL: "/api",
 });
 
@@ -110,7 +114,8 @@ export {
   productPetSupplies,
   productToys,
   productAccessories,
-  productFoods,
+  productFoodssss,
+  productSports,
 };
 
 export default api;

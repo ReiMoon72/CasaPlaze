@@ -23,7 +23,8 @@ import FetchAutomotive from "./routes/FetchAutomotive.route.js";
 import FetchPetSupplies from "./routes/PetSupplies.route.js";
 import FetchTOysProducts from "./routes/FetchProductToys.route.js";
 import FetchAccessories from "./routes/Accessories.route.js";
-import FetchFoods from "./routes/FoodsFruits.route.js";
+import FetchFoodsProducts from "./routes/FoodsFruits.route.js";
+import FetchSportProductss from "./routes/SporrtItem.route.js";
 import { rateLimiter } from "./middleware/ratelimiter.js";
 
 dotenv.config();
@@ -55,7 +56,8 @@ app.use("/api", FetchAutomotive);
 app.use("/api", FetchPetSupplies);
 app.use("/api", FetchTOysProducts);
 app.use("/api", FetchAccessories);
-app.use("/api", FetchFoods);
+app.use("/api", FetchFoodsProducts);
+app.use("/api", FetchSportProductss);
 
 connectedDB();
 

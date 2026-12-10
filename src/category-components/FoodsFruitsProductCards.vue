@@ -1,13 +1,13 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import homeAppliancesImage from "../assets/img/HomeAppliances.jpg";
-import { productFoods } from "../services/ApiUrl.js";
+import { productFoodssss } from "../services/ApiUrl.js";
 
 const productsFetch = ref([]);
 
 onMounted(async () => {
   try {
-    const { data } = await productFoods.get("/foods-fruits");
+    const { data } = await productFoodssss.get("/foods-fruits");
     productsFetch.value = data;
   } catch (error) {
     console.log("Error Happened", error);
