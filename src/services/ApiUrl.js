@@ -76,6 +76,10 @@ const productAccessories = axios.create({
   baseURL: "/api",
 });
 
+const productFoods = axios.create({
+  baseURL: "/api",
+});
+
 const addToken = (config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -105,7 +109,8 @@ export {
   productAutomotiveAPI,
   productPetSupplies,
   productToys,
-  productAccessories
+  productAccessories,
+  productFoods,
 };
 
 export default api;

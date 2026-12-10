@@ -21,5 +21,5 @@ export async function fetchImageProduct(product_id) {
     .input("product_id", sql.Int, product_id)
     .query(`SELECT product_image FROM products WHERE product_id = @product_id`);
 
-    return fetchImage.recordset[0]?.product_image
+  return fetchImage.recordset[0]?.product_image;
 }

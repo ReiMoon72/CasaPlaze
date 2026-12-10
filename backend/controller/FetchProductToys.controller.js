@@ -27,7 +27,7 @@ export async function fetchImageProduct(req, res) {
     );
 
     if (
-      !fetchImageProductssss.length ||
+      !fetchImageProductssss ||
       !fetchImageProductssss[0].product_image
     ) {
       return res.status(404).json({ msg: "No Product Posted YET" });

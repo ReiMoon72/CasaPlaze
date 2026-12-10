@@ -31,7 +31,7 @@ onMounted(async () => {
         />
         <div class="p-2 flex flex-col justify-baseline items-baseline gap-1">
           <b class="text-[13px]">{{ accessoriesProducts.product_name }}</b>
-          <p class="text-[13px]">PHP {{ accessoriesProducts.price }}</p>
+          <p class="text-[13px]">PHP {{ accessoriesProducts.product_price }}</p>
           <p class="text-[13px]">{{ accessoriesProducts.product_stock }}</p>
         </div>
         <div class="">

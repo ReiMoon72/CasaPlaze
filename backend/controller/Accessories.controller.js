@@ -3,7 +3,6 @@ import {
   fetchImageProduct,
 } from "../model/Accessories.model.js";
 
-
 export async function textFetchAccessories(req, res) {
   try {
     const fetchTextProduct = await fetchTextAccessories();
@@ -25,15 +24,12 @@ export async function fetchImageProductAccessories(req, res) {
       Number(req.params.product_id),
     );
 
-    if (
-      !fetchImageAccessories.length ||
-      !fetchImageAccessories[0].product_image
-    ) {
+    if (!fetchImageAccessories) {
       return res.status(404).json({ msg: "No Product Posted YET, Image" });
     }
 
     res.set("Content-Type", "image/png");
-    res.send(fetchImageAccessories[0].product_image);
+    res.send(fetchImageAccessories);
   } catch (error) {
     res
       .status(500)
