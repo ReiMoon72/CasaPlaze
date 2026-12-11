@@ -17,6 +17,11 @@ const route = useRoute();
         be inform what is the latest news, and <br />
         be inform for the sales and deals!!
       </p>
+      <select class="border-[2px] w-fit p-2 rounded-full">
+        <option class="text-black" value="">Select blog role</option>
+        <option class="text-black" value="">Admin</option>
+        <option class="text-black" value="">Seller</option>
+      </select>
     </div>
   </header>
 

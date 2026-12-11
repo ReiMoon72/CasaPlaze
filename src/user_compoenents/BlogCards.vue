@@ -6,7 +6,7 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 
 const goBlogPage = () => {
-  router.push('/blog-page')
+  router.push("/blog-page");
 };
 </script>
 
