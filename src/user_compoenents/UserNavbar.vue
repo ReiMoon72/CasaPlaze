@@ -41,7 +41,7 @@ const searchBarSearhcing = () => {
         >
           <Menu
             class="transition-transform duration-400"
-            :class="navigationLinksShow ? `rotate-180` : ``"
+            :class="navigationLinksShow ? `rotate-[1.5708rad]` : `rotate-180`"
           />
         </button>
       </div>

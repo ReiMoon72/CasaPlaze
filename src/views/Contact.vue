@@ -8,7 +8,7 @@ import ContactForm from "../pages/ContactForm.vue";
 <template>
   <header class="font-inter">
     <div
-      class="w-[1351px] h-85 bg-cover bg-center"
+      class="md:w-[1351px] w-fit h-85 bg-cover bg-center"
       :style="{ backgroundImage: `url(${ContactImage})` }"
     >
       <div class="p-20 flex flex-col gap-[6px]">
@@ -24,7 +24,7 @@ import ContactForm from "../pages/ContactForm.vue";
   </header>
 
   <main class="p-2">
-    <div class="flex justify-around items-center p-10">
+    <div class="flex justify-around items-center p-10 md:flex-row flex-col">
       <div>
         <ContactReach />
       </div>
