@@ -15,12 +15,12 @@ const OpenNavbar = () => {
 const router = useRouter();
 
 const loginButton = () => {
-  router.push('/login')
-}
+  router.push("/login");
+};
 
 const signinButton = () => {
-  router.push('/signin')
-}
+  router.push("/signin");
+};
 </script>
 
 <template>
@@ -28,11 +28,13 @@ const signinButton = () => {
     <div class="flex justify-between items-center flex-col md:flex-row">
       <div class="flex items-center gap-50">
         <img class="w-30" :src="logoLaguerta" alt="Laguerta Logo" />
-        <button class="md:hidden" @click="OpenNavbar"><Menu /></button>
+        <button class="md:hidden" @click="OpenNavbar">
+          <Menu class="duration-300" :class="navbarLink ? `rotate-90` : `rotate-0`" />
+        </button>
       </div>
       <!--All route-->
       <div
-        class="flex items-center md:gap-10 gap-5 py-3 justify-center md:flex-row flex-col"
+        class="md:flex items-center md:gap-10 gap-5 py-3 justify-center md:flex-row flex-col hidden"
         v-show="navbarLink"
       >
         <router-link to="/">HOME</router-link>
@@ -42,9 +44,22 @@ const signinButton = () => {
         <router-link to="/contact">CONTACT</router-link>
       </div>
       <!--Log-In / Sign - Up Button-->
-      <div class="font-semibold flex items-center gap-5" v-show="signinOpen">
-        <button class="border-[1px] p-1.5 w-23 rounded-md cursor-pointer" @click="loginButton">Log In</button>
-        <button class="bg-midOrange p-1.5 w-23 rounded-md cursor-pointer" @click="signinButton">Sign up</button>
+      <div
+        class="font-semibold flex items-center gap-5 py-5"
+        v-show="signinOpen"
+      >
+        <button
+          class="border-[1px] p-1.5 w-23 rounded-md cursor-pointer"
+          @click="loginButton"
+        >
+          Log In
+        </button>
+        <button
+          class="bg-midOrange p-1.5 w-23 rounded-md cursor-pointer"
+          @click="signinButton"
+        >
+          Sign up
+        </button>
       </div>
     </div>
   </nav>

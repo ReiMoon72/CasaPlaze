@@ -99,8 +99,8 @@ const searchBarSearhcing = () => {
           <button class="flex gap-2 cursor-pointer" @click="dropDownButton">
             Welcome Back
             <ArrowDown
-              :class="dropDownLogout ? `rotate-180 duration-300` : ``"
-              class="transition-transform hover:rotate-180"
+              :class="dropDownLogout ? `rotate-180` : ``"
+              class="transition-transform duration-300 hover:rotate-180"
             />
           </button>
         </div>

@@ -19,7 +19,7 @@ const contactButton = () => {
 <template>
   <header class="font-inter text-white animate-fade-up">
     <div
-      class="flex p-10 justify-between flex-col-reverse md:flex-row"
+      class="flex p-10 h-90 justify-between flex-col-reverse md:flex-row"
       :style="{
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
