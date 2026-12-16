@@ -33,7 +33,7 @@ const searchBarSearhcing = () => {
   <nav class="font-inter bg-black p-4 text-white">
     <div class="flex justify-between items-center flex-col md:flex-row gap-3">
       <!--For Logo-->
-      <div class="flex items-center md:gap-30">
+      <div class="flex items-center md:gap-30 gap-40">
         <img class="w-35 cursor-pointer" :src="logoimage" alt="Website Logo" />
         <button
           @click="navigationShow"
@@ -60,7 +60,7 @@ const searchBarSearhcing = () => {
           />
         </div>
         <!--Navigation Links-->
-        <div class="flex gap-5 flex-row md:flex-row">
+        <div class="md:flex gap-5 md:flex-row md:flex-row hidden">
           <router-link
             class="flex flex-col items-center hover:text-midOrange duration-300 hover:underline hover:underline-offset-6"
             active-class="underline underline-offset-6"
@@ -107,7 +107,7 @@ const searchBarSearhcing = () => {
         <!--Drop Down-->
         <!--Login And Profile-->
         <div
-          class="bg-navy p-2 w-37 text-center absolute md:top-14 md:left-[1200px] top-115 rounded-md"
+          class="bg-navy p-2 w-37 text-center absolute left-0 md:top-[4rem] md:left-[1200px] top-43 rounded-md"
           v-show="dropDownLogout"
         >
           <div class="flex flex-col gap-2 items-center">

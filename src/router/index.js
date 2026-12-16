@@ -58,83 +58,153 @@ const router = createRouter({
       component: () => import("../auth/ForgetPassword.vue"),
     },
     {
-      path: "/home-dashboard",
-      name: "UserDashboard",
-      component: () => import("../user-pages/UserHome.vue"),
-      meta: { hideNavbar: true, hideFooter: true },
-    },
-    {
-      path: "/product-categories",
-      name: "UserCategories",
-      component: () => import("../user-pages/UserCategories.vue"),
-      meta: { hideNavbar: true, hideFooter: true },
-    },
-    {
-      path: "/clothes-products",
-      name: "ClothesProducts",
-      component: () => import("../CategoriesProductPage/ClothesProducts.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/home-appliances",
-      name: "HomeApplinces",
-      component: () => import("../CategoriesProductPage/HomeAppliances.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/automotive",
-      name: "Automotive",
-      component: () => import("../CategoriesProductPage/Automotive.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/pet-supplies",
-      name: "PetSupplies",
-      component: () => import("../CategoriesProductPage/PetSupplies.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/toy-hobbies",
-      name: "ToysHobbies",
-      component: () => import("../CategoriesProductPage/ToysHobbies.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/accessories",
-      name: "Accessories",
-      component: () => import("../CategoriesProductPage/Accessories.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/foods-fruits",
-      name: "FoodsFruits",
-      component: () => import("../CategoriesProductPage/FoodsFruits.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/sports",
-      name: "SportItem",
-      component: () => import("../CategoriesProductPage/SportItem.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/school-supplies",
-      name: "BooksSchoolSupplies",
-      component: () =>
-        import("../CategoriesProductPage/BooksSchoolSupplies.vue"),
-      meta: { hideNavbar: true, hideFooter: true, sellerNavbars: false },
-    },
-    {
-      path: "/deals",
-      name: "Deals",
-      component: () => import("../user-pages/DealsUser.vue"),
-      meta: { hideNavbar: true, hideFooter: true },
-    },
-    {
-      path: "/blog",
-      name: "Blog",
-      component: () => import("../user-pages/Blog.vue"),
-      meta: { hideNavbar: true, hideFooter: true },
+      path: "/user",
+      name: "User",
+      component: () => import("../User.vue"),
+      children: [
+        {
+          path: "/home-dashboard",
+          name: "UserDashboard",
+          component: () => import("../user-pages/UserHome.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/product-categories",
+          name: "UserCategories",
+          component: () => import("../user-pages/UserCategories.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/clothes-products",
+          name: "ClothesProducts",
+          component: () =>
+            import("../CategoriesProductPage/ClothesProducts.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/home-appliances",
+          name: "HomeApplinces",
+          component: () =>
+            import("../CategoriesProductPage/HomeAppliances.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/automotive",
+          name: "Automotive",
+          component: () => import("../CategoriesProductPage/Automotive.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/pet-supplies",
+          name: "PetSupplies",
+          component: () => import("../CategoriesProductPage/PetSupplies.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/toy-hobbies",
+          name: "ToysHobbies",
+          component: () => import("../CategoriesProductPage/ToysHobbies.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/accessories",
+          name: "Accessories",
+          component: () => import("../CategoriesProductPage/Accessories.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/foods-fruits",
+          name: "FoodsFruits",
+          component: () => import("../CategoriesProductPage/FoodsFruits.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/sports",
+          name: "SportItem",
+          component: () => import("../CategoriesProductPage/SportItem.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/school-supplies",
+          name: "BooksSchoolSupplies",
+          component: () =>
+            import("../CategoriesProductPage/BooksSchoolSupplies.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            sellerNavbars: false,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/deals",
+          name: "Deals",
+          component: () => import("../user-pages/DealsUser.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            hiddenBottomNavbar: true,
+          },
+        },
+        {
+          path: "/blog",
+          name: "Blog",
+          component: () => import("../user-pages/Blog.vue"),
+          meta: {
+            hideNavbar: true,
+            hideFooter: true,
+            hiddenBottomNavbar: true,
+          },
+        },
+      ],
     },
     {
       path: "/seller",

@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from "vue";
-import UserNavbar from "../user_compoenents/UserNavbar.vue";
 import UserHeader from "../assets/img/BackgroundUserHeader.png";
 import Hotdeals from "../user_compoenents/Hotdeals.vue";
 import HotDealsCard from "../user_compoenents/HotDealsCard.vue";
@@ -8,7 +7,7 @@ import DiscountCard from "../user_compoenents/DiscountCard.vue";
 </script>
 
 <template>
-  <UserNavbar />
+  
 
   <header class="font-inter p-3">
     <div

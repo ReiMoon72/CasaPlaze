@@ -14,7 +14,7 @@ const goAboutButton = () => {
 };
 
 const goCategoryButton = () => {
-  router.push("/category");
+  router.push("/categories");
 };
 
 const goApplyButton = () => {

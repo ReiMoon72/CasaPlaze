@@ -6,7 +6,6 @@ import DealsCard from "../user_compoenents/DealsProductCard.vue";
 </script>
 
 <template>
-  <UserNavbar />
   <main
     class="font-inter w-full md:h-70 bg-center bg-cover p-10"
     :style="{ backgroundImage: `url(${DealsImg})` }"

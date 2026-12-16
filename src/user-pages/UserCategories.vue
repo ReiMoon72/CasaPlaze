@@ -1,12 +1,10 @@
 <script setup>
 import { ref } from "vue";
-import UserNavbar from "../user_compoenents/UserNavbar.vue";
 import HeadCategory from "../assets/img/CategoriesHeader.png";
 import ProductCardNavigation from "../user_compoenents/ProductCard&Navigation.vue";
 </script>
 
 <template>
-  <UserNavbar />
   <header
     class="font-inter w-full md:h-60 bg-center bg-cover p-10 px-10 md:px-30"
     :style="{ backgroundImage: `url(${HeadCategory})` }"
