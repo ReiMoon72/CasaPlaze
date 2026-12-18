@@ -4,22 +4,6 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
-
-const goHomeButton = () => {
-  router.push("/home-dashboard")
-};
-
-const goCategoryButton = () => {
-  router.push("/product-categories")
-};
-
-const goDiscountButton = () => {
-  router.push("/deals")
-};
-
-const goBlogButton = () => {
-  router.push("/blog")
-};
 </script>
 
 <template>
@@ -29,36 +13,38 @@ const goBlogButton = () => {
         class="flex justify-around items-center bg-white/30 backdrop-blur-lg py-2 rounded-full"
       >
         <div>
-          <button
+          <router-link
             class="cursor-pointer active:text-gray duration-150"
-            @click="goHomeButton"
+            active-class=""
+            to="/home-dashboard"
           >
             <Home :size="30" nonScalingStroke :strokeWidth="2" />
-          </button>
+          </router-link>
         </div>
         <div>
-          <button
+          <router-link
             class="cursor-pointer active:text-gray duration-150"
-            @click="goCategoryButton"
+            @click="goCategoryrouter - link"
+            to="/product-categories"
           >
             <List :size="30" nonScalingStroke :strokeWidth="2" />
-          </button>
+          </router-link>
         </div>
         <div>
-          <button
+          <router-link
             class="cursor-pointer active:text-gray duration-150"
-            @click="goDiscountButton"
+            to="/deals"
           >
             <Percent :size="30" nonScalingStroke :strokeWidth="2" />
-          </button>
+          </router-link>
         </div>
         <div>
-          <button
+          <router-link
             class="cursor-pointer active:text-gray duration-150"
-            @click="goBlogButton"
+            to="blog"
           >
             <Wifi :size="30" nonScalingStroke :strokeWidth="2" />
-          </button>
+          </router-link>
         </div>
       </div>
     </div>
