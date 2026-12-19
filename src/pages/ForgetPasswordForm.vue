@@ -17,9 +17,14 @@ const wrongPassword = ref(false);
 const passwordQualification = ref(false);
 
 const forgetPasswordSubmitButton = () => {
-  if (newPassword != confirmPassword && newPassword.value.length <= 8) { 
-      wrongPassword.value = true
-      passwordQualification.value = true
+  if (newPassword != confirmPassword && newPassword.value.length <= 8) {
+    wrongPassword.value = true;
+    return;
+  }
+
+  if (newPassword <= 8) {
+    passwordQualification.value = true;
+    return;
   }
 };
 </script>

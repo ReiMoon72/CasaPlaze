@@ -88,6 +88,10 @@ const productSchool = axios.create({
   baseURL: "/api",
 });
 
+const resetPassword = axios.create({
+  baseURL: "/api",
+});
+
 const addToken = (config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -121,6 +125,7 @@ export {
   productFoodssss,
   productSports,
   productSchool,
+  resetPassword
 };
 
 export default api;

@@ -12,7 +12,6 @@ const storeForm = sellerFormCreate();
 const showPassword = ref(false);
 
 //Form Submition in pinia
-
 const {
   sellerName,
   sellerCategory,
