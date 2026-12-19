@@ -56,6 +56,7 @@ const router = createRouter({
       path: "/forgot-password",
       name: "ForgotPassword",
       component: () => import("../auth/ForgetPassword.vue"),
+      meta: { hideNavbar: true, hiddenLogIn: false },
     },
     {
       path: "/user",
