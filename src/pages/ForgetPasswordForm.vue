@@ -8,15 +8,20 @@ import {
   EyeClosed,
 } from "@lucide/vue";
 import { ref } from "vue";
+import { forgetPasswordPatch } from "../store/ForgetPassword.js";
+import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
 
-const email = ref("");
-const newPassword = ref("");
+const router = useRouter();
+const fotgetPass = forgetPasswordPatch();
 const confirmPassword = ref("");
 const showPassword = ref(false);
 const wrongPassword = ref(false);
 const passwordQualification = ref(false);
 
-const forgetPasswordSubmitButton = () => {
+const { email, newPassword, loadingWidget } = storeToRefs(fotgetPass);
+
+const forgetPasswordSubmitButton = async () => {
   if (newPassword != confirmPassword && newPassword.value.length <= 8) {
     wrongPassword.value = true;
     return;
@@ -25,6 +30,14 @@ const forgetPasswordSubmitButton = () => {
   if (newPassword <= 8) {
     passwordQualification.value = true;
     return;
+  }
+
+  try {
+    await fotgetPass.resetPasswords();
+    confirmPassword.value = "";
+    router.push("/login");
+  } catch (error) {
+    console.log(error);
   }
 };
 </script>
@@ -57,7 +70,6 @@ const forgetPasswordSubmitButton = () => {
           <input
             v-model="newPassword"
             :type="showPassword ? 'text' : 'password'"
-            type="password"
             placeholder="Enter new Password"
             class="w-full border p-2 pl-10 rounded-xl"
           />
@@ -90,8 +102,10 @@ const forgetPasswordSubmitButton = () => {
         <button
           class="bg-midOrange flex items-center font-semibold p-2 text-white gap-2 w-full justify-center rounded-xl cursor-pointer"
           type="submit"
+          :disabled="loadingWidget"
         >
-          Reset password <ArrowRight size="20" />
+          {{ loadingWidget ? "Resetting..." : "Reset Password" }}
+          <ArrowRight size="20" />
         </button>
         <p v-if="wrongPassword">The Password is Miss Match</p>
         <p v-if="passwordQualification">

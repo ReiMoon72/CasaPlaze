@@ -22,10 +22,10 @@ export const forgetPasswordPatch = defineStore("forgetPassword", {
           email: this.email,
           newPassword: this.newPassword,
         };
+        const { data } = resetPassword.patch("/forgot-password", editAccount);
         //Reset The whole form here
         this.editReset();
         return data;
-        const { data } = resetPassword.patch("/forgot-password", editAccount);
       } catch (error) {
         console.error("There Was a Error" + error);
         throw error;
