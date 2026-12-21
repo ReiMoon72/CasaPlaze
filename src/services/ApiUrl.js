@@ -92,6 +92,10 @@ const resetPassword = axios.create({
   baseURL: "/api",
 });
 
+const fetchUserBlog = axios.create({
+  baseURL: "/api",
+});
+
 const addToken = (config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -125,7 +129,8 @@ export {
   productFoodssss,
   productSports,
   productSchool,
-  resetPassword
+  resetPassword,
+  fetchUserBlog
 };
 
 export default api;

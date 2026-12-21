@@ -1,12 +1,19 @@
 <script setup>
 import { ref } from "vue";
 import placeHolderImage from "../assets/img/Automotive.jpg";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const goBackButtonBlog = () => {
+  router.push("/blog");
+};
 </script>
 
 <template>
   <header class="font-inter p-5 text-white bg-navy">
     <div>
-        <button class="cursor-pointer"><- Back</button>
+      <button class="cursor-pointer" @click="goBackButtonBlog"><- Back</button>
     </div>
   </header>
 

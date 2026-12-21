@@ -27,6 +27,7 @@ import FetchFoodsProducts from "./routes/FoodsFruits.route.js";
 import FetchSportProductss from "./routes/SporrtItem.route.js";
 import FetchProductSchool from "./routes/BookSupplies.route.js";
 import PasswordReset from "./routes/ForgetPassword.route.js";
+import FetchUserBlogs from "./routes/FetchBlogUserSide.route.js";
 import { rateLimiter } from "./middleware/ratelimiter.js";
 
 dotenv.config();
@@ -62,6 +63,7 @@ app.use("/api", FetchFoodsProducts);
 app.use("/api", FetchSportProductss);
 app.use("/api", FetchProductSchool);
 app.use("/api", PasswordReset);
+app.use("/api", FetchUserBlogs);
 
 connectedDB();
 

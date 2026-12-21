@@ -15,7 +15,7 @@ export async function passwordForget(req, res) {
         .json({ msg: "Password must be atleast 8 characters" });
     }
     const passwordHashing = await bcrypt.hash(newPassword, 12);
-    const updatedPassword = await useModel.forgetPasswordAccount(
+    const updatedPassword = await forgetPasswordAccount(
       email,
       passwordHashing,
     );

@@ -10,5 +10,5 @@ export async function forgetPasswordAccount(Email, Password) {
     .input("newPassword", sql.VarChar, Password)
     .query(`UPDATE users SET Password = @newPassword WHERE Email = @email`);
 
-  return resetPassword.rowsAffected;
+  return resetPassword.recordset;
 }

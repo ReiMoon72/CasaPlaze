@@ -21,6 +21,11 @@ onMounted(() => {
   }, 200);
 });
 
+//Date Format into YYYY/MM/DD
+const dateFormater = (date) => {
+  return new Date(date).toISOString().split("T")[0];
+};
+
 //Fetching The Data from backend
 
 onMounted(async () => {
@@ -72,7 +77,7 @@ onMounted(async () => {
           />
         </td>
         <td class="text-left p-2">{{ blog.blog_header }}</td>
-        <td class="text-left p-2">{{ blog.blog_date }}</td>
+        <td class="text-left p-2">{{ dateFormater(blog.blog_date) }}</td>
         <td class="text-left p-2">Publish</td>
         <td class="text-left p-2 flex items-center gap-2">
           <button class="border p-1 rounded cursor-pointer">
